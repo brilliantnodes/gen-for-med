@@ -1,0 +1,3006 @@
+{
+ "tag": "full-v2s5",
+ "network": "studionet",
+ "code_sha256": "b4cf9f32fc8b55daa7729940ad7c6637629bef527a60e8dbbcd2678cd1c1b03e",
+ "created": "2026-12-06 18:38:06",
+ "lanes": {
+  "0": {
+   "contract": "0xb704dFeF055062D32DAAb3b85Cf8460b70DF4a34",
+   "deploy_tx": "0x7233724954c40950c4691c5abaa1171dddae4490a838255e5646af9f8798584e",
+   "deployed": "2026-12-06 18:38:13"
+  },
+  "1": {
+   "contract": "0xd7F5107fAB34afA5E87597fdb43196F4c2d67dd2",
+   "deploy_tx": "0x669910556ef3826c8b39c977fdf9e0e3f2ae3bf433ef876ce3f58d6dd484f51d",
+   "deployed": "2026-12-06 18:38:13"
+  },
+  "2": {
+   "contract": "0x377982F3A77958DAB6E1c96eD814e8Fb0f53c210",
+   "deploy_tx": "0x7717efcf75e5edb2bf5c89ccde70fd438b018564befb12fb0735aff6b4828840",
+   "deployed": "2026-12-06 18:38:18"
+  },
+  "3": {
+   "contract": "0x4BBD5cDcb99bc6612a41f6812dC3E70a5c4EA73d",
+   "deploy_tx": "0xf4729a80a95498a3f8c0079ec7c67c779b32da85fc408efc72ec197e1bb27dda",
+   "deployed": "2026-12-06 18:38:15"
+  },
+  "4": {
+   "contract": "0x5cDF8C569AdfE31153108E8537d2b5A1Ecb64CBA",
+   "deploy_tx": "0x89905c2f52c4f243761824dbe292b851c7c55bd1c1f0211de0bc09521fb2320d",
+   "deployed": "2026-12-06 18:48:36"
+  },
+  "5": {
+   "contract": "0x7E19B285DE38fd23ff5DE4340907B2b4b75cd1D1",
+   "deploy_tx": "0xc21cdb13f3099472799817fad9462f219114f698de9a19071f345d9a452ad4f5",
+   "deployed": "2026-12-06 18:48:36"
+  },
+  "6": {
+   "contract": "0x1854D77102434f0110e3dAe95Fcb0E199BE759ef",
+   "deploy_tx": "0xe1681f459d04f495435c3cf93baf2dd288800304d61f11bf8675c6d4ca05560e",
+   "deployed": "2026-12-06 18:48:37"
+  },
+  "7": {
+   "contract": "0xa03873B98F63D33f86E488AE641f2F72591E0c92",
+   "deploy_tx": "0xaf9883111ba380e32b7469c8afd79335bf8e608d75e795f50c7fa44ff1c5a6e0",
+   "deployed": "2026-12-06 18:48:38"
+  }
+ },
+ "batches": [
+  {
+   "i": 0,
+   "lane": 0,
+   "ncts": [
+    "NCT01644890",
+    "NCT02494583",
+    "NCT02342275",
+    "NCT01419665",
+    "NCT01241591"
+   ],
+   "done": false,
+   "attempts": [
+    {
+     "tx": "0x42e1ff39feb05ea45cf2660f5834bd694e7a8e5a6e394017633bc38c28e7abe5",
+     "contract": "0xb704dFeF055062D32DAAb3b85Cf8460b70DF4a34",
+     "status": "SENT",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 18:38:15"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "lane": 1,
+   "ncts": [
+    "NCT00976456",
+    "NCT01761266",
+    "NCT03556358",
+    "NCT01302834",
+    "NCT04633564"
+   ],
+   "done": false,
+   "attempts": [
+    {
+     "tx": "0x2df60d78e6cb1f0d92ed124281574f82dfeee67c0141ec216a5f5c594a6e0242",
+     "contract": "0xd7F5107fAB34afA5E87597fdb43196F4c2d67dd2",
+     "status": "SENT",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 18:38:15"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "lane": 2,
+   "ncts": [
+    "NCT03151408",
+    "NCT02119663",
+    "NCT02641639",
+    "NCT05493501",
+    "NCT01767857"
+   ],
+   "done": true,
+   "attempts": [
+    {
+     "tx": "0x07eaa776cd05e1fa763f4a8ff4d971c09c4d20a47840061e11ddec802721f862",
+     "contract": "0x377982F3A77958DAB6E1c96eD814e8Fb0f53c210",
+     "status": "ACCEPTED",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 18:38:20",
+     "execution": "SUCCESS",
+     "seconds": 405,
+     "votes": {
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "disagree",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+     },
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT03151408",
+        "quote": "The IDMC recommended to stop the study prematurely due to a lack of efficacy.",
+        "ruling": 0,
+        "segment": "R.why_stopped",
+        "state": "RULED",
+        "verdict": "STOPPED_FUTILITY"
+       },
+       {
+        "code": "Q_STOP_REASON",
+        "design": "SUPERIORITY",
+        "nct": "NCT02119663",
+        "quote": "recommended halting the study based on a lack of efficacy in a similar trial. The sponsor terminated the trial.",
+        "ruling": 1,
+        "segment": "R.why_stopped",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT02641639",
+        "quote": "The study was terminated early due to the lack of efficacy and the study sponsor's decision to no longer continue the study",
+        "ruling": 2,
+        "segment": "R.why_stopped",
+        "state": "RULED",
+        "verdict": "STOPPED_FUTILITY"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT05493501",
+        "quote": "The study is being closed based on corporate changes at EQRx and is not related to any efficacy or safety issues with aumolertinib.",
+        "ruling": 3,
+        "segment": "R.why_stopped",
+        "state": "RULED",
+        "verdict": "STOPPED_OTHER"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT01767857",
+        "quote": "The study crossed the prospective futility boundary of primary endpoint",
+        "ruling": 4,
+        "segment": "R.why_stopped",
+        "state": "RULED",
+        "verdict": "STOPPED_FUTILITY"
+       }
+      ]
+     },
+     "at": "2026-12-06 18:45:03"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "lane": 3,
+   "ncts": [
+    "NCT03498716",
+    "NCT00500240",
+    "NCT04251533",
+    "NCT01006252",
+    "NCT01117051"
+   ],
+   "done": false,
+   "attempts": [
+    {
+     "tx": "0x6fa79826206277547526142be91ab77a908e7ece35b74b9fdcdf38d8d6fad83f",
+     "contract": "0x4BBD5cDcb99bc6612a41f6812dC3E70a5c4EA73d",
+     "status": "SENT",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 18:38:16"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "lane": 0,
+   "ncts": [
+    "NCT01402908",
+    "NCT01410565",
+    "NCT04237584",
+    "NCT04969861",
+    "NCT02469896"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 5,
+   "lane": 1,
+   "ncts": [
+    "NCT01724021",
+    "NCT03357952",
+    "NCT04124965",
+    "NCT01419197",
+    "NCT03520959"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 6,
+   "lane": 2,
+   "ncts": [
+    "NCT02872116",
+    "NCT04428333",
+    "NCT00689936",
+    "NCT03829332",
+    "NCT00983983"
+   ],
+   "done": false,
+   "attempts": [
+    {
+     "tx": "0x417376755c05793fcfc2b02f71b9180a1c86606dd7124ed7e28ae9460aad811f",
+     "contract": "0x377982F3A77958DAB6E1c96eD814e8Fb0f53c210",
+     "status": "SENT",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 18:45:05"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "lane": 2,
+   "ncts": [
+    "NCT01482962",
+    "NCT01387282",
+    "NCT00171314",
+    "NCT02383966",
+    "NCT01732913"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 8,
+   "lane": 3,
+   "ncts": [
+    "NCT03102606",
+    "NCT03361865",
+    "NCT02085408",
+    "NCT00064116",
+    "NCT01107639"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 9,
+   "lane": 4,
+   "ncts": [
+    "NCT02672527",
+    "NCT01688479",
+    "NCT00538239",
+    "NCT03505021",
+    "NCT04098406"
+   ],
+   "done": true,
+   "attempts": [
+    {
+     "tx": "0xc533314d571ee38948bf7f2bc601a7814073389fb70d086fc46afe8fd0a46fb7",
+     "contract": "0x5cDF8C569AdfE31153108E8537d2b5A1Ecb64CBA",
+     "status": "ACCEPTED",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 18:48:37",
+     "execution": "SUCCESS",
+     "seconds": 96,
+     "votes": {
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "disagree",
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+     },
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "Q_NOT_PRIMARY",
+        "design": "SUPERIORITY",
+        "nct": "NCT02672527",
+        "quote": "hazard ratio = 0.39, 95% CI 0.24-0.64, P < 0.001",
+        "ruling": 0,
+        "segment": "P33932507.abstract",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "Q_NOT_PRIMARY",
+        "design": "SUPERIORITY",
+        "nct": "NCT01688479",
+        "quote": "We found no difference in severe ARSR between the groups at any point of assessment.",
+        "ruling": 1,
+        "segment": "P23245940.abstract",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "Q_NOT_PRIMARY",
+        "design": "SUPERIORITY",
+        "nct": "NCT00538239",
+        "quote": "hazard ratio [HR], 0.72; 95% CI, 0.61 to 0.85; P = .001",
+        "ruling": 2,
+        "segment": "P23715582.abstract",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT03505021",
+        "quote": "Mean Difference (Final Values) 0.258 (95% CI -2.032 to 2.547)",
+        "ruling": 3,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "NOT_MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT04098406",
+        "quote": "Mean Difference (Final Values) 7.7 (95% CI -11.9 to 27.3)",
+        "ruling": 4,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "NOT_MET"
+       }
+      ]
+     },
+     "at": "2026-12-06 18:50:12"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "lane": 5,
+   "ncts": [
+    "NCT01257581",
+    "NCT01492686",
+    "NCT04055623",
+    "NCT00647296",
+    "NCT01610284"
+   ],
+   "done": true,
+   "attempts": [
+    {
+     "tx": "0x167362f25a50d3d49ba87dfe407633a75aecc9e9514574b430bebed2c7931d66",
+     "contract": "0x7E19B285DE38fd23ff5DE4340907B2b4b75cd1D1",
+     "status": "ACCEPTED",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 18:48:38",
+     "execution": "SUCCESS",
+     "seconds": 58,
+     "votes": {
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+      "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+     },
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "M_UNCLEAR",
+        "design": "SUPERIORITY",
+        "nct": "NCT01257581",
+        "quote": "Creatine 30gm: -0.905 (-1.292 to -0.518) scores on a scale",
+        "ruling": 0,
+        "segment": "R.result.1.value.1",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "Q_NOT_PRIMARY",
+        "design": "SUPERIORITY",
+        "nct": "NCT01492686",
+        "quote": "The least-squares mean difference between groups was 2\u00b749 (SE 0\u00b776, 95% CI 0\u00b799-3\u00b798; p=",
+        "ruling": 1,
+        "segment": "P28522181.abstract",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "M_UNCLEAR",
+        "design": "SUPERIORITY",
+        "nct": "NCT04055623",
+        "quote": "Cohort 1: Intravenous Infusion of Treg Cells + Interleukin-2 Injections: 30.2 percentage of Treg suppressive function",
+        "ruling": 2,
+        "segment": "R.result.1.value.1",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "M_UNCLEAR",
+        "design": "OTHER",
+        "nct": "NCT00647296",
+        "quote": "Placebo: 0 Participants",
+        "ruling": 3,
+        "segment": "R.result.1.value.1",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT01610284",
+        "quote": "p-value <0.001",
+        "ruling": 4,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "MET"
+       }
+      ]
+     },
+     "at": "2026-12-06 18:49:34"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "lane": 6,
+   "ncts": [
+    "NCT01103323",
+    "NCT02105636",
+    "NCT03414983",
+    "NCT02752035",
+    "NCT03768414"
+   ],
+   "done": false,
+   "attempts": [
+    {
+     "tx": "0x2d3dc6a1a8b324730fff28ec0e0e1b46055bd325d1d561d7fb281c822ff81fd6",
+     "contract": "0x1854D77102434f0110e3dAe95Fcb0E199BE759ef",
+     "status": "SENT",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 18:48:38"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "lane": 7,
+   "ncts": [
+    "NCT03920293",
+    "NCT02242942",
+    "NCT01369329",
+    "NCT01667419",
+    "NCT02039726"
+   ],
+   "done": true,
+   "attempts": [
+    {
+     "tx": "0x47db90daa21e4332c075509b9d4e139d962f28ba139220c7f95813b8abde731b",
+     "contract": "0xa03873B98F63D33f86E488AE641f2F72591E0c92",
+     "status": "ACCEPTED",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 18:48:40",
+     "execution": "SUCCESS",
+     "seconds": 67,
+     "votes": {
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "disagree",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+      "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+     },
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT03920293",
+        "quote": "p-value =0.0009",
+        "ruling": 0,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT02242942",
+        "quote": "p-value <0.0001",
+        "ruling": 1,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT01369329",
+        "quote": "p-value 0.002",
+        "ruling": 2,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT01667419",
+        "quote": "p-value 0.2598",
+        "ruling": 3,
+        "segment": "R.result.1.analysis.2",
+        "state": "RULED",
+        "verdict": "NOT_MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT02039726",
+        "quote": "p-value 0.0185",
+        "ruling": 4,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "MET"
+       }
+      ]
+     },
+     "at": "2026-12-06 18:49:45"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "lane": 0,
+   "ncts": [
+    "NCT00824265",
+    "NCT01154140",
+    "NCT02677896",
+    "NCT00883116",
+    "NCT01776970"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 14,
+   "lane": 1,
+   "ncts": [
+    "NCT02189083",
+    "NCT00116142",
+    "NCT00003644",
+    "NCT02252042",
+    "NCT00132301"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 15,
+   "lane": 2,
+   "ncts": [
+    "NCT00632853",
+    "NCT03191786",
+    "NCT02544763",
+    "NCT01541553",
+    "NCT00036413"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 16,
+   "lane": 3,
+   "ncts": [
+    "NCT02003924",
+    "NCT02264990",
+    "NCT00281658",
+    "NCT00460265",
+    "NCT02278120"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 17,
+   "lane": 4,
+   "ncts": [
+    "NCT03504423",
+    "NCT02477644",
+    "NCT03252431",
+    "NCT02049905",
+    "NCT02893254"
+   ],
+   "done": false,
+   "attempts": [
+    {
+     "tx": "0xdcb8af3097fba820898069bd3efa91b501cc25ac909d2a6ec6d171ed46380487",
+     "contract": "0x5cDF8C569AdfE31153108E8537d2b5A1Ecb64CBA",
+     "status": "SENT",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 18:50:14"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "lane": 5,
+   "ncts": [
+    "NCT01404260",
+    "NCT03093207",
+    "NCT01345175",
+    "NCT02429427",
+    "NCT00601900"
+   ],
+   "done": false,
+   "attempts": [
+    {
+     "tx": "0xd3949cddf4b95005e63a34b219e8c67c8ad13879a75e0e4fa1924b31a64eed6d",
+     "contract": "0x7E19B285DE38fd23ff5DE4340907B2b4b75cd1D1",
+     "status": "SENT",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 18:49:36"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "lane": 6,
+   "ncts": [
+    "NCT00064077",
+    "NCT01231906",
+    "NCT01806259",
+    "NCT01931150",
+    "NCT06509880"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 20,
+   "lane": 7,
+   "ncts": [
+    "NCT03127514",
+    "NCT00070213",
+    "NCT02768558",
+    "NCT02347332",
+    "NCT00474786"
+   ],
+   "done": false,
+   "attempts": [
+    {
+     "tx": "0x1e5f6d9fe1b398061e8076d4bfcaa96dfb15a1b7ce52c7742ca88f288d79e6f4",
+     "contract": "0xa03873B98F63D33f86E488AE641f2F72591E0c92",
+     "status": "SENT",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 18:49:46"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "lane": 0,
+   "ncts": [
+    "NCT02569242",
+    "NCT00981305",
+    "NCT02481830",
+    "NCT02939079",
+    "NCT00660504"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 22,
+   "lane": 1,
+   "ncts": [
+    "NCT01327885",
+    "NCT00699816",
+    "NCT01777152",
+    "NCT01524783",
+    "NCT03345095"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 23,
+   "lane": 2,
+   "ncts": [
+    "NCT03687372",
+    "NCT02348489",
+    "NCT03515837",
+    "NCT00041119",
+    "NCT02726581"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 24,
+   "lane": 3,
+   "ncts": [
+    "NCT00075816",
+    "NCT00982111",
+    "NCT01847274",
+    "NCT02549352",
+    "NCT02492711"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 25,
+   "lane": 4,
+   "ncts": [
+    "NCT00262847",
+    "NCT02654587",
+    "NCT04199104",
+    "NCT01876784",
+    "NCT01098266"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 26,
+   "lane": 5,
+   "ncts": [
+    "NCT01748448",
+    "NCT03743064",
+    "NCT00936390",
+    "NCT00928018",
+    "NCT02864394"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 27,
+   "lane": 6,
+   "ncts": [
+    "NCT02838420",
+    "NCT03901339",
+    "NCT01482286",
+    "NCT00976911",
+    "NCT01454934"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 28,
+   "lane": 7,
+   "ncts": [
+    "NCT01906866",
+    "NCT02395016",
+    "NCT02111577",
+    "NCT03440411",
+    "NCT02472145"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 29,
+   "lane": 0,
+   "ncts": [
+    "NCT00129935",
+    "NCT01017874",
+    "NCT01193244",
+    "NCT00421174",
+    "NCT02762266"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 30,
+   "lane": 1,
+   "ncts": [
+    "NCT03353753",
+    "NCT00748189",
+    "NCT01014767",
+    "NCT01015833",
+    "NCT00513292"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 31,
+   "lane": 2,
+   "ncts": [
+    "NCT04109391",
+    "NCT01450761",
+    "NCT03691831",
+    "NCT04642469",
+    "NCT02807636"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 32,
+   "lane": 3,
+   "ncts": [
+    "NCT01359956",
+    "NCT01718873",
+    "NCT02101788",
+    "NCT02290886",
+    "NCT03142334"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 33,
+   "lane": 4,
+   "ncts": [
+    "NCT00472303",
+    "NCT03110562",
+    "NCT00667251",
+    "NCT02420821",
+    "NCT01536392"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 34,
+   "lane": 5,
+   "ncts": [
+    "NCT00760877",
+    "NCT00047008",
+    "NCT02163759",
+    "NCT01811121",
+    "NCT01150045"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 35,
+   "lane": 6,
+   "ncts": [
+    "NCT00446225",
+    "NCT04665856",
+    "NCT01597908",
+    "NCT01000025",
+    "NCT02925494"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 36,
+   "lane": 7,
+   "ncts": [
+    "NCT01743989",
+    "NCT00949650",
+    "NCT01734928",
+    "NCT01865747",
+    "NCT00005044"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 37,
+   "lane": 0,
+   "ncts": [
+    "NCT03141177",
+    "NCT03750786",
+    "NCT04115293",
+    "NCT00002784",
+    "NCT00809458"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 38,
+   "lane": 1,
+   "ncts": [
+    "NCT01351415",
+    "NCT02772965",
+    "NCT00692770",
+    "NCT01056341",
+    "NCT00278408"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 39,
+   "lane": 2,
+   "ncts": [
+    "NCT01546571",
+    "NCT00041080",
+    "NCT03125902",
+    "NCT00930891",
+    "NCT01001377"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 40,
+   "lane": 3,
+   "ncts": [
+    "NCT01310803",
+    "NCT02863718",
+    "NCT00412061",
+    "NCT02053610",
+    "NCT00049673"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 41,
+   "lane": 4,
+   "ncts": [
+    "NCT03016312",
+    "NCT02881957",
+    "NCT03829319",
+    "NCT02421939",
+    "NCT00433589"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 42,
+   "lane": 5,
+   "ncts": [
+    "NCT03721978",
+    "NCT01945775",
+    "NCT04865289",
+    "NCT01515189",
+    "NCT03019588"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 43,
+   "lane": 6,
+   "ncts": [
+    "NCT01259284",
+    "NCT02419118",
+    "NCT04993755",
+    "NCT00917384",
+    "NCT04745832"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 44,
+   "lane": 7,
+   "ncts": [
+    "NCT01700959",
+    "NCT02908477",
+    "NCT00373425",
+    "NCT01412957",
+    "NCT02163694"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 45,
+   "lane": 0,
+   "ncts": [
+    "NCT01475071",
+    "NCT02149524",
+    "NCT00002517",
+    "NCT00950300",
+    "NCT03116698"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 46,
+   "lane": 1,
+   "ncts": [
+    "NCT00507429",
+    "NCT00326625",
+    "NCT01313689",
+    "NCT01371981",
+    "NCT01302392"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 47,
+   "lane": 2,
+   "ncts": [
+    "NCT03092674",
+    "NCT02022007",
+    "NCT03764293",
+    "NCT04471428",
+    "NCT00110214"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 48,
+   "lane": 3,
+   "ncts": [
+    "NCT02631876",
+    "NCT00112918",
+    "NCT00072709",
+    "NCT02408393",
+    "NCT01788215"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 49,
+   "lane": 4,
+   "ncts": [
+    "NCT01126060",
+    "NCT00533949",
+    "NCT00329030",
+    "NCT01102426",
+    "NCT02487225"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 50,
+   "lane": 5,
+   "ncts": [
+    "NCT00304135",
+    "NCT03194646",
+    "NCT01471444",
+    "NCT04934722",
+    "NCT03653546"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 51,
+   "lane": 6,
+   "ncts": [
+    "NCT01696643",
+    "NCT00330681",
+    "NCT02576509",
+    "NCT03176693",
+    "NCT00227695"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 52,
+   "lane": 7,
+   "ncts": [
+    "NCT02967692",
+    "NCT01034163",
+    "NCT02643420",
+    "NCT00884741",
+    "NCT02667587"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 53,
+   "lane": 0,
+   "ncts": [
+    "NCT02294461",
+    "NCT01721044",
+    "NCT01500993",
+    "NCT01186744",
+    "NCT02718417"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 54,
+   "lane": 1,
+   "ncts": [
+    "NCT02007434",
+    "NCT04956692",
+    "NCT04428775",
+    "NCT01161498",
+    "NCT04607668"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 55,
+   "lane": 2,
+   "ncts": [
+    "NCT01285557",
+    "NCT02747043",
+    "NCT04085367",
+    "NCT02562755",
+    "NCT00699751"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 56,
+   "lane": 3,
+   "ncts": [
+    "NCT01696084",
+    "NCT00876031",
+    "NCT01715285",
+    "NCT00751036",
+    "NCT02623699"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 57,
+   "lane": 4,
+   "ncts": [
+    "NCT02136134",
+    "NCT03941860",
+    "NCT00803062",
+    "NCT01518517",
+    "NCT03493854"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 58,
+   "lane": 5,
+   "ncts": [
+    "NCT01366612",
+    "NCT03456882",
+    "NCT03428529",
+    "NCT00651261",
+    "NCT00033293"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 59,
+   "lane": 6,
+   "ncts": [
+    "NCT00974818",
+    "NCT01160211",
+    "NCT01363401",
+    "NCT00844649",
+    "NCT00831233"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 60,
+   "lane": 7,
+   "ncts": [
+    "NCT03875092",
+    "NCT00814073",
+    "NCT01850303",
+    "NCT01006980",
+    "NCT00372879"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 61,
+   "lane": 0,
+   "ncts": [
+    "NCT00151242",
+    "NCT00690118",
+    "NCT00283062",
+    "NCT01798485",
+    "NCT01080391"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 62,
+   "lane": 1,
+   "ncts": [
+    "NCT00025259",
+    "NCT00303628",
+    "NCT02655224",
+    "NCT01004978",
+    "NCT00507416"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 63,
+   "lane": 2,
+   "ncts": [
+    "NCT01073865",
+    "NCT01830621",
+    "NCT00988208",
+    "NCT02810457",
+    "NCT00699374"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 64,
+   "lane": 3,
+   "ncts": [
+    "NCT02137837",
+    "NCT02785900",
+    "NCT00722137",
+    "NCT02807181",
+    "NCT03189719"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 65,
+   "lane": 4,
+   "ncts": [
+    "NCT00952289",
+    "NCT01602380",
+    "NCT01655693",
+    "NCT03126435",
+    "NCT03884101"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 66,
+   "lane": 5,
+   "ncts": [
+    "NCT00406393",
+    "NCT00424255",
+    "NCT04095858",
+    "NCT00769379",
+    "NCT02928224"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 67,
+   "lane": 6,
+   "ncts": [
+    "NCT02754882",
+    "NCT01905657",
+    "NCT01480869",
+    "NCT02213263",
+    "NCT02799602"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 68,
+   "lane": 7,
+   "ncts": [
+    "NCT05357950",
+    "NCT00879333",
+    "NCT00744497",
+    "NCT03594747",
+    "NCT01569295"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 69,
+   "lane": 0,
+   "ncts": [
+    "NCT03263026",
+    "NCT02186301",
+    "NCT01168973",
+    "NCT03337724",
+    "NCT03158688"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 70,
+   "lane": 1,
+   "ncts": [
+    "NCT02755597",
+    "NCT01298323",
+    "NCT02612311",
+    "NCT00254163",
+    "NCT04889118"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 71,
+   "lane": 2,
+   "ncts": [
+    "NCT00409188",
+    "NCT00088530",
+    "NCT02617589",
+    "NCT02625610",
+    "NCT03271918"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 72,
+   "lane": 3,
+   "ncts": [
+    "NCT00257608",
+    "NCT00513357",
+    "NCT00824993",
+    "NCT01684878",
+    "NCT00500890"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 73,
+   "lane": 4,
+   "ncts": [
+    "NCT01802333",
+    "NCT03182244",
+    "NCT03042611",
+    "NCT02162667",
+    "NCT01849770"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 74,
+   "lane": 5,
+   "ncts": [
+    "NCT00493870",
+    "NCT01234337",
+    "NCT02809053",
+    "NCT01281631",
+    "NCT00706147"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 75,
+   "lane": 6,
+   "ncts": [
+    "NCT02147197",
+    "NCT01908426",
+    "NCT01339910",
+    "NCT01646021",
+    "NCT02576977"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 76,
+   "lane": 7,
+   "ncts": [
+    "NCT02322593",
+    "NCT03703375",
+    "NCT01581814",
+    "NCT00349219",
+    "NCT00635960"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 77,
+   "lane": 0,
+   "ncts": [
+    "NCT02475681",
+    "NCT02625623",
+    "NCT02369874",
+    "NCT00253422",
+    "NCT00720941"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 78,
+   "lane": 1,
+   "ncts": [
+    "NCT00689221",
+    "NCT00796120",
+    "NCT02340221",
+    "NCT04697628",
+    "NCT02082522"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 79,
+   "lane": 2,
+   "ncts": [
+    "NCT02545075",
+    "NCT00519285",
+    "NCT00382109",
+    "NCT00877006",
+    "NCT04571645"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 80,
+   "lane": 3,
+   "ncts": [
+    "NCT00256776",
+    "NCT01757535",
+    "NCT00448279",
+    "NCT00457691",
+    "NCT00981058"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 81,
+   "lane": 4,
+   "ncts": [
+    "NCT00243932",
+    "NCT00002525",
+    "NCT01564784",
+    "NCT00980174",
+    "NCT01763164"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 82,
+   "lane": 5,
+   "ncts": [
+    "NCT04551053",
+    "NCT02504372",
+    "NCT00718315",
+    "NCT01191801",
+    "NCT02131064"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 83,
+   "lane": 6,
+   "ncts": [
+    "NCT01955837",
+    "NCT03365765",
+    "NCT02204982",
+    "NCT00960440",
+    "NCT03039673"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 84,
+   "lane": 7,
+   "ncts": [
+    "NCT01818752",
+    "NCT04236141",
+    "NCT00335595",
+    "NCT05128773",
+    "NCT02200614"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 85,
+   "lane": 0,
+   "ncts": [
+    "NCT03512756",
+    "NCT01683864",
+    "NCT01512745",
+    "NCT02853604",
+    "NCT00774345"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 86,
+   "lane": 1,
+   "ncts": [
+    "NCT02763579",
+    "NCT00087178",
+    "NCT04689828",
+    "NCT01074047",
+    "NCT01539083"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 87,
+   "lane": 2,
+   "ncts": [
+    "NCT01606787",
+    "NCT02288897",
+    "NCT03149003",
+    "NCT01642004",
+    "NCT04944784"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 88,
+   "lane": 3,
+   "ncts": [
+    "NCT00833248",
+    "NCT01728805",
+    "NCT01101438",
+    "NCT04083235",
+    "NCT03455309"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 89,
+   "lane": 4,
+   "ncts": [
+    "NCT01085136",
+    "NCT01879241",
+    "NCT04209855",
+    "NCT01486849",
+    "NCT03785964"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 90,
+   "lane": 5,
+   "ncts": [
+    "NCT02288247",
+    "NCT02551159",
+    "NCT02422615",
+    "NCT00094497",
+    "NCT03726879"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 91,
+   "lane": 6,
+   "ncts": [
+    "NCT02998528",
+    "NCT02120898",
+    "NCT00690430",
+    "NCT01287741",
+    "NCT02282020"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 92,
+   "lane": 7,
+   "ncts": [
+    "NCT04100018",
+    "NCT02997202",
+    "NCT03419403",
+    "NCT01578239",
+    "NCT00946920"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 93,
+   "lane": 0,
+   "ncts": [
+    "NCT00304031",
+    "NCT00326898",
+    "NCT01827930",
+    "NCT03285490",
+    "NCT00284258"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 94,
+   "lane": 1,
+   "ncts": [
+    "NCT01746979",
+    "NCT01662102",
+    "NCT02564263",
+    "NCT02231749",
+    "NCT01709149"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 95,
+   "lane": 2,
+   "ncts": [
+    "NCT00217438",
+    "NCT03642132",
+    "NCT00075478",
+    "NCT02787239",
+    "NCT01235962"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 96,
+   "lane": 3,
+   "ncts": [
+    "NCT01360853",
+    "NCT04866017",
+    "NCT00820222",
+    "NCT01744249",
+    "NCT00484939"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 97,
+   "lane": 4,
+   "ncts": [
+    "NCT03830866",
+    "NCT01091168",
+    "NCT00516269",
+    "NCT00634010",
+    "NCT00298597"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 98,
+   "lane": 5,
+   "ncts": [
+    "NCT02896855",
+    "NCT02195479",
+    "NCT03059238",
+    "NCT04163900",
+    "NCT02165215"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 99,
+   "lane": 6,
+   "ncts": [
+    "NCT03480022",
+    "NCT02743494",
+    "NCT00002561",
+    "NCT03302234",
+    "NCT01980888"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 100,
+   "lane": 7,
+   "ncts": [
+    "NCT03049735",
+    "NCT00072462",
+    "NCT04003636",
+    "NCT00573443",
+    "NCT01544179"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 101,
+   "lane": 0,
+   "ncts": [
+    "NCT00450450",
+    "NCT01580618",
+    "NCT01342965",
+    "NCT02370498",
+    "NCT02504489"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 102,
+   "lane": 1,
+   "ncts": [
+    "NCT00215943",
+    "NCT01539317",
+    "NCT00399035",
+    "NCT00153803",
+    "NCT02038036"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 103,
+   "lane": 2,
+   "ncts": [
+    "NCT01763645",
+    "NCT02000622",
+    "NCT00265759",
+    "NCT03374488",
+    "NCT03829618"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 104,
+   "lane": 3,
+   "ncts": [
+    "NCT02017717",
+    "NCT04158141",
+    "NCT00807027",
+    "NCT00079001",
+    "NCT00006721"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 105,
+   "lane": 4,
+   "ncts": [
+    "NCT01191060",
+    "NCT02358031",
+    "NCT01013649",
+    "NCT03391466",
+    "NCT00024167"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 106,
+   "lane": 5,
+   "ncts": [
+    "NCT00026312",
+    "NCT00014222",
+    "NCT01313221",
+    "NCT02166944",
+    "NCT00052910"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 107,
+   "lane": 6,
+   "ncts": [
+    "NCT01378676",
+    "NCT00133887",
+    "NCT00753688",
+    "NCT00113607",
+    "NCT01652469"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 108,
+   "lane": 7,
+   "ncts": [
+    "NCT02657434",
+    "NCT02883049",
+    "NCT03138499",
+    "NCT01633060",
+    "NCT01650805"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 109,
+   "lane": 0,
+   "ncts": [
+    "NCT02525211",
+    "NCT03745716",
+    "NCT02118727",
+    "NCT02853331",
+    "NCT02412878"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 110,
+   "lane": 1,
+   "ncts": [
+    "NCT02691494",
+    "NCT01939223",
+    "NCT00600340",
+    "NCT01309841",
+    "NCT00103506"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 111,
+   "lane": 2,
+   "ncts": [
+    "NCT01096368",
+    "NCT01095003",
+    "NCT00617981",
+    "NCT04322539",
+    "NCT02328404"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 112,
+   "lane": 3,
+   "ncts": [
+    "NCT00948675",
+    "NCT01469221",
+    "NCT02175212",
+    "NCT02654769",
+    "NCT00193856"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 113,
+   "lane": 4,
+   "ncts": [
+    "NCT00806819",
+    "NCT02927249",
+    "NCT00951496",
+    "NCT01938001",
+    "NCT01020331"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 114,
+   "lane": 5,
+   "ncts": [
+    "NCT05020665",
+    "NCT02131155",
+    "NCT04551066",
+    "NCT00428558",
+    "NCT01437787"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 115,
+   "lane": 6,
+   "ncts": [
+    "NCT01962987",
+    "NCT03114215",
+    "NCT01311687",
+    "NCT00475098",
+    "NCT02181413"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 116,
+   "lane": 7,
+   "ncts": [
+    "NCT00541047",
+    "NCT03548311",
+    "NCT00075946",
+    "NCT01906658",
+    "NCT02324088"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 117,
+   "lane": 0,
+   "ncts": [
+    "NCT01907100",
+    "NCT00676507",
+    "NCT01673867",
+    "NCT03447132",
+    "NCT02970162"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 118,
+   "lane": 1,
+   "ncts": [
+    "NCT03834493",
+    "NCT04396860",
+    "NCT02597478",
+    "NCT00303771",
+    "NCT02008227"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 119,
+   "lane": 2,
+   "ncts": [
+    "NCT01377922",
+    "NCT03072238",
+    "NCT04980495",
+    "NCT04921358",
+    "NCT02538666"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 120,
+   "lane": 3,
+   "ncts": [
+    "NCT01151410",
+    "NCT01077154",
+    "NCT01492101",
+    "NCT03682224",
+    "NCT00984282"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 121,
+   "lane": 4,
+   "ncts": [
+    "NCT00121992",
+    "NCT00775385",
+    "NCT01974752",
+    "NCT03152929",
+    "NCT02049151"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 122,
+   "lane": 5,
+   "ncts": [
+    "NCT00353665",
+    "NCT03120949",
+    "NCT04456699",
+    "NCT03056638",
+    "NCT02297438"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 123,
+   "lane": 6,
+   "ncts": [
+    "NCT02210689",
+    "NCT01809691",
+    "NCT03262935",
+    "NCT03103087",
+    "NCT03581786"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 124,
+   "lane": 7,
+   "ncts": [
+    "NCT00412360",
+    "NCT02367781",
+    "NCT01321541",
+    "NCT02467582",
+    "NCT04205812"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 125,
+   "lane": 0,
+   "ncts": [
+    "NCT01275677",
+    "NCT02027428",
+    "NCT02923921",
+    "NCT01084876",
+    "NCT03280056"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 126,
+   "lane": 1,
+   "ncts": [
+    "NCT02004522",
+    "NCT03511664",
+    "NCT03268954",
+    "NCT01961609",
+    "NCT02093663"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 127,
+   "lane": 2,
+   "ncts": [
+    "NCT02499783",
+    "NCT03675737",
+    "NCT00554229",
+    "NCT00086580",
+    "NCT02655237"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 128,
+   "lane": 3,
+   "ncts": [
+    "NCT03924986",
+    "NCT00400478",
+    "NCT03447769",
+    "NCT05718466",
+    "NCT02017912"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 129,
+   "lane": 4,
+   "ncts": [
+    "NCT03068455",
+    "NCT03037541",
+    "NCT01303796",
+    "NCT01164202",
+    "NCT01345682"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 130,
+   "lane": 5,
+   "ncts": [
+    "NCT04615923",
+    "NCT01107626",
+    "NCT00095875",
+    "NCT00354835",
+    "NCT00003645"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 131,
+   "lane": 6,
+   "ncts": [
+    "NCT01196741",
+    "NCT02057666",
+    "NCT00055874",
+    "NCT01057810",
+    "NCT00499369"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 132,
+   "lane": 7,
+   "ncts": [
+    "NCT03197935",
+    "NCT00532155",
+    "NCT01328951",
+    "NCT01707966",
+    "NCT02472964"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 133,
+   "lane": 0,
+   "ncts": [
+    "NCT00961415",
+    "NCT01721772",
+    "NCT03631199",
+    "NCT00236899",
+    "NCT01786603"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 134,
+   "lane": 1,
+   "ncts": [
+    "NCT04414345",
+    "NCT02588677",
+    "NCT00719186",
+    "NCT01964378",
+    "NCT01245062"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 135,
+   "lane": 2,
+   "ncts": [
+    "NCT00820248",
+    "NCT03713593",
+    "NCT02454933",
+    "NCT04540211",
+    "NCT02563561"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 136,
+   "lane": 3,
+   "ncts": [
+    "NCT00266799",
+    "NCT01764022",
+    "NCT01901146",
+    "NCT02256436",
+    "NCT01675622"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 137,
+   "lane": 4,
+   "ncts": [
+    "NCT00035815",
+    "NCT00863746",
+    "NCT03358472",
+    "NCT00063999",
+    "NCT02663908"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 138,
+   "lane": 5,
+   "ncts": [
+    "NCT01598298",
+    "NCT04024462",
+    "NCT00680901",
+    "NCT00324155",
+    "NCT01828112"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 139,
+   "lane": 6,
+   "ncts": [
+    "NCT00514917",
+    "NCT03277105",
+    "NCT03952039",
+    "NCT00390806",
+    "NCT01165281"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 140,
+   "lane": 7,
+   "ncts": [
+    "NCT03306264",
+    "NCT04729387",
+    "NCT00434642",
+    "NCT03257267",
+    "NCT00980954"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 141,
+   "lane": 0,
+   "ncts": [
+    "NCT00004124",
+    "NCT00066703",
+    "NCT00567580",
+    "NCT00414648",
+    "NCT01301963"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 142,
+   "lane": 1,
+   "ncts": [
+    "NCT01730937",
+    "NCT03393000",
+    "NCT00457392",
+    "NCT00127205",
+    "NCT02496767"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 143,
+   "lane": 2,
+   "ncts": [
+    "NCT02545504",
+    "NCT01629563",
+    "NCT01387269",
+    "NCT00129389",
+    "NCT00849667"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 144,
+   "lane": 3,
+   "ncts": [
+    "NCT04327063",
+    "NCT03710564",
+    "NCT02004184",
+    "NCT02908672",
+    "NCT02760433"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 145,
+   "lane": 4,
+   "ncts": [
+    "NCT04569084",
+    "NCT04478266",
+    "NCT02990338",
+    "NCT01077518",
+    "NCT01439347"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 146,
+   "lane": 5,
+   "ncts": [
+    "NCT00608205",
+    "NCT01413178",
+    "NCT01720407",
+    "NCT00486759",
+    "NCT04924062"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 147,
+   "lane": 6,
+   "ncts": [
+    "NCT01137682",
+    "NCT03993288",
+    "NCT01185704",
+    "NCT00110019",
+    "NCT01653743"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 148,
+   "lane": 7,
+   "ncts": [
+    "NCT01542034",
+    "NCT03117049",
+    "NCT03168711",
+    "NCT01294644",
+    "NCT03237325"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 149,
+   "lane": 0,
+   "ncts": [
+    "NCT01277016",
+    "NCT01901302",
+    "NCT03693781",
+    "NCT05132569",
+    "NCT02435433"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 150,
+   "lane": 1,
+   "ncts": [
+    "NCT00418574",
+    "NCT01885182",
+    "NCT00626548",
+    "NCT00047112",
+    "NCT04066491"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 151,
+   "lane": 2,
+   "ncts": [
+    "NCT00055731",
+    "NCT00288080",
+    "NCT00104676",
+    "NCT01146834",
+    "NCT03416179"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 152,
+   "lane": 3,
+   "ncts": [
+    "NCT01666808",
+    "NCT04957212",
+    "NCT02788279",
+    "NCT00800501",
+    "NCT05151471"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 153,
+   "lane": 4,
+   "ncts": [
+    "NCT01776840",
+    "NCT00078949",
+    "NCT00052936",
+    "NCT00932893",
+    "NCT00864253"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 154,
+   "lane": 5,
+   "ncts": [
+    "NCT01661790",
+    "NCT02989857",
+    "NCT01039376",
+    "NCT00770874",
+    "NCT02574455"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 155,
+   "lane": 6,
+   "ncts": [
+    "NCT00004259",
+    "NCT00083551",
+    "NCT01866319",
+    "NCT00423683",
+    "NCT01355523"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 156,
+   "lane": 7,
+   "ncts": [
+    "NCT04128696",
+    "NCT01360554",
+    "NCT03106987",
+    "NCT02714218",
+    "NCT01808573"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 157,
+   "lane": 0,
+   "ncts": [
+    "NCT01607957",
+    "NCT02005471",
+    "NCT03635983",
+    "NCT02359162",
+    "NCT03410693"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 158,
+   "lane": 1,
+   "ncts": [
+    "NCT01026142",
+    "NCT01200992",
+    "NCT00553358",
+    "NCT03260894",
+    "NCT00676650"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 159,
+   "lane": 2,
+   "ncts": [
+    "NCT00293540",
+    "NCT01774344",
+    "NCT02987543",
+    "NCT00877604",
+    "NCT00452439"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 160,
+   "lane": 3,
+   "ncts": [
+    "NCT03085095",
+    "NCT00409721",
+    "NCT01239797",
+    "NCT00952588",
+    "NCT02264574"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 161,
+   "lane": 4,
+   "ncts": [
+    "NCT01343277",
+    "NCT02147158",
+    "NCT04303780",
+    "NCT03474107",
+    "NCT02364999"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 162,
+   "lane": 5,
+   "ncts": [
+    "NCT03676192",
+    "NCT03517449",
+    "NCT03106779",
+    "NCT01007942",
+    "NCT05163886"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 163,
+   "lane": 6,
+   "ncts": [
+    "NCT01850524",
+    "NCT00391092",
+    "NCT01687413",
+    "NCT03042429",
+    "NCT00349622"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 164,
+   "lane": 7,
+   "ncts": [
+    "NCT01621672",
+    "NCT02220088",
+    "NCT03792490",
+    "NCT00796445",
+    "NCT03180736"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 165,
+   "lane": 0,
+   "ncts": [
+    "NCT00390455",
+    "NCT03906071",
+    "NCT03491462",
+    "NCT02138422",
+    "NCT04149574"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 166,
+   "lane": 1,
+   "ncts": [
+    "NCT04902885",
+    "NCT01355484",
+    "NCT01772472",
+    "NCT00074152",
+    "NCT01844505"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 167,
+   "lane": 2,
+   "ncts": [
+    "NCT02920008",
+    "NCT00640471",
+    "NCT00087022",
+    "NCT00876772",
+    "NCT02709512"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 168,
+   "lane": 3,
+   "ncts": [
+    "NCT00887068",
+    "NCT02579863",
+    "NCT02187744",
+    "NCT01786174",
+    "NCT03786094"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 169,
+   "lane": 4,
+   "ncts": [
+    "NCT03976375",
+    "NCT03400956",
+    "NCT01323790",
+    "NCT01964430",
+    "NCT03062358"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 170,
+   "lane": 5,
+   "ncts": [
+    "NCT01078454",
+    "NCT00574873",
+    "NCT00085709",
+    "NCT04840823",
+    "NCT02073682"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 171,
+   "lane": 6,
+   "ncts": [
+    "NCT04338269",
+    "NCT01519089",
+    "NCT04931862",
+    "NCT01416181",
+    "NCT01843062"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 172,
+   "lane": 7,
+   "ncts": [
+    "NCT01551940",
+    "NCT00171704",
+    "NCT02238626",
+    "NCT00392327",
+    "NCT02953340"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 173,
+   "lane": 0,
+   "ncts": [
+    "NCT04649060",
+    "NCT00718549",
+    "NCT00722566",
+    "NCT01740427",
+    "NCT00520975"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 174,
+   "lane": 1,
+   "ncts": [
+    "NCT01837251",
+    "NCT02314117",
+    "NCT01023308",
+    "NCT02741570",
+    "NCT03288987"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 175,
+   "lane": 2,
+   "ncts": [
+    "NCT00688740",
+    "NCT00754845",
+    "NCT01767155",
+    "NCT01856478",
+    "NCT00133705"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 176,
+   "lane": 3,
+   "ncts": [
+    "NCT00967057",
+    "NCT03751124",
+    "NCT03834506",
+    "NCT02055781",
+    "NCT03933449"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 177,
+   "lane": 4,
+   "ncts": [
+    "NCT00883779",
+    "NCT04887506",
+    "NCT03778931",
+    "NCT01100502",
+    "NCT02950155"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 178,
+   "lane": 5,
+   "ncts": [
+    "NCT01275196",
+    "NCT00478699",
+    "NCT01568866",
+    "NCT03204500",
+    "NCT03258554"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 179,
+   "lane": 6,
+   "ncts": [
+    "NCT02702401",
+    "NCT01632904",
+    "NCT00522392",
+    "NCT03898180",
+    "NCT00928434"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 180,
+   "lane": 7,
+   "ncts": [
+    "NCT00002597",
+    "NCT03040999",
+    "NCT03162796",
+    "NCT02898077",
+    "NCT01901341"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 181,
+   "lane": 0,
+   "ncts": [
+    "NCT00704730",
+    "NCT00331097",
+    "NCT00021697",
+    "NCT00829166",
+    "NCT00096265"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 182,
+   "lane": 1,
+   "ncts": [
+    "NCT02549339",
+    "NCT04248465",
+    "NCT01385826",
+    "NCT01864746",
+    "NCT03829969"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 183,
+   "lane": 2,
+   "ncts": [
+    "NCT02577406",
+    "NCT00103285",
+    "NCT02617485",
+    "NCT01384292",
+    "NCT00011986"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 184,
+   "lane": 3,
+   "ncts": [
+    "NCT01188798",
+    "NCT04197986",
+    "NCT02151981",
+    "NCT00510068",
+    "NCT01578499"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 185,
+   "lane": 4,
+   "ncts": [
+    "NCT03099382",
+    "NCT03859427",
+    "NCT02855944",
+    "NCT01525329",
+    "NCT01825551"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 186,
+   "lane": 5,
+   "ncts": [
+    "NCT00003702",
+    "NCT04177108",
+    "NCT04472598",
+    "NCT00134030",
+    "NCT01040780"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 187,
+   "lane": 6,
+   "ncts": [
+    "NCT00403104",
+    "NCT00322101",
+    "NCT00528567",
+    "NCT03143153",
+    "NCT00066690"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 188,
+   "lane": 7,
+   "ncts": [
+    "NCT00004054",
+    "NCT04907227",
+    "NCT02616601",
+    "NCT00929240",
+    "NCT01924533"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 189,
+   "lane": 0,
+   "ncts": [
+    "NCT00965341",
+    "NCT02371369",
+    "NCT01465464",
+    "NCT02951156",
+    "NCT00432458"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 190,
+   "lane": 1,
+   "ncts": [
+    "NCT02536300",
+    "NCT01276639",
+    "NCT01641939",
+    "NCT01350804",
+    "NCT02703272"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 191,
+   "lane": 2,
+   "ncts": [
+    "NCT00375427",
+    "NCT00952029",
+    "NCT00941655",
+    "NCT00230074",
+    "NCT01309737"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 192,
+   "lane": 3,
+   "ncts": [
+    "NCT01668784",
+    "NCT00868166",
+    "NCT00748501",
+    "NCT04654689",
+    "NCT00415519"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 193,
+   "lane": 4,
+   "ncts": [
+    "NCT03293069",
+    "NCT05176093",
+    "NCT03196375",
+    "NCT03160898",
+    "NCT01806857"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 194,
+   "lane": 5,
+   "ncts": [
+    "NCT04579666",
+    "NCT04762589",
+    "NCT02059759",
+    "NCT01089010",
+    "NCT03068754"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 195,
+   "lane": 6,
+   "ncts": [
+    "NCT04632225",
+    "NCT05178810",
+    "NCT01281189",
+    "NCT00919555",
+    "NCT03019419"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 196,
+   "lane": 7,
+   "ncts": [
+    "NCT00244244",
+    "NCT00444613",
+    "NCT03359538",
+    "NCT01854294",
+    "NCT00818389"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 197,
+   "lane": 0,
+   "ncts": [
+    "NCT01259050",
+    "NCT00696332",
+    "NCT02487407",
+    "NCT01994109",
+    "NCT02781454"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 198,
+   "lane": 1,
+   "ncts": [
+    "NCT04436497",
+    "NCT05136885",
+    "NCT04436510",
+    "NCT02794857",
+    "NCT04326283"
+   ],
+   "done": false,
+   "attempts": []
+  },
+  {
+   "i": 199,
+   "lane": 2,
+   "ncts": [
+    "NCT02450552",
+    "NCT00424463",
+    "NCT05053035",
+    "NCT03427086",
+    "NCT01753076"
+   ],
+   "done": false,
+   "attempts": []
+  }
+ ]
+}

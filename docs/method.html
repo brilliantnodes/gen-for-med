@@ -16,15 +16,23 @@
 <p>A verdict becomes UNCLEAR, with the reason stored, if its quote is not word for word inside one segment of the fetched record; is not about a primary outcome; speaks of a secondary endpoint, subgroup or per-protocol result; rests only on one group's number; calls a "trend" or "not statistically significant" result MET; or claims MET for a superiority trial whose every posted primary p-value is 0.05 or higher.</p>
 <h2>3. Two kinds of challenge</h2>
 <p><b>GenLayer appeal:</b> more validators re-judge the same transaction. <b>Reopen:</b> a new transaction with new evidence (new results, a paper, a regulator page); the old ruling stays in the history.</p>
-<h2>4. Error rates</h2>
-<p class="caveat">To be filled after blind labelling: 60 hard trials (non-inferiority, stopped early, co-primary endpoints, results without p-values, paper-only, ALS), two blind passes with the <a href="https://github.com/brilliantnodes/gen-for-med/blob/main/docs/rulebook.md">rulebook</a>, agreement reported. Then: coverage and accuracy of the plain p&lt;0.05 rule and of the validators, with the confusion matrix. Already known: the plain rule gives no answer for 477 of the 1,000 selected trials.</p>
-<table><thead><tr><th>measure</th><th>plain p&lt;0.05 rule</th><th>validators</th></tr></thead>
-<tr><td>coverage on the 1,000</td><td class="mono">523 / 1,000</td><td class="mono">pending</td></tr>
-<tr><td>accuracy on the hand-checked 60</td><td class="mono">pending</td><td class="mono">pending</td></tr>
-<tr><td>agreement between our two blind passes</td><td colspan="2" class="mono">pending</td></tr></table>
+<h2>4. Error rates (the headline)</h2>
+<p>60 hard trials (non-inferiority, stopped early, co-primary endpoints, results without p-values, paper-only, ALS, controls) were labelled by hand in two blind passes with the <a href="https://github.com/brilliantnodes/gen-for-med/blob/main/docs/rulebook-v2.md">rulebook</a> (agreement before adjudication: verdict 55/60, kappa 0.90; MET vs not-MET 59/60, kappa 0.96). The labels were frozen before any comparison. Then the validators (contract v2) and the plain p&lt;0.05 rule were scored on the same trials.</p>
+<table id="acc"><thead><tr><th>measure</th><th>validators</th><th>plain p&lt;0.05 rule</th></tr></thead><tbody><tr><td colspan="3" class="hint">loading</td></tr></tbody></table>
+<p class="hint" id="accnote"></p>
+<p class="caveat">These are hard cases on purpose, so the numbers describe hard cases, not an average trial. Intervals are Wilson 95%. We are not clinicians. Every trial, label and verdict: <a href="https://github.com/brilliantnodes/gen-for-med/blob/main/eval/ACCURACY.md">eval/ACCURACY.md</a>.</p>
 <h2>5. The selection</h2>
 <p>Frozen before any validator run (6 Dec 2026, 20:40 Dubai time): every eligible trial from fixed ClinicalTrials.gov queries, ordered by a published hash; 886 cancer phase 3 + 114 ALS. Details in <a href="https://github.com/brilliantnodes/gen-for-med/blob/main/data/selection/RULE.md">RULE.md</a>.</p>
 <h2>6. Wording</h2>
 <p>"Did not meet its primary endpoint", never "failed drug". Sponsor names stay in the data, not in headlines. We are not clinicians; clinicians are invited to challenge any verdict.</p></div></main><footer><div class="wrap">Gen for Med by Brilliant Nodes, a GenLayer project. Code MIT, data CC BY 4.0. Registry data from ClinicalTrials.gov (U.S. National Library of Medicine); papers via Europe PMC. Research record, not medical advice. No money, no token, no trading.
 <a href="https://github.com/brilliantnodes/gen-for-med">Source</a></div></footer>
-<script src="assets/site.js"></script></body></html>
+<script src="assets/site.js"></script>
+<script>
+fetch("data/accuracy.json").then((r) => r.json()).then((a) => {
+  const f = (x) => !x || !x.n ? "n/a" : `${x.k}/${x.n} = ${Math.round(100 * x.wilson[0])}% <span class="hint">(${Math.round(100 * x.wilson[1])}-${Math.round(100 * x.wilson[2])})</span>`;
+  const rows = [["coverage (gives a verdict)", "coverage"], ["exact verdict, when it answers", "exact_when_answering"], ["MET vs not-MET, when it answers", "met_vs_not_when_answering"],
+    ["exact over all 60 (abstaining counts wrong unless the hand label is UNCLEAR)", "end_to_end_exact"], ["hand-MET trials it calls met", "hand_met_found"], ["hand not-MET trials it calls not met", "hand_not_met_found"]];
+  document.querySelector("#acc tbody").innerHTML = rows.map(([l, k]) => `<tr><td>${l}</td><td class="mono">${f(a.validators[k])}</td><td class="mono">${f(a.plain_rule_same_trials[k])}</td></tr>`).join("");
+  document.getElementById("accnote").textContent = `Run ${a.run}; ${a.n - a.missing_from_run.length} of ${a.n} hand-checked trials judged so far.`;
+}).catch(() => { document.querySelector("#acc tbody").innerHTML = '<tr><td colspan="3">Accuracy will appear when the hand-checked trials have been judged.</td></tr>'; });
+</script></body></html>

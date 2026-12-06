@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the static site's data from the frozen selection and from live contracts on Studio.
 
-    /home/claude/live-venv/bin/python tools/site_data.py l1e relyvrio3      # tags of examples/live-<tag>.json to show
+    /home/claude/live-venv/bin/python tools/site_data.py --runs full-v2 --live relyvrio5
 
 docs/data/selection.json: the frozen 1,000 with registry-derived features. docs/data/verdicts.json and .csv: every
 trial read on the named live contracts (latest ruling per trial; a later tag wins), with its contract address and the
@@ -27,40 +27,58 @@ def selection():
     (ROOT / "docs" / "data" / "selection.json").write_text(json.dumps(out, separators=(",", ":")))
 
 
-def verdicts(tags):
-    rows = {}
-    last = None
-    for tag in tags:
+def rows_of_contract(addr, run, code_sha, sel):
+    out, start = {}, 0
+    while True:
+        page = view(addr, "list_trials", [start, 100])
+        if not page:
+            break
+        for r in page:
+            seg = r.get("segment", "")
+            out[r["nct"]] = {"nct": r["nct"], "state": r["state"], "verdict": r.get("verdict", ""), "design": r.get("design", ""),
+                             "code": r.get("code", ""), "quote": r.get("quote", ""), "segment": seg,
+                             "paper_pmid": seg[1:].split(".")[0] if seg.startswith("P") else "", "why": "",
+                             "phase": r.get("phase", ""), "area": r.get("area", ""), "naive": r.get("naive", ""),
+                             "title": (sel.get(r["nct"]) or {}).get("title", ""), "contract": addr, "run": run, "code_sha256": code_sha}
+        start += len(page)
+    return out
+
+
+def verdicts(run_tags, live_tags):
+    sel = {r["nct"]: r for r in json.loads((ROOT / "docs" / "data" / "selection.json").read_text())["rows"]}
+    rows, last = {}, None
+    for tag in run_tags:  # checkpointed runs (tools/run.py): every lane contract, retired ones first
+        rec = json.loads((ROOT / "examples" / f"run-{tag}.json").read_text())
+        for lane in rec["lanes"].values():
+            for c in [x["contract"] for x in lane.get("retired", [])] + ([lane["contract"]] if lane.get("contract") else []):
+                rows.update(rows_of_contract(c, tag, rec["code_sha256"], sel))
+                last = (tag, c, rec["code_sha256"])
+    for tag in live_tags:  # showcase runs (tools/live.py): full rulings with the model's one-line reason
         rec = json.loads((ROOT / "examples" / f"live-{tag}.json").read_text())
         addr = rec["contract"]
-        last = (tag, addr, rec["code_sha256"])
-        start = 0
-        while True:
-            page = view(addr, "list_trials", [start, 100])
-            if not page:
-                break
-            for r in page:
-                t = view(addr, "get_trial", [r["nct"]])
-                cur, f = t["rulings"][-1], t["facts"]
-                rows[t["nct"]] = {"nct": t["nct"], "state": t["state"], "verdict": t.get("verdict", ""), "design": t.get("design", ""),
-                                  "code": cur.get("code", ""), "model_verdict": cur.get("model_verdict", ""), "quote": cur.get("quote", ""),
-                                  "segment": cur.get("segment", ""), "why": cur.get("why", ""), "paper_pmid": (cur.get("paper") or {}).get("pmid", ""),
-                                  "paper_journal": (cur.get("paper") or {}).get("journal", ""), "ruling": cur["seq"],
-                                  "registry_last_update": cur.get("registry_last_update", ""), "phase": f.get("phase", ""), "area": f.get("area", ""),
-                                  "endpoint_type": f.get("endpoint_type", ""), "naive": f.get("naive", ""), "title": f.get("title", ""),
-                                  "contract": addr, "run": tag, "code_sha256": rec["code_sha256"]}
-            start += len(page)
+        for n, r in rows_of_contract(addr, tag, rec["code_sha256"], sel).items():
+            t = view(addr, "get_trial", [n])
+            cur = t["rulings"][-1]
+            r.update({"why": cur.get("why", ""), "model_verdict": cur.get("model_verdict", ""), "title": t["facts"].get("title", r["title"]),
+                      "paper_pmid": (cur.get("paper") or {}).get("pmid", r["paper_pmid"]), "showcase": True})
+            rows[n] = r
     data = sorted(rows.values(), key=lambda r: r["nct"])
+    keys = sorted({k for r in data for k in r}, key=lambda k: list(data[0].keys()).index(k) if k in data[0] else 99)
     d = ROOT / "docs" / "data"
     (d / "verdicts.json").write_text(json.dumps({"licence": "CC BY 4.0", "network": "studionet", "rows": data}, indent=1))
     with open(d / "verdicts.csv", "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(data[0].keys()))
+        w = csv.DictWriter(fh, fieldnames=keys)
         w.writeheader()
         w.writerows(data)
-    (d / "contract.json").write_text(json.dumps({"network": "studionet", "address": last[1], "run": last[0], "code_sha256": last[2]}, indent=1))
+    if last:
+        (d / "contract.json").write_text(json.dumps({"network": "studionet", "address": last[1], "run": last[0], "code_sha256": last[2]}, indent=1))
     print(len(data), "trials")
 
 
 if __name__ == "__main__":
+    # usage: site_data.py --runs full-v2 --live relyvrio5
+    a = sys.argv[1:]
+    runs = a[a.index("--runs") + 1].split(",") if "--runs" in a else []
+    live = a[a.index("--live") + 1].split(",") if "--live" in a else []
     selection()
-    verdicts(sys.argv[1:])
+    verdicts(runs, live)

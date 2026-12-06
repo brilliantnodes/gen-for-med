@@ -621,7 +621,7 @@ def stop(C, why, verdict, **kw):
 
 
 def test_v2_version_constant(C):
-    assert C.VERSION.startswith("gen-for-med v2") and "rulebook v2" in C.build_prompt(["x"])
+    assert C.VERSION.startswith("gen-for-med v2.1") and "rulebook v2" in C.build_prompt(["x"])
 
 
 @pytest.mark.parametrize("why,verdict,code", [
@@ -699,3 +699,30 @@ def test_v2_prompt_rules_present(C):
     for w in ("ANOTHER trial's result", "futility boundary", "efficacy boundary", "95% CI excluding the null", "Power or sample size never decides",
               "different trial, phase or part", "EVERY primary is such a safety outcome"):
         assert w in pr
+
+
+# ---------------------------------------------------------------- v2.1 (after the first v2 batches: checks that were too strict)
+
+
+def test_v21_similar_trial_stop_is_other(C):
+    why = "The DMC recommended halting the study based on a lack of efficacy in a similar trial."
+    assert stop(C, why, "STOPPED_OTHER")["code"] == ""
+    assert stop(C, why, "STOPPED_FUTILITY")["code"] == "Q_STOP_REASON"
+
+
+def test_v21_low_probability_is_futility(C):
+    why = "Enrollment was stopped early as a result of the low probability of achieving PFS superiority with full enrollment."
+    assert stop(C, why, "STOPPED_FUTILITY")["verdict"] == "STOPPED_FUTILITY"
+
+
+def test_v21_stop_reason_next_to_the_quote(C):
+    p = paper(abstract="The OS interim analysis met the futility criterion. Per data and safety monitoring committee recommendation, the study was unblinded and treatment was discontinued. Quality of life was similar.")
+    q = "the study was unblinded and treatment was discontinued"
+    assert chk(C, ans(verdict="STOPPED_FUTILITY", segment="P31000001.abstract", quote=q), paper_rec=p)["verdict"] == "STOPPED_FUTILITY"
+    far = paper(abstract="The study was unblinded and treatment was discontinued. " + "Filler sentence about methods. " * 20 + "Futility was discussed in a later review.")
+    assert chk(C, ans(verdict="STOPPED_FUTILITY", segment="P31000001.abstract", quote="The study was unblinded and treatment was discontinued"), paper_rec=far)["code"] == "Q_STOP_REASON"
+
+
+def test_v21_model_unclear_with_null_fields(C):
+    r = chk(C, {"nct": nct(1), "verdict": "UNCLEAR", "design": None, "quote": "", "segment": None, "why": "No results."})
+    assert (r["verdict"], r["code"], r["design"]) == ("UNCLEAR", "M_UNCLEAR", "OTHER")

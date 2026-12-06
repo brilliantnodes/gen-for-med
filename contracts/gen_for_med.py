@@ -26,7 +26,7 @@ import json
 import re
 import unicodedata
 
-VERSION = "gen-for-med v2 (rulebook v2, 6 Dec 2026)"
+VERSION = "gen-for-med v2.1 (rulebook v2, 6 Dec 2026)"
 VERDICTS = ("MET", "NOT_MET", "MIXED", "STOPPED_EFFICACY", "STOPPED_FUTILITY", "STOPPED_SAFETY", "STOPPED_OTHER", "UNCLEAR")
 DESIGNS = ("SUPERIORITY", "NON_INFERIORITY", "SINGLE_ARM", "OTHER")
 STATES = ("RULED", "NO_EVIDENCE", "NOT_FOUND", "NOT_ELIGIBLE")
@@ -396,13 +396,13 @@ HEDGE_RE = (r"\btrend|numerical|did not reach|not reach|not statistically signif
             r"was not (significantly|statistically)|not (significantly )?different|similar between|no (difference|benefit|improvement)")
 POSITIVE_RE = r"\b(met|achieved|reached) (its|the|both|all|their) (co-?)?primary|significantly (improved|prolonged|longer|reduced|increased)|was superior|superiority was"
 NEGATION_RE = r"\bnot\b|\bno\b|n't|fail|neither|nor"
-STOP_WORDS = {"STOPPED_FUTILITY": r"futil|unlikely to (meet|achieve|show|demonstrate|reach)|lack of (efficacy|benefit)|no (efficacy|benefit)|insufficient (efficacy|benefit)|conditional power",
+STOP_WORDS = {"STOPPED_FUTILITY": r"futil|unlikely to (meet|achieve|show|demonstrate|reach)|lack of (efficacy|benefit)|no (efficacy|benefit)|insufficient (efficacy|benefit)|conditional power|low (probability|chance|likelihood)",
               "STOPPED_EFFICACY": r"efficac|benefit|superior|positive|overwhelming|met (its|the) primary|primary (end ?point|outcome) (was )?met",
               "STOPPED_SAFETY": r"safety|toxicit|adverse|death|harm|risk|tolerab"}
 EFFICACY_DENIAL = r"futil|lack of (efficacy|benefit)|no (efficacy|benefit)|unlikely|insufficient"
 CRITERION_RE = (r"\b(was|were|is|are|would be|will be) considered|sample size|power to detect|(was|were|is) designed to|was planned|were planned|"
                 r"significance level|(two|one)-(tailed|sided) p ?-?values? of|alpha (of|level|was set)|assum(ed|ing) (a|an|that)")
-OTHER_TRIAL_RE = r"\b(another|other|sister|companion|parallel|related|second) (phase \d+ )?(trial|study|studies)\b|results? (of|from) (a|an|the) (similar|separate) (trial|study)"
+OTHER_TRIAL_RE = r"\b(another|other|sister|companion|parallel|related|second|similar|separate|external|previous|earlier) (phase \d+ )?(trial|study|studies)\b"
 STOP_FUTILITY_RE = r"(stopped|closed|terminated|halted|discontinued|ended)[^.;]{0,80}futil|futil[^.;]{0,80}(stopped|closed|terminated|halted|discontinued|ended)"
 STOP_EFFICACY_RE = (r"(stopped|terminated|halted|unblinded|ended)[^.;]{0,80}(efficacy|stopping) boundary|"
                     r"(efficacy|stopping) boundary[^.;]{0,80}(stopped|terminated|halted|unblinded|ended|cross(ed)?[- ]over)")
@@ -440,6 +440,16 @@ def words(s: str) -> set:
     return {w for w in re.findall(r"[a-z][a-z0-9\-]{4,}", s) if w not in GENERIC}
 
 
+def around(text: str, quote_f: str, reach: int = 220) -> str:
+    """The folded text of a segment within `reach` characters of where the quote sits (v2.1: a stop quote may leave the
+    reason in the next clause). Empty if the quote cannot be located character for character."""
+    t = fold(text)
+    i = t.find(quote_f[:40])
+    if i < 0:
+        return ""
+    return t[max(0, i - reach): i + len(quote_f) + reach]
+
+
 def speaks_of_primary(kind: str, quote_f: str, facts: dict) -> bool:
     if kind in ("PRIMARY_REGISTERED", "PRIMARY_RESULT", "PRIMARY_VALUE"):
         return True
@@ -466,6 +476,10 @@ def check_trial(ans, segs: list, facts: dict) -> dict:
     q, sid, why = ans.get("quote"), ans.get("segment"), ans.get("why")
     out["why"] = cut(why, MAX_WHY) if isinstance(why, str) else ""
     out["model_verdict"] = v if v in VERDICTS else ""
+    if v == "UNCLEAR":  # v2.1: an abstention is an abstention, whatever the other fields hold
+        out["code"], out["design"] = "M_UNCLEAR", dsg if dsg in DESIGNS else "OTHER"
+        out["quote"], out["segment"] = (clean(q, MAX_QUOTE + 40) if isinstance(q, str) else ""), (cut(sid, 60) if isinstance(sid, str) else "")
+        return out
     if v not in VERDICTS or dsg not in DESIGNS or not isinstance(q, str) or not isinstance(sid, str):
         out["code"] = "S_SCHEMA"
         return out
@@ -498,10 +512,11 @@ def check_trial(ans, segs: list, facts: dict) -> dict:
             out["code"] = "Q_NOT_PRIMARY"
             return out
         rx = STOP_WORDS.get(v)
-        if rx and not re.search(rx, qf):
+        ctx = around(seg[2], qf)  # v2.1: the reason may sit in the same sentence as the quote, next to it
+        if rx and not re.search(rx, qf) and not re.search(rx, ctx):
             out["code"] = "Q_STOP_REASON"
             return out
-        if v == "STOPPED_EFFICACY" and re.search(EFFICACY_DENIAL, qf):
+        if v == "STOPPED_EFFICACY" and (re.search(EFFICACY_DENIAL, qf) or re.search(EFFICACY_DENIAL, ctx)):
             out["code"] = "Q_STOP_REASON"
             return out
     else:

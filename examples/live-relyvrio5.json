@@ -1,0 +1,87 @@
+{
+ "kind": "live",
+ "tag": "relyvrio5",
+ "network": "studionet",
+ "code_sha256": "b4cf9f32fc8b55daa7729940ad7c6637629bef527a60e8dbbcd2678cd1c1b03e",
+ "rows": [
+  {
+   "step": "deploy",
+   "contract": "0x6f09f408b49a74eBc64a01B69491B004d3362811",
+   "tx": "0xe164c99afc911f4d38a36db44883af828b8b894180beb7bacea098167f06266e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "seconds": 24,
+   "spent_gen": 0.10000000000001036,
+   "at": "2026-12-06 18:24:45"
+  },
+  {
+   "step": "submit",
+   "attempt": 1,
+   "contract": "0x6f09f408b49a74eBc64a01B69491B004d3362811",
+   "tx": "0x59634d6cb4c555175c9abe9026bb5ed618585233ca4b2b9aeaeb2799bcbd5f2a",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "seconds": 372,
+   "spent_wei": 78628000000823,
+   "spent_gen": 7.8628000000823e-05,
+   "fee_value_wei": 100000000000010352,
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "idle": 2
+   },
+   "ncts": [
+    "NCT03127514",
+    "NCT05021536"
+   ],
+   "result": {
+    "batch": "OK",
+    "trials": [
+     {
+      "code": "",
+      "design": "SUPERIORITY",
+      "nct": "NCT03127514",
+      "quote": "p-value 0.03",
+      "ruling": 0,
+      "segment": "R.result.1.analysis.1",
+      "state": "RULED",
+      "verdict": "MET"
+     },
+     {
+      "code": "S_SCHEMA",
+      "design": "OTHER",
+      "nct": "NCT05021536",
+      "quote": "",
+      "ruling": 1,
+      "segment": "",
+      "state": "RULED",
+      "verdict": "UNCLEAR"
+     }
+    ]
+   },
+   "at": "2026-12-06 18:30:58"
+  }
+ ],
+ "started": "2026-12-06 18:24:20",
+ "contract": "0x6f09f408b49a74eBc64a01B69491B004d3362811",
+ "totals": {
+  "batches": 1,
+  "forecasts": 0,
+  "rulings": 2,
+  "states": {
+   "RULED": 2
+  },
+  "trials": 2,
+  "verdicts": {
+   "MET": 1,
+   "UNCLEAR": 1
+  }
+ },
+ "finished": "2026-12-06 18:30:58"
+}

@@ -58,13 +58,13 @@ def pilot30() -> list:
 
 
 class State:
-    def __init__(self, tag, ncts, lanes):
+    def __init__(self, tag, ncts, lanes, size=10):
         self.path = ROOT / "examples" / f"run-{tag}.json"
         if self.path.exists():
             self.d = json.loads(self.path.read_text())
         else:
-            batches = [{"i": i, "lane": i % lanes, "ncts": ncts[k:k + 10], "done": False, "attempts": []}
-                       for i, k in enumerate(range(0, len(ncts), 10))]
+            batches = [{"i": i, "lane": i % lanes, "ncts": ncts[k:k + size], "done": False, "attempts": []}
+                       for i, k in enumerate(range(0, len(ncts), size))]
             self.d = {"tag": tag, "network": "studionet", "code_sha256": hashlib.sha256(CODE.read_bytes()).hexdigest(),
                       "created": utc(), "lanes": {str(x): {} for x in range(lanes)}, "batches": batches}
         self.save()
@@ -94,6 +94,22 @@ def record(st, b, att, res, t0):
     b["done"] = ok
     st.save()
     return r
+
+
+def judged_elsewhere(tags) -> dict:
+    """NCT -> run tag, for trials an ACCEPTED batch of another run (same contract version) already judged."""
+    out = {}
+    for t in tags:
+        f = ROOT / "examples" / f"run-{t}.json"
+        if not f.exists():
+            continue
+        for b in json.loads(f.read_text())["batches"]:
+            for a in b["attempts"]:
+                r = a.get("result")
+                if isinstance(r, dict) and r.get("batch") == "OK" and a.get("status") in TAKEN:
+                    for x in r["trials"]:
+                        out[x["nct"]] = t
+    return out
 
 
 def deploy_lane(st, role, info, lane):
@@ -129,10 +145,10 @@ def lane_worker(st, tag, lane, deadline):
             att = b["attempts"][-1]
             sent = calendar.timegm(time.strptime(att["sent"], "%Y-%m-%d %H:%M:%S"))
             t0 = time.time()
-            if time.time() - sent > WAIT:
-                res = {"status": "STUDIO_STALL", "execution": None, "result": None, "votes": {}}
-            else:
-                res = finish(role, att["tx"])
+            res = finish(role, att["tx"])  # slow is not stalled: wait for the receipt
+            if res["status"] == "STUDIO_STALL" and time.time() - sent < 2700:
+                log(f"[lane {lane} batch {b['i']}] still running after {round(time.time() - sent)} s; next chunk polls again")
+                continue
             record(st, b, att, res, t0)
             log(f"[lane {lane} batch {b['i']}] resumed {att['status']}")
             if att["status"] == "STUDIO_STALL":  # a stalled queue: this lane moves to a fresh contract
@@ -142,6 +158,15 @@ def lane_worker(st, tag, lane, deadline):
                 continue
         if len(b["attempts"]) >= 4 or time.time() > deadline:
             continue
+        judged = judged_elsewhere(st.skip_from)
+        todo = [n for n in b["ncts"] if n not in judged]
+        if not todo:
+            b["done"], b["judged_in"] = True, sorted({judged[n] for n in b["ncts"]})
+            st.save()
+            continue
+        if todo != b["ncts"]:
+            b["skipped_judged_elsewhere"] = sorted(set(b["ncts"]) - set(todo))
+            b["ncts"] = todo
         addr = info["contract"]
         args = [",".join(b["ncts"])]
         t0 = time.time()
@@ -165,7 +190,17 @@ def main():
     lanes = int(a[a.index("--contracts") + 1]) if "--contracts" in a else 4
     minutes = float(a[a.index("--minutes") + 1]) if "--minutes" in a else 8
     ncts = pilot30() if which == "pilot30" else all_ordered()
-    st = State(tag, ncts, lanes)
+    size = int(a[a.index("--size") + 1]) if "--size" in a else 10
+    st = State(tag, ncts, lanes, size)
+    st.skip_from = a[a.index("--skip-from") + 1].split(",") if "--skip-from" in a else []
+    if lanes > len(st.d["lanes"]):  # more lanes: unsent batches are dealt round-robin over all lanes
+        for x in range(len(st.d["lanes"]), lanes):
+            st.d["lanes"][str(x)] = {}
+        fresh = [b for b in st.d["batches"] if not b["attempts"] and not b["done"]]
+        for k, b in enumerate(fresh):
+            b["lane"] = k % lanes
+        st.save()
+    lanes = len(st.d["lanes"])
     deadline = time.time() + minutes * 60
     th = [threading.Thread(target=lane_worker, args=(st, tag, x, deadline)) for x in range(lanes)]
     for t in th:
