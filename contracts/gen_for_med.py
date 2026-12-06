@@ -22,11 +22,12 @@ from genlayer import *
 
 # ==== gfm_core: begin (pure Python, no GenLayer imports; the tests execute this block directly) ====
 import hashlib
+import html
 import json
 import re
 import unicodedata
 
-VERSION = "gen-for-med v2.1 (rulebook v2, 6 Dec 2026)"
+VERSION = "gen-for-med v2.2 (rulebook v2, 7 Dec 2026)"
 VERDICTS = ("MET", "NOT_MET", "MIXED", "STOPPED_EFFICACY", "STOPPED_FUTILITY", "STOPPED_SAFETY", "STOPPED_OTHER", "UNCLEAR")
 DESIGNS = ("SUPERIORITY", "NON_INFERIORITY", "SINGLE_ARM", "OTHER")
 STATES = ("RULED", "NO_EVIDENCE", "NOT_FOUND", "NOT_ELIGIBLE")
@@ -60,7 +61,7 @@ ZERO_WIDTH = ("​", "‌", "‍", "⁠", "⁡", "⁢", "⁣", "⁤", "﻿", "­
 BIDI = ("‪", "‫", "‬", "‭", "‮", "⁦", "⁧", "⁨", "⁩", "‎", "‏", "؜")
 FOLD = {"‘": "'", "’": "'", "‚": "'", "‛": "'", "′": "'", "“": '"', "”": '"', "„": '"',
         "‟": '"', "″": '"', "‐": "-", "‑": "-", "‒": "-", "–": "-", "—": "-", "―": "-",
-        "−": "-", " ": " ", "　": " ", "≤": "<=", "≥": ">="}
+        "−": "-", " ": " ", "　": " ", "≤": "<=", "≥": ">=", "⩾": ">=", "⩽": "<="}
 
 
 # ------------------------------------------------------------------ text
@@ -82,8 +83,11 @@ def clean(s, limit: int = 0) -> str:
     stripped, whitespace collapsed. Cut at `limit` characters (whole segment; the cut is the same on every node)."""
     if s is None:
         return ""
-    t = re.sub(r"<[^>]{0,200}>", " ", str(s))
-    t = t.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&").replace("&quot;", '"').replace("&#39;", "'")
+    # v2.2: inline tags (italics, superscripts) join their text without a space; other tags are a space; every HTML
+    # entity is decoded (numeric ones too: &#8805; is the same character the model copies)
+    t = re.sub(r"</?(i|b|em|strong|sup|sub|span|u|small|sc|italic|bold)\b[^>]{0,100}>", "", str(s), flags=re.I)
+    t = re.sub(r"<[^>]{0,200}>", " ", t)
+    t = html.unescape(t)
     t = " ".join(strip_controls(unicodedata.normalize("NFKC", t)).split())
     return t[:limit] if limit else t
 
@@ -91,6 +95,7 @@ def clean(s, limit: int = 0) -> str:
 def fold(s: str) -> str:
     """The form quotes are matched in: cleaned, typographic quotes and dashes folded, case folded."""
     t = clean(s)
+    t = re.sub(r"(?<=\d)[\u00b7\u2219\u22c5](?=\d)", ".", t)  # v2.2: a decimal middle dot (0·42, The Lancet) is a decimal point
     return " ".join("".join(FOLD.get(c, c) for c in t).casefold().split())
 
 
@@ -385,9 +390,9 @@ GENERIC = {"survival", "overall", "rate", "rates", "time", "response", "patients
            "group", "groups", "arm", "arms", "randomized", "randomization", "years", "year", "days", "proportion", "until",
            "first", "date", "from", "with", "that", "this", "which", "were", "will", "after", "evaluated", "including", "using",
            "versus", "compared", "between", "death", "cause", "disease", "progression", "related"}
-ALIASES = {"OS": (r"overall survival", r"\bos\b"), "PFS": (r"progression[- ]free", r"\bpfs\b", r"time to progression"),
+ALIASES = {"SURVIVAL_OTHER": (r"\bsurvival\b", r"\bdeath\b"), "OS": (r"overall survival", r"\bos\b", r"(hazard ratio|\bhr\b)[^.;]{0,20}\bdeath\b"), "PFS": (r"progression[- ]free", r"\bpfs\b", r"time to progression"),
            "EFS_DFS": (r"(disease|event|relapse|recurrence|metastasis)[- ]free", r"\b(dfs|efs|rfs|idfs|mfs)\b"),
-           "PCR": (r"pathologic(al)? complete", r"\bpcr\b"), "RESPONSE": (r"response rate", r"objective response", r"\borr\b", r"complete remission"),
+           "PCR": (r"pathologic(al)? complete", r"\bpcr\b"), "RESPONSE": (r"response rate", r"objective response", r"\borr\b", r"complete remission", r"complete response", r"\bn?cr\b"),
            "FUNCTION": (r"alsfrs", r"functional rating", r"vital capacity", r"\bfvc\b")}
 PRIMARY_PHRASE = r"primary (end ?-?point|outcome|efficacy|objective|analysis|hypothesis)|co-?primary"
 SECONDARY_RE = r"secondary|exploratory|subgroup|post[- ]hoc|per[- ]protocol"
@@ -434,6 +439,69 @@ def on_segment(quote: str, text: str) -> bool:
     if not q or len(q) > len(t):
         return False
     return (" " + " ".join(q) + " ") in (" " + " ".join(t) + " ")
+
+
+def _family(sid: str) -> str:
+    """Segments rendered from one posted analysis (p-value, estimate, method, comment) or one result's group values form
+    a family: in v1 they were one line, and a quote that runs across them word for word is still verbatim (v2.2)."""
+    m = re.match(r"^(R\.result\.\d+\.analysis\.\d+)(\.(estimate|method|comment))?$", sid)
+    if m:
+        return m.group(1)
+    m = re.match(r"^(R\.result\.\d+\.value)\.\d+$", sid)
+    return m.group(1) if m else ""
+
+
+def _pieces_in(pieces: list, text: str) -> bool:
+    t = " " + " ".join(tokens(text)) + " "
+    at = 0
+    for pc in pieces:
+        k = t.find(" " + " ".join(pc) + " ", at)
+        if k < 0:
+            return False
+        at = k + 1
+    return True
+
+
+def locate(quote: str, sid, segs: list):
+    """Where a quote is, word for word: (segment id, kind, text) or None. In order: the named segment; any one
+    segment; one family of rendered analysis segments; and, for a quote with an ellipsis ("..."), every piece in
+    order inside one segment or family (each piece at least 2 words). Punctuation and spacing never decide."""
+    qf = fold(quote)
+    named = next((s for s in segs if s[0] == sid), None)
+    if named is not None and on_segment(qf, named[2]):
+        return named
+    for s in segs:
+        if on_segment(qf, s[2]):
+            return s
+    fams = {}
+    for s in segs:
+        f = _family(s[0])
+        if f:
+            fams.setdefault(f, [f, s[1], ""])
+            fams[f][2] += " " + s[2]
+    cands = [tuple(v) for v in fams.values()]
+    for c in cands:
+        if on_segment(qf, c[2]):
+            return c
+    pieces = [tokens(x) for x in re.split(r"\.\.\.|\u2026", quote)]
+    pieces = [x for x in pieces if x]
+    if len(pieces) >= 2 and all(len(x) >= 2 for x in pieces):
+        for c in list(segs) + cands:
+            if _pieces_in(pieces, c[2]):
+                return c
+    return None
+
+
+def sentence_of(text: str, quote: str) -> str:
+    """The sentence (or up to three consecutive sentences) of a paper segment that holds the quote (v2.2: a quote of
+    the statistic alone may leave the endpoint's name earlier in its own sentence)."""
+    sents = re.split(r"(?<=[.;!?])\s+(?=[A-Z(\[])", clean(text))
+    q = [x for x in (tokens(y) for y in re.split(r"\.\.\.|\u2026", quote)) if x]
+    for w in (1, 2, 3):
+        for i in range(len(sents) - w + 1):
+            if q and _pieces_in(q, " ".join(sents[i:i + w])):
+                return " ".join(sents[i:i + w])
+    return ""
 
 
 def words(s: str) -> set:
@@ -491,11 +559,7 @@ def check_trial(ans, segs: list, facts: dict) -> dict:
     if len(qf) < MIN_QUOTE or len(qf) > MAX_QUOTE:
         out["code"] = "Q_SHORT"
         return out
-    seg = next((s for s in segs if s[0] == sid), None)
-    if seg is None or not on_segment(qf, seg[2]):
-        # the segment id is a hint: a quote that is word for word inside another segment is checked against the first
-        # such segment (live batch L1c: models wrote the quote into the segment field)
-        seg = next((s for s in segs if on_segment(qf, s[2])), None)
+    seg = locate(q, sid.strip().strip("[]"), segs)  # the segment id is a hint (live batch L1c)
     if seg is None:
         out["code"] = "Q_NOT_ON_PAGE"
         return out
@@ -520,11 +584,17 @@ def check_trial(ans, segs: list, facts: dict) -> dict:
             out["code"] = "Q_STOP_REASON"
             return out
     else:
-        if kind not in ("PRIMARY_REGISTERED", "PRIMARY_RESULT") and re.search(SECONDARY_RE, qf) and not re.search(PRIMARY_PHRASE, qf):
+        ctx = qf
+        if kind in ("PAPER", "PAPER_TITLE") and not speaks_of_primary(kind, qf, facts):
+            ctx = qf + " " + fold(sentence_of(seg[2], q))  # v2.2: the quote's own sentence may name the endpoint
+        if kind not in ("PRIMARY_REGISTERED", "PRIMARY_RESULT") and re.search(SECONDARY_RE, ctx) and not re.search(PRIMARY_PHRASE, ctx):
             out["code"] = "Q_SECONDARY"
             return out
-        if not speaks_of_primary(kind, qf, facts):
+        if not speaks_of_primary(kind, ctx, facts):
             out["code"] = "Q_NOT_PRIMARY"
+            return out
+        if v in ("MET", "STOPPED_EFFICACY") and ctx != qf and re.search(HEDGE_RE, ctx):
+            out["code"] = "Q_HEDGE"
             return out
     if v in ("MET", "NOT_MET", "MIXED") and re.search(CRITERION_RE, qf) and not re.search(RESULT_RE, qf):
         out["code"] = "Q_CRITERION"  # the quote states a rule (alpha, sample size), not a result (live run relyvrio2)

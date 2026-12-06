@@ -621,7 +621,7 @@ def stop(C, why, verdict, **kw):
 
 
 def test_v2_version_constant(C):
-    assert C.VERSION.startswith("gen-for-med v2.1") and "rulebook v2" in C.build_prompt(["x"])
+    assert C.VERSION.startswith("gen-for-med v2.2") and "rulebook v2" in C.build_prompt(["x"])
 
 
 @pytest.mark.parametrize("why,verdict,code", [
@@ -726,3 +726,75 @@ def test_v21_stop_reason_next_to_the_quote(C):
 def test_v21_model_unclear_with_null_fields(C):
     r = chk(C, {"nct": nct(1), "verdict": "UNCLEAR", "design": None, "quote": "", "segment": None, "why": "No results."})
     assert (r["verdict"], r["code"], r["design"]) == ("UNCLEAR", "M_UNCLEAR", "OTHER")
+
+
+# ---------------------------------------------------------------- v2.2 matcher fixes (found in the 83 "not on page" and 84 "not primary" UNCLEARs)
+
+
+def test_v22_quote_across_one_rendered_analysis(C):
+    r = chk(C, ans(segment="R.result.1.analysis.1", quote="p-value 0.003 Hazard Ratio (HR) 0.71 (95% CI 0.58 to 0.86)"))
+    assert (r["verdict"], r["segment"]) == ("MET", "R.result.1.analysis.1")
+    r = chk(C, ans(segment="R.result.1.analysis.1", quote="p-value 0.003; method Log Rank"))
+    assert r["code"] == "Q_NOT_ON_PAGE"  # the estimate sits between them: skipping words is not verbatim
+
+
+def test_v22_quote_across_two_analyses_is_not_verbatim(C):
+    res = [result(analyses=[analysis(p="0.003"), analysis(p="0.40", value="0.95", lo="0.8", hi="1.1")])]
+    q = "p-value 0.003 Hazard Ratio (HR) 0.71 (95% CI 0.58 to 0.86) p-value 0.40"
+    assert chk(C, ans(quote=q), results=res)["code"] == "Q_NOT_ON_PAGE"
+
+
+def test_v22_ellipsis_pieces_in_order(C):
+    p = paper(abstract="The primary end point was disease-free survival. After a median of 5 years, disease-free survival was longer with exampletinib (hazard ratio 0.70; P=0.002).")
+    ok = "The primary end point was disease-free survival ... disease-free survival was longer with exampletinib"
+    assert chk(C, ans(segment="P31000001.abstract", quote=ok), paper_rec=p, primaries=(("Disease-free survival", ""),))["verdict"] == "MET"
+    swapped = "disease-free survival was longer with exampletinib ... The primary end point was disease-free survival"
+    assert chk(C, ans(segment="P31000001.abstract", quote=swapped), paper_rec=p, primaries=(("Disease-free survival", ""),))["code"] == "Q_NOT_ON_PAGE"
+    invented = "The primary end point was disease-free survival ... overall survival was longer"
+    assert chk(C, ans(segment="P31000001.abstract", quote=invented), paper_rec=p)["code"] == "Q_NOT_ON_PAGE"
+
+
+def test_v22_middle_dot_decimals(C):
+    p = paper(abstract="Overall survival was longer with exampletinib (hazard ratio 0·71, 95% CI 0·58–0·86; p=0·001).")
+    r = chk(C, ans(segment="P31000001.abstract", quote="Overall survival was longer with exampletinib (hazard ratio 0.71, 95% CI 0.58-0.86; p=0.001)"), paper_rec=p)
+    assert r["verdict"] == "MET"
+    assert C.fold("1·5 · x") == "1.5 · x"
+
+
+def test_v22_entities_and_inline_tags(C):
+    p = paper(abstract="Overall survival improved (P &lt; 0.001; HR &#8804; 0.8); 10<sup>9</sup> cells/L; <i>post hoc</i> none.")
+    segs = C.segments_of(study(), [C.paper_of(p)])
+    txt = dict((a, c) for a, b, c in segs)["P31000001.abstract"]
+    assert "P < 0.001; HR ≤ 0.8" in txt and "109 cells/L" in txt
+    r = chk(C, ans(segment="P31000001.abstract", quote="Overall survival improved (P < 0.001; HR ≤ 0.8)"), paper_rec=p)
+    assert r["verdict"] == "MET"
+
+
+def test_v22_statistic_named_by_its_sentence(C):
+    p = paper(abstract="Disease-free survival was longer with exampletinib than with placebo (hazard ratio, 0.68; 95% CI, 0.49 to 0.93; P=0.01).")
+    kw = dict(paper_rec=p, primaries=(("Disease-free survival", ""),), results=[result(title="Disease-free survival")])
+    assert chk(C, ans(segment="P31000001.abstract", quote="hazard ratio, 0.68; 95% CI, 0.49 to 0.93; P=0.01"), **kw)["verdict"] == "MET"
+
+
+def test_v22_sentence_about_another_endpoint_still_not_primary(C):
+    p = paper(abstract="Overall survival was longer with exampletinib (hazard ratio, 0.68; P=0.01). Progression-free survival did not differ.")
+    kw = dict(paper_rec=p, primaries=(("Progression-free survival", ""),), results=[result(title="Progression-free survival")])
+    assert chk(C, ans(segment="P31000001.abstract", quote="hazard ratio, 0.68; P=0.01"), **kw)["code"] == "Q_NOT_PRIMARY"
+
+
+def test_v22_sentence_that_is_secondary_or_hedged(C):
+    p = paper(abstract="For the secondary end point of disease-free survival in a subgroup, the hazard ratio was 0.68 (P=0.01). "
+                       "Disease-free survival showed a trend toward benefit (hazard ratio, 0.85; P=0.09).")
+    kw = dict(paper_rec=p, primaries=(("Disease-free survival", ""),), results=[result(title="Disease-free survival")])
+    assert chk(C, ans(segment="P31000001.abstract", quote="the hazard ratio was 0.68 (P=0.01)"), **kw)["code"] == "Q_SECONDARY"
+    assert chk(C, ans(segment="P31000001.abstract", quote="hazard ratio, 0.85; P=0.09"), **kw)["code"] == "Q_HEDGE"
+
+
+def test_v22_bracketed_segment_id_hint(C):
+    assert chk(C, ans(segment="[R.result.1.analysis.1]"))["segment"] == "R.result.1.analysis.1"
+
+
+@pytest.mark.parametrize("measure,q", [("Survival", "hazard ratio for death, 0.50; P=0.04"), ("Complete or near complete response rate", "nCR rates were 22 vs 39%, P=0.03")])
+def test_v22_new_aliases(C, measure, q):
+    p = paper(abstract=q + ".")
+    assert chk(C, ans(segment="P31000001.abstract", quote=q), paper_rec=p, primaries=((measure, ""),))["verdict"] == "MET"

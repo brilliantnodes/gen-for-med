@@ -226,7 +226,10 @@ def main():
     which = a[a.index("--set") + 1]
     lanes = int(a[a.index("--contracts") + 1]) if "--contracts" in a else 4
     minutes = float(a[a.index("--minutes") + 1]) if "--minutes" in a else 8
-    ncts = pilot30() if which == "pilot30" else all_ordered()
+    if which.startswith("list:"):  # a fixed list file, one NCT per line (e.g. eval/rerun-v22-list.txt)
+        ncts = [x.strip() for x in open(ROOT / which[5:]).read().split() if x.strip()]
+    else:
+        ncts = pilot30() if which == "pilot30" else all_ordered()
     size = int(a[a.index("--size") + 1]) if "--size" in a else 10
     st = State(tag, ncts, lanes, size)
     st.skip_from = a[a.index("--skip-from") + 1].split(",") if "--skip-from" in a else []
