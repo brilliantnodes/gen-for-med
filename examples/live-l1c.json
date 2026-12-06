@@ -1,0 +1,174 @@
+{
+ "kind": "live",
+ "tag": "l1c",
+ "network": "studionet",
+ "code_sha256": "eee78e32e153007526e591fa6301c4927089c917da7e4c1f2405fefd7bd57b9f",
+ "rows": [
+  {
+   "step": "deploy",
+   "contract": "0xd8c6b06af2e118002f22f8F3d5c3C11F0D93Df10",
+   "tx": "0x349ef0907f69b1cb62f2d74271b49f36396b233cbec5049c05b584cd98502d81",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "seconds": 9,
+   "spent_gen": 0.10000000000001036,
+   "at": "2026-12-06 17:06:41"
+  },
+  {
+   "step": "submit",
+   "attempt": 1,
+   "contract": "0xd8c6b06af2e118002f22f8F3d5c3C11F0D93Df10",
+   "tx": "0xf57941cfd2af0d43717f1079b2ed00346db72f4a80eb29e41b13175351725df8",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "seconds": 76,
+   "spent_wei": 78628000000823,
+   "spent_gen": 7.8628000000823e-05,
+   "fee_value_wei": 100000000000010352,
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "idle": 2
+   },
+   "ncts": [
+    "NCT01404260",
+    "NCT03093207",
+    "NCT01345175",
+    "NCT02429427",
+    "NCT00601900",
+    "NCT00064077",
+    "NCT01231906",
+    "NCT01806259",
+    "NCT01931150",
+    "NCT06509880"
+   ],
+   "result": {
+    "batch": "OK",
+    "trials": [
+     {
+      "code": "Q_NOT_ON_PAGE",
+      "design": "SUPERIORITY",
+      "nct": "NCT01404260",
+      "quote": "Arm A: Gefitinib+Gemcitabine +Carboplatin: 9.7 (5.9 to 11.3) months",
+      "ruling": 0,
+      "segment": "Arm A: Gefitinib+Gemcitabine +Carboplatin: 9.7 (5.9 to 11.3)",
+      "state": "RULED",
+      "verdict": "UNCLEAR"
+     },
+     {
+      "code": "Q_NOT_ON_PAGE",
+      "design": "SUPERIORITY",
+      "nct": "NCT03093207",
+      "quote": "Test Group: 5.5 mm",
+      "ruling": 1,
+      "segment": "Test Group: 5.5 mm",
+      "state": "RULED",
+      "verdict": "UNCLEAR"
+     },
+     {
+      "code": "Q_NOT_ON_PAGE",
+      "design": "SUPERIORITY",
+      "nct": "NCT01345175",
+      "quote": "Pts Receiving Rifaximin: 30 Participants",
+      "ruling": 2,
+      "segment": "Pts Receiving Rifaximin: 30 Participants",
+      "state": "RULED",
+      "verdict": "UNCLEAR"
+     },
+     {
+      "code": "Q_NOT_ON_PAGE",
+      "design": "SUPERIORITY",
+      "nct": "NCT02429427",
+      "quote": "Celecoxib: 91 (90 to 93) Percentage of participants",
+      "ruling": 3,
+      "segment": "Celecoxib: 91 (90 to 93) Percentage of participants",
+      "state": "RULED",
+      "verdict": "UNCLEAR"
+     },
+     {
+      "code": "Q_NOT_ON_PAGE",
+      "design": "SUPERIORITY",
+      "nct": "NCT00601900",
+      "quote": "Arm I (Endocrine Therapy With Monoclonal Antibody): 20.2 (17 to 24) months",
+      "ruling": 4,
+      "segment": "Arm I (Endocrine Therapy With Monoclonal Antibody): 20.2 (17",
+      "state": "RULED",
+      "verdict": "UNCLEAR"
+     },
+     {
+      "code": "Q_NOT_ON_PAGE",
+      "design": "SUPERIORITY",
+      "nct": "NCT00064077",
+      "quote": "Arm I (Paclitaxel, Cisplatin): 12.87 (10.02 to 16.76) months",
+      "ruling": 5,
+      "segment": "Arm I (Paclitaxel, Cisplatin): 12.87 (10.02 to 16.76) months",
+      "state": "RULED",
+      "verdict": "UNCLEAR"
+     },
+     {
+      "code": "Q_NOT_ON_PAGE",
+      "design": "SUPERIORITY",
+      "nct": "NCT01231906",
+      "quote": "Arm B (Combination Chemotherapy, Topotecan Hydrochloride): 78.79 (73.70 to 83.01) Percent Probability",
+      "ruling": 6,
+      "segment": "Arm B (Combination Chemotherapy, Topotecan Hydrochloride): 7",
+      "state": "RULED",
+      "verdict": "UNCLEAR"
+     },
+     {
+      "code": "Q_NOT_ON_PAGE",
+      "design": "SUPERIORITY",
+      "nct": "NCT01806259",
+      "quote": "Ketorolac 30 mg: 80 Participants",
+      "ruling": 7,
+      "segment": "Ketorolac 30 mg: 80 Participants",
+      "state": "RULED",
+      "verdict": "UNCLEAR"
+     },
+     {
+      "code": "Q_NOT_ON_PAGE",
+      "design": "SUPERIORITY",
+      "nct": "NCT01931150",
+      "quote": "Dapsone LEFT, Moisturizer RIGHT: 4 participants",
+      "ruling": 8,
+      "segment": "Dapsone LEFT, Moisturizer RIGHT: 4 participants",
+      "state": "RULED",
+      "verdict": "UNCLEAR"
+     },
+     {
+      "code": "Q_NOT_ON_PAGE",
+      "design": "SUPERIORITY",
+      "nct": "NCT06509880",
+      "quote": "Main Group: FOLFOX With Sodium Nucleinate: 78.4 percentage",
+      "ruling": 9,
+      "segment": "Main Group: FOLFOX With Sodium Nucleinate: 78.4 percentage",
+      "state": "RULED",
+      "verdict": "UNCLEAR"
+     }
+    ]
+   },
+   "at": "2026-12-06 17:07:57"
+  }
+ ],
+ "started": "2026-12-06 17:06:31",
+ "contract": "0xd8c6b06af2e118002f22f8F3d5c3C11F0D93Df10",
+ "totals": {
+  "batches": 1,
+  "forecasts": 0,
+  "rulings": 10,
+  "states": {
+   "RULED": 10
+  },
+  "trials": 10,
+  "verdicts": {
+   "UNCLEAR": 10
+  }
+ },
+ "finished": "2026-12-06 17:07:58"
+}

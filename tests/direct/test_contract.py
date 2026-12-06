@@ -314,5 +314,5 @@ def test_each_trial_gets_its_own_paper(env):
     p1, p2 = paper("31000001", n=1), paper("31000002", n=2)
     r = submit(env, s, model(ans(1, segment="P31000001.abstract", quote="The trial met its primary end point"),
                              ans(2, segment="P31000001.abstract", quote="The trial met its primary end point")), by_nct=[p1, p2])
-    assert [t["verdict"] for t in r["trials"]] == ["MET", "UNCLEAR"] and r["trials"][1]["code"] == "Q_NOT_ON_PAGE"
+    assert [t["verdict"] for t in r["trials"]] == ["MET", "MET"] and r["trials"][1]["segment"] == "P31000002.abstract"
     assert env.c.get_trial(nct(2))["rulings"][0]["paper"]["pmid"] == "31000002"

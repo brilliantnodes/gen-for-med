@@ -32,7 +32,7 @@ STATES = ("RULED", "NO_EVIDENCE", "NOT_FOUND", "NOT_ELIGIBLE")
 STOPPED = ("STOPPED_EFFICACY", "STOPPED_FUTILITY", "STOPPED_SAFETY", "STOPPED_OTHER")
 # why a model's verdict was turned into UNCLEAR by code (or "" when it stands)
 CODES = ("", "S_SCHEMA", "S_MISSING", "M_UNCLEAR", "M_ERROR", "Q_SHORT", "Q_NOT_ON_PAGE", "Q_NOT_PRIMARY", "Q_SECONDARY",
-         "Q_HEDGE", "Q_CONTRADICTS", "Q_STOP_REASON", "C_REGISTRY_CONFLICT")
+         "Q_HEDGE", "Q_CONTRADICTS", "Q_STOP_REASON", "Q_VALUES_ONLY", "C_REGISTRY_CONFLICT")
 FINISHED = ("COMPLETED", "TERMINATED")
 MAX_BATCH = 10
 MIN_QUOTE, MAX_QUOTE = 12, 320
@@ -342,7 +342,7 @@ def segments_of(study: dict, paper) -> list:
             head += ". " + cut(m.get("description"), 500)
         segs.append((f"R.result.{i + 1}", "PRIMARY_RESULT", head[:SEGMENT_CHARS]))
         for g, v in enumerate(_measure_values(m)):
-            segs.append((f"R.result.{i + 1}.value.{g + 1}", "PRIMARY_RESULT", v))
+            segs.append((f"R.result.{i + 1}.value.{g + 1}", "PRIMARY_VALUE", v))
         for k, a in enumerate((m.get("analyses") or [])[:MAX_ANALYSES]):
             for suffix, t in _analysis_parts(a):
                 segs.append((f"R.result.{i + 1}.analysis.{k + 1}{suffix}", "PRIMARY_RESULT", t))
@@ -400,7 +400,7 @@ def words(s: str) -> set:
 
 
 def speaks_of_primary(kind: str, quote_f: str, facts: dict) -> bool:
-    if kind in ("PRIMARY_REGISTERED", "PRIMARY_RESULT"):
+    if kind in ("PRIMARY_REGISTERED", "PRIMARY_RESULT", "PRIMARY_VALUE"):
         return True
     if re.search(PRIMARY_PHRASE, quote_f):
         return True
@@ -438,8 +438,13 @@ def check_trial(ans, segs: list, facts: dict) -> dict:
         return out
     seg = next((s for s in segs if s[0] == sid), None)
     if seg is None or not on_segment(qf, seg[2]):
+        # the segment id is a hint: a quote that is word for word inside another segment is checked against the first
+        # such segment (live batch L1c: models wrote the quote into the segment field)
+        seg = next((s for s in segs if on_segment(qf, s[2])), None)
+    if seg is None:
         out["code"] = "Q_NOT_ON_PAGE"
         return out
+    out["segment"] = seg[0]
     kind = seg[1]
     if v in STOPPED:
         if kind != "STOP" and not speaks_of_primary(kind, qf, facts) and not re.search(r"stop|terminat|halt|discontinu|clos", qf):
@@ -459,6 +464,9 @@ def check_trial(ans, segs: list, facts: dict) -> dict:
         if not speaks_of_primary(kind, qf, facts):
             out["code"] = "Q_NOT_PRIMARY"
             return out
+    if kind == "PRIMARY_VALUE" and v in ("MET", "NOT_MET", "MIXED") and dsg != "SINGLE_ARM":
+        out["code"] = "Q_VALUES_ONLY"  # a group's number is not a comparison: the verdict must rest on a test or a statement
+        return out
     if v in ("MET", "STOPPED_EFFICACY") and re.search(HEDGE_RE, qf):
         out["code"] = "Q_HEDGE"
         return out
@@ -586,7 +594,7 @@ Rules (from the Gen for Med rulebook):
 - STOPPED_EFFICACY / STOPPED_FUTILITY / STOPPED_SAFETY: stopped early because an interim analysis showed efficacy / showed the primary endpoint was unlikely to be met / showed harm. STOPPED_OTHER: stopped early for another reason (slow accrual, business, funding) before the primary endpoint could be judged.
 - UNCLEAR: the evidence shown does not let you decide. Prefer UNCLEAR to a guess.
 - design: SUPERIORITY, NON_INFERIORITY (equivalence counts here), SINGLE_ARM or OTHER.
-- segment: the id in square brackets of ONE segment; quote: a short span copied word for word from that segment (12 to 300 characters; do not join, reorder or skip words) that states the primary result, or the reason the trial stopped. Never quote a secondary endpoint for MET.
+- segment: the id in square brackets of ONE segment (such as R.result.1.analysis.1; the id, not its text); quote: a short span copied word for word from that segment (12 to 300 characters; do not join, reorder or skip words) that states the primary result, or the reason the trial stopped. Never quote a secondary endpoint for MET.
 - Group medians or percentages alone, with no test, confidence interval or prespecified criterion, do not show that an endpoint was met: say UNCLEAR unless other evidence decides it.
 - why: one plain sentence (max 200 characters). Say "did not meet its primary endpoint", never "failed drug".
 
@@ -701,7 +709,7 @@ def leader_quote_holds(leader: dict, segs: list) -> bool:
         return True
     ans = {"verdict": leader["verdict"], "design": leader["design"], "quote": leader["quote"], "segment": leader["segment"], "why": ""}
     r = apply_check(ans, segs, leader["facts"])
-    return r["verdict"] == leader["verdict"] and r["design"] == leader["design"]
+    return r["verdict"] == leader["verdict"] and r["design"] == leader["design"] and r["segment"] == leader["segment"]
 
 
 # ==== gfm_core: end ====

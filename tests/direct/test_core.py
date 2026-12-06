@@ -136,7 +136,7 @@ def test_segments_ids_and_kinds(C):
     s = segs(C, paper_rec=paper(), status="TERMINATED", why_stopped="Stopped for futility at the interim analysis.")
     ids = {sid: k for sid, k, _t in s}
     assert ids["R.why_stopped"] == "STOP" and ids["R.primary.1"] == "PRIMARY_REGISTERED" and ids["R.result.1"] == "PRIMARY_RESULT"
-    assert ids["R.result.1.analysis.1"] == "PRIMARY_RESULT" and ids["R.result.1.value.1"] == "PRIMARY_RESULT"
+    assert ids["R.result.1.analysis.1"] == "PRIMARY_RESULT" and ids["R.result.1.value.1"] == "PRIMARY_VALUE"
     assert ids["P31000001.abstract"] == "PAPER" and ids["P31000001.title"] == "PAPER_TITLE"
 
 
@@ -183,9 +183,18 @@ def test_quote_not_on_page(C):
     assert chk(C, ans(quote="p-value 0.0001 favouring exampletinib"))["code"] == "Q_NOT_ON_PAGE"
 
 
-def test_quote_must_be_in_the_named_segment(C):
-    assert chk(C, ans(segment="R.title", quote="p-value 0.003"))["code"] == "Q_NOT_ON_PAGE"
-    assert chk(C, ans(segment="R.nowhere"))["code"] == "Q_NOT_ON_PAGE"
+def test_segment_id_is_a_hint(C):
+    r = chk(C, ans(segment="R.title", quote="p-value 0.003"))
+    assert (r["verdict"], r["segment"]) == ("MET", "R.result.1.analysis.1")
+    r = chk(C, ans(segment="p-value 0.003", quote="p-value 0.003"))
+    assert (r["verdict"], r["segment"]) == ("MET", "R.result.1.analysis.1")
+    assert chk(C, ans(segment="R.nowhere", quote="p-value 0.0031"))["code"] == "Q_NOT_ON_PAGE"
+
+
+@pytest.mark.parametrize("v,dsg,code", [("MET", "SUPERIORITY", "Q_VALUES_ONLY"), ("NOT_MET", "SUPERIORITY", "Q_VALUES_ONLY"),
+                                        ("MIXED", "OTHER", "Q_VALUES_ONLY"), ("MET", "SINGLE_ARM", "")])
+def test_group_values_alone_decide_nothing(C, v, dsg, code):
+    assert chk(C, ans(verdict=v, design=dsg, segment="R.result.1.value.1", quote="Exampletinib: 18.2 months"))["code"] == code
 
 
 def test_quote_cannot_span_two_segments(C):
@@ -338,7 +347,7 @@ def test_paper_quote_by_distinctive_word(C):
 
 def test_title_quote_is_not_a_result(C):
     r = chk(C, ans(segment="R.title", quote="A Randomized Phase 3 Study of Exampletinib Versus Placebo"))
-    assert r["code"] == "Q_NOT_PRIMARY"
+    assert (r["code"], r["segment"]) == ("Q_NOT_PRIMARY", "R.title")
 
 
 def test_registered_primary_segment_counts_as_primary(C):
