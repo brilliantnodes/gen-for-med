@@ -13129,7 +13129,7 @@
     "NCT00486759",
     "NCT04924062"
    ],
-   "done": false,
+   "done": true,
    "attempts": [
     {
      "tx": "0x71241d42de1158b3ebfaa6745faaf79550ba447e329bce53ad04083176badf17",
@@ -13206,9 +13206,74 @@
     {
      "tx": "0xb14f3da9d920a64a66e21b2f83840ae53a642ecfc3583dc7863205caf7608455",
      "contract": "0x4C8A462c2A9d11E50BA2B091330F4176bfcEabA2",
-     "status": "SENT",
+     "status": "FINALIZED",
      "fee_wei": 100000000000010352,
-     "sent": "2026-12-06 20:54:37"
+     "sent": "2026-12-06 20:54:37",
+     "execution": "SUCCESS",
+     "seconds": 0,
+     "votes": {
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "disagree",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615": "disagree",
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "disagree"
+     },
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "M_UNCLEAR",
+        "design": "SUPERIORITY",
+        "nct": "NCT00608205",
+        "quote": "Arm A: 30 participants",
+        "ruling": 85,
+        "segment": "R.result.1.value.1",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "Q_NOT_PRIMARY",
+        "design": "SUPERIORITY",
+        "nct": "NCT01413178",
+        "quote": "hazard ratio 0\u00b753 [95% CI 0\u00b730-0\u00b791]; p=0\u00b7022",
+        "ruling": 86,
+        "segment": "P30910541.abstract",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "Q_NOT_PRIMARY",
+        "design": "SUPERIORITY",
+        "nct": "NCT01720407",
+        "quote": "the difference was not significant (p = 0.0743)",
+        "ruling": 87,
+        "segment": "P37114291.abstract",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT00486759",
+        "quote": "Due to an unfavorable benefit/risk ratio.",
+        "ruling": 88,
+        "segment": "R.why_stopped",
+        "state": "RULED",
+        "verdict": "STOPPED_SAFETY"
+       },
+       {
+        "code": "M_UNCLEAR",
+        "design": "SUPERIORITY",
+        "nct": "NCT04924062",
+        "quote": "Hazard Ratio (HR) 0.74 (95% CI 0.51 to 1.08)",
+        "ruling": 89,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       }
+      ]
+     },
+     "at": "2026-12-06 21:13:32"
     }
    ]
   },
@@ -14426,14 +14491,151 @@
     "NCT03474107",
     "NCT02364999"
    ],
-   "done": false,
+   "done": true,
    "attempts": [
     {
      "tx": "0x9f695c8b648cb2c49081339588a9d30895cc3e26f78baddf6844472dc81f1017",
      "contract": "0x1aebAA1e6FB862044D14eab1A49991556D72dd49",
-     "status": "SENT",
+     "status": "UNDETERMINED",
      "fee_wei": 100000000000010352,
-     "sent": "2026-12-06 21:00:11"
+     "sent": "2026-12-06 21:00:11",
+     "execution": "SUCCESS",
+     "seconds": 18,
+     "votes": {
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "disagree",
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "disagree",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "disagree"
+     },
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "M_UNCLEAR",
+        "design": "SUPERIORITY",
+        "nct": "NCT01343277",
+        "quote": "Trabectedin: 13.73 (12.16 to 16.00) Months",
+        "ruling": 100,
+        "segment": "R.result.1.value.1",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "Q_VALUES_ONLY",
+        "design": "SUPERIORITY",
+        "nct": "NCT02147158",
+        "quote": "UPA 10 mg: 54.8 (45.5 to 63.8) percentage of participants",
+        "ruling": 101,
+        "segment": "R.result.1.value.3",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "M_UNCLEAR",
+        "design": "NON_INFERIORITY",
+        "nct": "NCT04303780",
+        "quote": "p-value 0.002",
+        "ruling": 102,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT03474107",
+        "quote": "Stratified Hazard Ratio 0.702 (95% CI 0.556 to 0.886)",
+        "ruling": 103,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "NON_INFERIORITY",
+        "nct": "NCT02364999",
+        "quote": "Risk Difference (RD) 0.6531 (95% CI -6.6080 to 7.9082)",
+        "ruling": 104,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "MET"
+       }
+      ]
+     },
+     "at": "2026-12-06 21:13:49"
+    },
+    {
+     "tx": "0x5781c58b51ba0648552b7a871c41e247f314087f1c1bfb5bb59eb2a4b5abf591",
+     "contract": "0x1aebAA1e6FB862044D14eab1A49991556D72dd49",
+     "status": "ACCEPTED",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 21:13:50",
+     "execution": "SUCCESS",
+     "seconds": 188,
+     "votes": {
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+     },
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "Q_NOT_ON_PAGE",
+        "design": "SUPERIORITY",
+        "nct": "NCT01343277",
+        "quote": "Trabectedin: 13.73 (12.16 to 16.00) Months; Dacarbazine: 13.14 (9.10 to 16.23) Months",
+        "ruling": 100,
+        "segment": "R.result.1.value.1",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "Q_NOT_ON_PAGE",
+        "design": "SUPERIORITY",
+        "nct": "NCT02147158",
+        "quote": "Placebo: 0.0 (0.0 to 3.8) percentage of participants; UPA 5 mg: 42.0 (33.3 to 51.1); UPA 10 mg: 54.8 (45.5 to 63.8)",
+        "ruling": 101,
+        "segment": "R.result.1.value.1",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "Q_NOT_ON_PAGE",
+        "design": "SUPERIORITY",
+        "nct": "NCT04303780",
+        "quote": "Hazard Ratio (HR) 0.663 (95% CI 0.509 to 0.864); p-value 0.002",
+        "ruling": 102,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "Q_NOT_ON_PAGE",
+        "design": "SUPERIORITY",
+        "nct": "NCT03474107",
+        "quote": "Stratified Hazard Ratio 0.702 (95% CI 0.556 to 0.886); p-value 0.00142",
+        "ruling": 103,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "Q_NOT_ON_PAGE",
+        "design": "NON_INFERIORITY",
+        "nct": "NCT02364999",
+        "quote": "Risk Difference (RD) 0.6531 (95% CI -6.6080 to 7.9082); EU equivalence margins (95% CI in -13% to 13%)",
+        "ruling": 104,
+        "segment": "R.result.1.analysis.1.comment",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       }
+      ]
+     },
+     "at": "2026-12-06 21:16:57"
     }
    ]
   },
@@ -15135,7 +15337,7 @@
     "NCT04840823",
     "NCT02073682"
    ],
-   "done": false,
+   "done": true,
    "attempts": [
     {
      "tx": "0xbacaa176deafde47a5c3472ea07c1a2c3ce62d4cd2af8686aeabce1fd9e54106",
@@ -15208,6 +15410,78 @@
       ]
      },
      "at": "2026-12-06 21:08:29"
+    },
+    {
+     "tx": "0xc76cb993e7bc3a9c8da0abc9d3bdb1acc00c30f80f0bdf991359f86189512307",
+     "contract": "0x71B2de706F3c252cBA3Ae4f8b85A278F336eB0e4",
+     "status": "ACCEPTED",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 21:13:34",
+     "execution": "SUCCESS",
+     "seconds": 283,
+     "votes": {
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+      "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "disagree",
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+     },
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "M_UNCLEAR",
+        "design": "SUPERIORITY",
+        "nct": "NCT01078454",
+        "quote": "Arm A (Mel-Dex): 0.33 (0.06 to 0.73) Proportion of patients",
+        "ruling": 130,
+        "segment": "R.result.1",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT00574873",
+        "quote": "p-value 0.667",
+        "ruling": 131,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "NOT_MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT00085709",
+        "quote": "p-value <0.001",
+        "ruling": 132,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "NOT_MET"
+       },
+       {
+        "code": "M_UNCLEAR",
+        "design": "OTHER",
+        "nct": "NCT04840823",
+        "quote": "Incidence of adverse events (AEs) and serious adverse events (SAEs).",
+        "ruling": 133,
+        "segment": "R.primary.1",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "Q_NOT_ON_PAGE",
+        "design": "NON_INFERIORITY",
+        "nct": "NCT02073682",
+        "quote": "Hazard ratio 0.97 (95% CI 0.696 to 1.359)",
+        "ruling": 134,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       }
+      ]
+     },
+     "at": "2026-12-06 21:18:15"
     }
    ]
   },
@@ -16425,14 +16699,151 @@
     "NCT01525329",
     "NCT01825551"
    ],
-   "done": false,
+   "done": true,
    "attempts": [
     {
      "tx": "0x8a68ba9cb43a392d1e43c2988f5bd2f9449777e894dab92ae8d9f1af5e0ff4aa",
      "contract": "0x0f190e1C5646269c47b3B4B8302D4c0404Cd8009",
-     "status": "SENT",
+     "status": "UNDETERMINED",
      "fee_wei": 100000000000010352,
-     "sent": "2026-12-06 21:06:17"
+     "sent": "2026-12-06 21:06:17",
+     "execution": "SUCCESS",
+     "seconds": 57,
+     "votes": {
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "disagree",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959": "disagree",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "disagree",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle"
+     },
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT03099382",
+        "quote": "median overall survival was 8\u00b73 months (95% CI 6\u00b78-9\u00b77) in the camrelizumab group and 6\u00b72 months (5\u00b77-6\u00b79) in the chemotherapy group (hazard ratio 0\u00b771 [95% CI 0\u00b757-0\u00b787]; two-sided p=0\u00b70010)",
+        "ruling": 130,
+        "segment": "P32416073.abstract",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "NON_INFERIORITY",
+        "nct": "NCT03859427",
+        "quote": "ORR was 82.5% (95% confidence interval [CI], 76.9-87.2) in the once-weekly group vs 86.3% (95% CI, 81.1-90.5) in the twice-weekly group (risk ratio, 0.954 [95% CI, 0.882-1.032]) and did not meet the threshold for statistical significance of noninferiority (P = .0666)",
+        "ruling": 131,
+        "segment": "P39024542.abstract",
+        "state": "RULED",
+        "verdict": "NOT_MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT02855944",
+        "quote": "median progression-free survival was 7\u00b74 months (95% CI 7\u00b73-9\u00b71) in the rucaparib group versus 5\u00b77 months (5\u00b75-7\u00b73) in the chemotherapy group (hazard ratio [HR] 0\u00b764 [95% CI 0\u00b749-0\u00b784]; p=0\u00b70010)",
+        "ruling": 132,
+        "segment": "P35298906.abstract",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "M_UNCLEAR",
+        "design": "OTHER",
+        "nct": "NCT01525329",
+        "quote": "study drug no longer available in the United States",
+        "ruling": 133,
+        "segment": "R.why_stopped",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "",
+        "design": "",
+        "nct": "NCT01825551",
+        "quote": "",
+        "ruling": 134,
+        "segment": "",
+        "state": "NO_EVIDENCE",
+        "verdict": ""
+       }
+      ]
+     },
+     "at": "2026-12-06 21:14:27"
+    },
+    {
+     "tx": "0xc196ad341c380034bd61ddd7b274455875a91cf4ef072a9c8430e1bd6d402013",
+     "contract": "0x0f190e1C5646269c47b3B4B8302D4c0404Cd8009",
+     "status": "ACCEPTED",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 21:14:29",
+     "execution": "SUCCESS",
+     "seconds": 215,
+     "votes": {
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+      "0xe358f855C96d8E7243836cf986eb037175B9467e": "disagree"
+     },
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "Q_NOT_PRIMARY",
+        "design": "SUPERIORITY",
+        "nct": "NCT03099382",
+        "quote": "hazard ratio 0\u00b771 [95% CI 0\u00b757-0\u00b787]; two-sided p=0\u00b70010",
+        "ruling": 130,
+        "segment": "P32416073.abstract",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "Q_NOT_PRIMARY",
+        "design": "NON_INFERIORITY",
+        "nct": "NCT03859427",
+        "quote": "did not meet the threshold for statistical significance of noninferiority (P = .0666)",
+        "ruling": 131,
+        "segment": "P39024542.abstract",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT02855944",
+        "quote": "Cox Proportional Hazard 0.639 (95% CI 0.489 to 0.835)",
+        "ruling": 132,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "M_UNCLEAR",
+        "design": "SUPERIORITY",
+        "nct": "NCT01525329",
+        "quote": "p-value 0.080",
+        "ruling": 133,
+        "segment": "R.result.1.analysis.2",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "",
+        "design": "",
+        "nct": "NCT01825551",
+        "quote": "",
+        "ruling": 134,
+        "segment": "",
+        "state": "NO_EVIDENCE",
+        "verdict": ""
+       }
+      ]
+     },
+     "at": "2026-12-06 21:18:02"
     }
    ]
   },
@@ -16446,14 +16857,79 @@
     "NCT00134030",
     "NCT01040780"
    ],
-   "done": false,
+   "done": true,
    "attempts": [
     {
      "tx": "0xce63522b16bff04b8bc42f698bc7423b6209a194915ea73966e9dabfda95b133",
      "contract": "0x06a1B9d55848FF49f610658855C9BB65842848c9",
-     "status": "SENT",
+     "status": "ACCEPTED",
      "fee_wei": 100000000000010352,
-     "sent": "2026-12-06 21:10:25"
+     "sent": "2026-12-06 21:10:25",
+     "execution": "SUCCESS",
+     "seconds": 83,
+     "votes": {
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29": "disagree",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+      "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "disagree",
+      "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+      "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+     },
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "Q_NOT_PRIMARY",
+        "design": "SUPERIORITY",
+        "nct": "NCT00003702",
+        "quote": "Biweekly intravenous dactinomycin 1.25 mg/m2 was statistically superior to weekly intramuscular (IM) methotrexate 30 mg/m2 (CR: 70% v 53%; P = .01).",
+        "ruling": 120,
+        "segment": "P21263100.abstract",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT04177108",
+        "quote": "p-value 0.0098",
+        "ruling": 121,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "MIXED"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT04472598",
+        "quote": "p-value <0.0001",
+        "ruling": 122,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT00134030",
+        "quote": "Event-free survival did not differ between treatment groups (hazard ratio [HR] 0\u00b798 [95% CI 0\u00b778-1\u00b723]); hazards were non-proportional (p=0\u00b70003).",
+        "ruling": 123,
+        "segment": "P27569442.abstract",
+        "state": "RULED",
+        "verdict": "NOT_MET"
+       },
+       {
+        "code": "",
+        "design": "NON_INFERIORITY",
+        "nct": "NCT01040780",
+        "quote": "Icotinib was non-inferior to gefitinib in terms of progression-free survival (HR 0\u00b784, 95% CI 0\u00b767-1\u00b705; median progression-free survival 4\u00b76 months [95% CI 3\u00b75-6\u00b73] vs 3\u00b74 months [2\u00b73-3\u00b78]; p=0\u00b713).",
+        "ruling": 124,
+        "segment": "P23948351.abstract",
+        "state": "RULED",
+        "verdict": "MET"
+       }
+      ]
+     },
+     "at": "2026-12-06 21:14:54"
     }
    ]
   },
@@ -17155,14 +17631,79 @@
     "NCT00919555",
     "NCT03019419"
    ],
-   "done": false,
+   "done": true,
    "attempts": [
     {
      "tx": "0x123034d40278f1a7649ae722ad7b22cda18394b511613b4c347a2e15d5c34ccb",
      "contract": "0x43907C957f579A73Fe0dcE8AAbCBD81DC0191416",
-     "status": "SENT",
+     "status": "ACCEPTED",
      "fee_wei": 100000000000010352,
-     "sent": "2026-12-06 21:10:05"
+     "sent": "2026-12-06 21:10:05",
+     "execution": "SUCCESS",
+     "seconds": 104,
+     "votes": {
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle"
+     },
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "M_UNCLEAR",
+        "design": "OTHER",
+        "nct": "NCT04632225",
+        "quote": "Engensis: 4 Participants",
+        "ruling": 130,
+        "segment": "R.result.1.value.1",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "Q_NOT_PRIMARY",
+        "design": "SUPERIORITY",
+        "nct": "NCT05178810",
+        "quote": "least squares mean difference 0\u00b778 points; 95% CI -1\u00b744 to 3\u00b700, p=0\u00b749",
+        "ruling": 131,
+        "segment": "P43051186.abstract",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT01281189",
+        "quote": "LS Mean Difference (Final Values) 2.91 (95% CI -28.751 to 34.576)",
+        "ruling": 132,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "NOT_MET"
+       },
+       {
+        "code": "",
+        "design": "",
+        "nct": "NCT00919555",
+        "quote": "",
+        "ruling": 133,
+        "segment": "",
+        "state": "NO_EVIDENCE",
+        "verdict": ""
+       },
+       {
+        "code": "M_UNCLEAR",
+        "design": "SUPERIORITY",
+        "nct": "NCT03019419",
+        "quote": "There was a significant difference in the change of ALSFRS-R scores [- 8.4 (95% CI - 13.9 to - 2.9); p = 0.015] between the placebo and the perampanel 8 mg group",
+        "ruling": 134,
+        "segment": "P34191081.abstract",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       }
+      ]
+     },
+     "at": "2026-12-06 21:15:17"
     }
    ]
   },
