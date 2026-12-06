@@ -1,0 +1,161 @@
+{
+ "name": "Gen for Med trial selection v1",
+ "frozen_at_utc": "2026-12-06T16:40:14Z",
+ "frozen_at_dubai": "2026-12-06 20:40 (UTC+4)",
+ "registry": "ClinicalTrials.gov API v2",
+ "api_version": "2.0.5",
+ "registry_data_timestamp": "2026-12-04T10:00:05",
+ "salt": "gen-for-med|v1|",
+ "order": "sha256(salt + NCT id), ascending hex",
+ "queries": {
+  "oncology": {
+   "query.cond": "neoplasms",
+   "filter.overallStatus": "COMPLETED,TERMINATED",
+   "filter.advanced": "AREA[StudyType]INTERVENTIONAL AND AREA[DesignAllocation]RANDOMIZED AND AREA[Phase]PHASE3 AND AREA[DesignPrimaryPurpose]TREATMENT AND AREA[PrimaryCompletionDate]RANGE[2010-01-01,2023-12-31]"
+  },
+  "als": {
+   "query.cond": "amyotrophic lateral sclerosis",
+   "filter.overallStatus": "COMPLETED,TERMINATED",
+   "filter.advanced": "AREA[StudyType]INTERVENTIONAL AND AREA[DesignAllocation]RANDOMIZED AND (AREA[Phase]PHASE2 OR AREA[Phase]PHASE3) AND AREA[PrimaryCompletionDate]RANGE[MIN,2023-12-31]"
+  }
+ },
+ "filters_in_code": {
+  "oncology": "at least one intervention of type DRUG, BIOLOGICAL, GENETIC or COMBINATION_PRODUCT; and results posted on the registry OR at least one registry reference of type RESULT with a PubMed id",
+  "als": "at least one intervention of type DRUG, BIOLOGICAL, GENETIC, COMBINATION_PRODUCT or DIETARY_SUPPLEMENT (no evidence filter: every such ALS trial is kept, see RULE.md)"
+ },
+ "counts": {
+  "oncology_query": 2648,
+  "oncology_eligible": 1492,
+  "als_query": 121,
+  "als_eligible": 114
+ },
+ "validator_runs_before_freeze": 0,
+ "files_sha256": {
+  "selection-v1.jsonl": "066eb52765726fe29199ec3e912f77a2c0a889638ff1c85e37935711a066e29a",
+  "selection-v1.csv": "cd066133a64805f059626034d5a788ef8f7723333f0ecda404172002b69d0b09",
+  "ncts-v1.txt": "b59847827e7fe52eeee9132cadef7958b4e27994a79d66139c26b5f9f589e3cb"
+ },
+ "script_sha256": {
+  "tools/freeze_selection.js": "f14389ff4d47b3ff3dba073be1c8cf98f86797d9d742c384f79cd17cfb130b55"
+ },
+ "handcheck_sha256": "787b03d6a1cc2ea5867b1e54066d51fd11a6aca45c972d5575f1003527e36060",
+ "selected": {
+  "total": 1000,
+  "oncology": 886,
+  "als": 114
+ },
+ "stats": {
+  "status": {
+   "COMPLETED": 827,
+   "TERMINATED": 173
+  },
+  "area": {
+   "HEMATOLOGIC": 180,
+   "BREAST": 118,
+   "LUNG": 114,
+   "ALS": 114,
+   "OTHER_ONCOLOGY": 99,
+   "GI_OTHER": 84,
+   "GYNECOLOGIC": 63,
+   "PROSTATE": 60,
+   "COLORECTAL": 39,
+   "HEAD_NECK": 37,
+   "GENITOURINARY": 33,
+   "SKIN": 28,
+   "BRAIN": 19,
+   "SARCOMA": 12
+  },
+  "endpoint_type_oncology": {
+   "PFS": 253,
+   "OS": 208,
+   "OTHER": 198,
+   "EFS_DFS": 95,
+   "RESPONSE": 57,
+   "SAFETY": 20,
+   "SURVIVAL_OTHER": 20,
+   "SYMPTOM_SUPPORTIVE": 16,
+   "PCR": 11,
+   "PK": 8
+  },
+  "endpoint_type_als": {
+   "FUNCTION": 46,
+   "OTHER": 30,
+   "SAFETY": 26,
+   "SURVIVAL_OTHER": 10,
+   "OS": 2
+  },
+  "phase_als": {
+   "PHASE2": 67,
+   "PHASE3": 23,
+   "PHASE2/PHASE3": 15,
+   "PHASE1/PHASE2": 9
+  },
+  "modality": {
+   "OTHER": 352,
+   "CHEMO": 168,
+   "ANTIBODY": 157,
+   "CHECKPOINT": 123,
+   "KINASE_INHIBITOR": 111,
+   "HORMONAL": 54,
+   "ADC": 20,
+   "CELL": 14,
+   "GENETIC": 1
+  },
+  "sponsor_class": {
+   "INDUSTRY": 678,
+   "OTHER": 222,
+   "NETWORK": 64,
+   "NIH": 33,
+   "OTHER_GOV": 2,
+   "FED": 1
+  },
+  "stop_reason_keyword": {
+   "": 827,
+   "ACCRUAL": 43,
+   "OTHER": 42,
+   "EFFICACY_WORDS": 21,
+   "BUSINESS": 20,
+   "FUTILITY": 17,
+   "NONE_GIVEN": 16,
+   "SAFETY": 14
+  },
+  "naive_rule": {
+   "VOID": 477,
+   "MET": 280,
+   "NOT_MET": 243
+  },
+  "naive_rule_oncology": {
+   "VOID": 388,
+   "MET": 275,
+   "NOT_MET": 223
+  },
+  "naive_rule_als": {
+   "VOID": 89,
+   "NOT_MET": 20,
+   "MET": 5
+  },
+  "has_results": {
+   "1": 875,
+   "0": 125
+  },
+  "with_result_pmid": 202,
+  "als_with_any_evidence": 66,
+  "non_inferiority_or_equivalence": 70,
+  "multiple_primary": 274,
+  "biomarker_words": 220
+ },
+ "handcheck_strata": {
+  "non_inferiority_or_equivalence": 10,
+  "stopped_efficacy_words": 4,
+  "stopped_futility": 3,
+  "stopped_safety": 3,
+  "stopped_business_or_accrual": 3,
+  "co_primary_or_multiple_primary": 10,
+  "primaries_disagree_in_registry": 4,
+  "results_posted_no_p_value": 6,
+  "paper_only_no_posted_results": 5,
+  "als": 6,
+  "control_naive_met_single_primary": 3,
+  "control_naive_not_met_single_primary": 3
+ }
+}
