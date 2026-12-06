@@ -345,29 +345,64 @@ def test_why_is_capped(C):
 
 def test_pick_registry_linked_paper_first(C):
     f = {nct(1): F(C, refs=(("31000002", "RESULT"),))}
-    out = C.pick_papers(f, [paper("31000002", abstract="linked"), paper("31000001", cited=900)], [])
+    out = C.pick_papers(f, [paper("31000002", abstract="linked"), paper("31000001", cited=900)], {})
     assert out[nct(1)]["pmid"] == "31000002"
 
 
 def test_pick_most_cited_naming_the_trial(C):
     f = {nct(1): F(C)}
     recs = [paper("31000001", cited=10), paper("31000003", cited=300), paper("31000004", cited=999, abstract="Another trial, NCT09009999.")]
-    assert C.pick_papers(f, [], recs)[nct(1)]["pmid"] == "31000003"
+    assert C.pick_papers(f, [], {nct(1): recs})[nct(1)]["pmid"] == "31000003"
 
 
 def test_pick_tie_break_by_year_then_pmid(C):
     f = {nct(1): F(C)}
     recs = [paper("31000009", cited=5, year="2019"), paper("31000008", cited=5, year="2019"), paper("31000001", cited=5, year="2021")]
-    assert C.pick_papers(f, [], recs)[nct(1)]["pmid"] == "31000008"
+    assert C.pick_papers(f, [], {nct(1): recs})[nct(1)]["pmid"] == "31000008"
+
+
+def rct(pmid, cited=1, types=("Journal Article", "Randomized Controlled Trial"), abstract="no registry number here"):
+    r = paper(pmid, abstract=abstract, cited=cited)
+    r["pubTypeList"] = {"pubType": list(types)}
+    return r
+
+
+def test_pick_indexed_trial_paper_when_none_names_the_number(C):
+    recs = [rct("31000001", cited=50, types=("Journal Article",)), rct("31000002", cited=20), rct("31000003", cited=999, types=("Meta-Analysis", "Randomized Controlled Trial"))]
+    assert C.pick_papers({nct(1): F(C)}, [], {nct(1): recs})[nct(1)]["pmid"] == "31000002"
+
+
+def test_pick_naming_beats_indexed(C):
+    recs = [rct("31000002", cited=999), paper("31000005", cited=1)]
+    assert C.pick_papers({nct(1): F(C)}, [], {nct(1): recs})[nct(1)]["pmid"] == "31000005"
+
+
+def test_review_naming_the_trial_is_not_used(C):
+    r = paper("31000001")
+    r["pubTypeList"] = {"pubType": "Review"}
+    assert C.pick_papers({nct(1): F(C)}, [], {nct(1): [r]}) == {}
 
 
 def test_no_paper_when_none_names_the_trial(C):
-    assert C.pick_papers({nct(1): F(C)}, [], [paper("31000001", abstract="no registry number here")]) == {}
+    assert C.pick_papers({nct(1): F(C)}, [], {nct(1): [paper("31000001", abstract="no registry number here")]}) == {}
+
+
+def test_papers_are_never_shared_across_trials(C):
+    f = {nct(1): F(C), nct(2): F(C, n=2)}
+    out = C.pick_papers(f, [], {nct(1): [paper("31000001")]})
+    assert list(out) == [nct(1)]
+
+
+def test_journal_from_journal_info(C):
+    r = paper("31000001")
+    del r["journalTitle"]
+    r["journalInfo"] = {"journal": {"title": "Journal of Clinical Examples"}}
+    assert C.paper_of(r)["journal"] == "Journal of Clinical Examples"
 
 
 def test_urls_are_encoded(C):
     assert C.epmc_pmid_url(["1", "2"]).startswith(C.EPMC + "?query=%28EXT_ID%3A1%20OR%20EXT_ID%3A2%29%20AND%20SRC%3AMED&resultType=core")
-    assert C.epmc_nct_url([nct(1)]).startswith(C.EPMC + "?query=%22NCT09000001%22&")
+    assert C.epmc_nct_url(nct(1)).startswith(C.EPMC + "?query=%22NCT09000001%22&")
     u = C.ctgov_url([nct(1), nct(2)])
     assert u.startswith("https://clinicaltrials.gov/api/v2/studies?format=json&pageSize=2&filter.ids=NCT09000001,NCT09000002&fields=NCTId,")
 

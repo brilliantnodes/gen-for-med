@@ -1,0 +1,76 @@
+{
+ "kind": "live",
+ "tag": "s1",
+ "network": "studionet",
+ "code_sha256": "98eab754d2146a013a6840e66969d2e797a81c5ef71cf489e53ab07e4d0e5ccd",
+ "rows": [
+  {
+   "step": "deploy",
+   "contract": "0xecab5a116aa70E58d77c30bB86dDc7eCCAB6C62E",
+   "tx": "0xb853825b75df1ab0be0819af745212ea3465e3d6e8141309733f5aa23adb6504",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "seconds": 7,
+   "spent_gen": 0.10000000000001036,
+   "at": "2026-12-06 16:54:58"
+  },
+  {
+   "step": "submit",
+   "attempt": 1,
+   "contract": "0xecab5a116aa70E58d77c30bB86dDc7eCCAB6C62E",
+   "tx": "0x92fbb9dec0ee9c079716796393ee1ccf1d6c83670baa607beb534f3eb9a87b41",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "seconds": 15,
+   "spent_wei": 100000000000010352,
+   "spent_gen": 0.10000000000001036,
+   "fee_value_wei": 100000000000010352,
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "disagree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "timeout"
+   },
+   "vote_counts": {
+    "disagree": 1,
+    "agree": 3,
+    "timeout": 1
+   },
+   "ncts": [
+    "NCT02429427"
+   ],
+   "result": {
+    "batch": "OK",
+    "trials": [
+     {
+      "code": "",
+      "design": "SUPERIORITY",
+      "nct": "NCT02429427",
+      "quote": "p-value 0.751; method Log Rank; hypothesis SUPERIORITY; Hazard Ratio (HR) 0.97 (95% CI 0.80 to 1.17)",
+      "ruling": 0,
+      "segment": "R.result.1.analysis.1",
+      "state": "RULED",
+      "verdict": "NOT_MET"
+     }
+    ]
+   },
+   "at": "2026-12-06 16:55:14"
+  }
+ ],
+ "started": "2026-12-06 16:54:49",
+ "contract": "0xecab5a116aa70E58d77c30bB86dDc7eCCAB6C62E",
+ "totals": {
+  "batches": 1,
+  "forecasts": 0,
+  "rulings": 1,
+  "states": {
+   "RULED": 1
+  },
+  "trials": 1,
+  "verdicts": {
+   "NOT_MET": 1
+  }
+ },
+ "finished": "2026-12-06 16:55:15"
+}

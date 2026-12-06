@@ -82,7 +82,9 @@ def test_paper_only_trial(env):
     r = submit(env, [s], model(ans(1, segment="P31000001.abstract", quote="The trial met its primary end point")), by_pmid=[paper("31000001")])
     t = r["trials"][0]
     assert (t["state"], t["verdict"], t["segment"]) == ("RULED", "MET", "P31000001.abstract")
-    assert env.c.get_trial(nct(1))["rulings"][0]["paper"] == {"pmid": "31000001", "journal": "Journal of Example Oncology", "year": "2020"}
+    assert env.c.get_trial(nct(1))["rulings"][0]["paper"] == {"pmid": "31000001", "journal": "Journal of Example Oncology", "year": "2020",
+                                                                 "title": "Exampletinib in advanced breast cancer (NORTH-1)"}
+    assert "P31000001.abstract" in env.c.get_trial(nct(1))["rulings"][0]["segment_ids"]
 
 
 def test_paper_found_by_registry_number(env):
@@ -305,3 +307,12 @@ def test_forecast_once_per_account_and_before_ruling(env):
 def test_forecast_allowed_for_no_evidence_trial(env):
     submit(env, [study(1, has_results=False)])
     assert env.c.seal_forecast(nct(1), 4000, "Base rate formula version 1.")["prob_bp"] == 4000
+
+
+def test_each_trial_gets_its_own_paper(env):
+    s = [study(1, has_results=False), study(2, has_results=False)]
+    p1, p2 = paper("31000001", n=1), paper("31000002", n=2)
+    r = submit(env, s, model(ans(1, segment="P31000001.abstract", quote="The trial met its primary end point"),
+                             ans(2, segment="P31000001.abstract", quote="The trial met its primary end point")), by_nct=[p1, p2])
+    assert [t["verdict"] for t in r["trials"]] == ["MET", "UNCLEAR"] and r["trials"][1]["code"] == "Q_NOT_ON_PAGE"
+    assert env.c.get_trial(nct(2))["rulings"][0]["paper"]["pmid"] == "31000002"

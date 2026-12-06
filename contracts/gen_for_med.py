@@ -487,36 +487,62 @@ def epmc_pmid_url(pmids: list) -> str:
     return f"{EPMC}?query={q_enc(q)}&resultType=core&format=json&pageSize=25"
 
 
-def epmc_nct_url(ncts: list) -> str:
-    q = " OR ".join('"' + n + '"' for n in ncts)
-    return f"{EPMC}?query={q_enc(q)}&resultType=core&format=json&pageSize=25"
+def epmc_nct_url(nct: str) -> str:
+    return f"{EPMC}?query={q_enc(chr(34) + nct + chr(34))}&resultType=core&format=json&pageSize=25"
+
+
+def _journal(rec: dict) -> str:
+    return cut(rec.get("journalTitle") or _g(rec, "journalInfo", "journal", "title", default="") or _g(rec, "journalInfo", "journal", "medlineAbbreviation", default=""), 120)
+
+
+def _pubtypes(rec: dict) -> str:
+    pt = _g(rec, "pubTypeList", "pubType", default=[])
+    return " | ".join(str(x) for x in (pt if isinstance(pt, list) else [pt])).lower()
 
 
 def paper_of(rec: dict) -> dict:
     return {"pmid": cut(rec.get("pmid"), 12), "title": cut(rec.get("title"), 400), "abstract": cut(rec.get("abstractText"), ABSTRACT_CHARS),
-            "journal": cut(rec.get("journalTitle"), 120), "year": cut(rec.get("pubYear"), 4),
+            "journal": _journal(rec), "year": cut(rec.get("pubYear"), 4),
             "cited": rec.get("citedByCount") if isinstance(rec.get("citedByCount"), int) else 0}
 
 
-def pick_papers(facts_by_nct: dict, by_pmid: list, by_nct: list) -> dict:
-    """nct -> one paper (or nothing). A registry-linked results paper comes first (registry order); otherwise the
-    most cited paper whose title or abstract names the trial's NCT id (ties: earlier year, then lower PubMed id)."""
-    recs = {}
-    for r in (by_pmid or []) + (by_nct or []):
+NOT_RESULTS = r"review|meta-analysis|editorial|comment|letter|news|erratum|retract|guideline|protocol"
+TRIAL_TYPES = r"randomized controlled trial|clinical trial"
+
+
+def paper_tier(rec: dict, nct: str) -> int:
+    """0: names the trial's NCT id in its title or abstract; 1: indexed as a (randomized) clinical trial; 9: not used."""
+    pt = _pubtypes(rec)
+    if re.search(NOT_RESULTS, pt):
+        return 9
+    if nct.lower() in fold(str(rec.get("title") or "") + " " + str(rec.get("abstractText") or "")):
+        return 0
+    return 1 if re.search(TRIAL_TYPES, pt) else 9
+
+
+def pick_papers(facts_by_nct: dict, by_pmid: list, by_nct: dict) -> dict:
+    """nct -> one paper (or nothing). A registry-linked results paper comes first (registry order). Otherwise, among
+    the papers Europe PMC finds for that trial's own NCT search: papers naming the NCT id in title or abstract, then
+    papers indexed as clinical trials (reviews, meta-analyses, letters and protocols never); within a tier the most
+    cited, then the earlier year, then the lower PubMed id."""
+    linked = {}
+    for r in by_pmid or []:
         if isinstance(r, dict) and str(r.get("pmid") or "").isdigit():
-            recs.setdefault(str(r["pmid"]), r)
+            linked.setdefault(str(r["pmid"]), r)
     out = {}
     for nct, f in facts_by_nct.items():
         chosen = None
         for pm in f.get("result_pmids") or []:
-            if pm in recs:
-                chosen = recs[pm]
+            if pm in linked:
+                chosen = linked[pm]
                 break
         if chosen is None:
-            named = [r for r in recs.values() if nct.lower() in fold(str(r.get("title") or "") + " " + str(r.get("abstractText") or ""))]
-            named.sort(key=lambda r: (-(r.get("citedByCount") if isinstance(r.get("citedByCount"), int) else 0),
-                                      str(r.get("pubYear") or "9999"), int(r["pmid"])))
-            chosen = named[0] if named else None
+            cands = [r for r in (by_nct or {}).get(nct, []) if isinstance(r, dict) and str(r.get("pmid") or "").isdigit()]
+            cands = [(paper_tier(r, nct), r) for r in cands]
+            cands = [(t, r) for t, r in cands if t < 9]
+            cands.sort(key=lambda tr: (tr[0], -(tr[1].get("citedByCount") if isinstance(tr[1].get("citedByCount"), int) else 0),
+                                       str(tr[1].get("pubYear") or "9999"), int(tr[1]["pmid"])))
+            chosen = cands[0][1] if cands else None
         if chosen is not None:
             out[nct] = paper_of(chosen)
     return out
@@ -619,9 +645,12 @@ def well_formed(r) -> dict:
                 if not isinstance(t.get(k), str) or len(t[k]) > n:
                     raise ValueError(k)
             pp = t.get("paper")
-            if pp is not None and (not isinstance(pp, dict) or set(pp) != {"pmid", "journal", "year"}
+            if pp is not None and (not isinstance(pp, dict) or set(pp) != {"pmid", "journal", "year", "title"}
                                    or not all(isinstance(v, str) and len(v) <= 120 for v in pp.values())):
                 raise ValueError("paper")
+            si = t.get("segment_ids", [])
+            if not isinstance(si, list) or len(si) > 40 or not all(isinstance(x, str) and len(x) <= 60 for x in si):
+                raise ValueError("segment_ids")
             if not set(t) <= RULED_KEYS:
                 raise ValueError("keys")
         elif set(t) != {"nct", "state", "facts"}:
@@ -629,7 +658,8 @@ def well_formed(r) -> dict:
     return r
 
 
-RULED_KEYS = {"nct", "state", "facts", "verdict", "design", "code", "quote", "segment", "why", "model_verdict", "evidence_sha256", "paper"}
+RULED_KEYS = {"nct", "state", "facts", "verdict", "design", "code", "quote", "segment", "why", "model_verdict", "evidence_sha256", "paper",
+              "segment_ids"}
 
 
 def trial_key(t: dict) -> tuple:
@@ -731,13 +761,13 @@ def fetch_batch(ncts: list, extra_url: str = "") -> dict:
     readable = {n: f for n, f in facts.items() if not eligibility(f)}
     pmids = sorted({p for f in readable.values() for p in f["result_pmids"]})
     no_pmid = [n for n, f in readable.items() if not f["result_pmids"]]
-    by_pmid = by_nct = []
+    by_pmid, by_nct = [], {}
     if pmids:
         j = _json(epmc_pmid_url(pmids[:25]))
         by_pmid = _g(j, "resultList", "result", default=[]) or []
-    if no_pmid:
-        j = _json(epmc_nct_url(no_pmid))
-        by_nct = _g(j, "resultList", "result", default=[]) or []
+    for n in no_pmid:  # one search per trial, so a paper is never credited to the wrong trial of the batch
+        j = _json(epmc_nct_url(n))
+        by_nct[n] = _g(j, "resultList", "result", default=[]) or []
     papers = pick_papers(readable, by_pmid, by_nct)
     extra = ""
     if extra_url:
@@ -760,7 +790,8 @@ def fetch_batch(ncts: list, extra_url: str = "") -> dict:
         paper = papers.get(n)
         has_text = f["has_results"] or paper is not None or f["why_stopped"] or (extra_url and n.lower() in extra.lower())
         out[n] = {"state": "RULED" if has_text else "NO_EVIDENCE", "facts": f, "segs": segs,
-                  "paper": {k: paper[k] for k in ("pmid", "journal", "year")} if paper else None}
+                  "paper": {k: paper[k][:120] for k in ("pmid", "journal", "year", "title")} if paper else None,
+                  "segment_ids": [sg[0] for sg in segs][:40]}
     return out
 
 
@@ -782,6 +813,7 @@ def read_batch(ncts: list, fetched: dict) -> dict:
             t.update(apply_check(answers.get(n), x["segs"], x["facts"]))
             t["evidence_sha256"] = sha(evidence_block(n, x["segs"]))
             t["paper"] = x.get("paper")
+            t["segment_ids"] = x.get("segment_ids", [])
         trials.append(t)
     return {"batch": "OK", "trials": trials}
 
@@ -866,6 +898,7 @@ class GenForMed(gl.Contract):
         if t["state"] == "RULED":
             for k in ("verdict", "design", "code", "quote", "segment", "why", "model_verdict", "evidence_sha256"):
                 r[k] = t.get(k, "")
+            r["segment_ids"] = t.get("segment_ids", [])
             r["paper"] = t.get("paper")
         self.rulings.append(canon_json(r))
         return seq
