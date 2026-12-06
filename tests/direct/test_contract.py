@@ -324,3 +324,30 @@ def test_derived_paper_end_to_end(env):
     p["pubTypeList"] = {"pubType": ["Journal Article", "Randomized Controlled Trial"]}
     r = submit(env, [s], model(ans(1, segment="P31000002.abstract", quote="the primary end point of overall survival was met")), by_pmid=[p])
     assert r["trials"][0]["verdict"] == "MET"
+
+
+def test_fulltext_read_for_trial_without_posted_p(env):
+    from .test_core import JATS
+    s = study(1, has_results=False, refs=(("31000001", "RESULT"),))
+    p = paper("31000001", abstract=f"Trial {nct(1)}. Methods only.")
+    p.update({"pmcid": "PMC7000001", "isOpenAccess": "Y"})
+    a = model(ans(1, segment="P31000001.results.1", quote="Overall survival was longer with exampletinib (median 18.2 vs 14.1 months"))
+    r = submit(env, [s], a, by_pmid=[p], fulltext=JATS)
+    assert r["trials"][0]["verdict"] == "MET"
+    assert "P31000001.results.1" in env.c.get_trial(nct(1))["rulings"][0]["segment_ids"]
+
+
+def test_second_paper_from_the_trials_own_search(env):
+    s = study(1, has_results=False, refs=(("31000009", "RESULT"),))
+    linked = paper("31000009", title="A genetics side study", abstract="Genotypes of 1,000 patients.")
+    found = paper("31000001")
+    r = submit(env, [s], model(ans(1, segment="P31000001.abstract", quote="The trial met its primary end point")), by_pmid=[linked], by_nct=[found])
+    t = env.c.get_trial(nct(1))["rulings"][0]
+    assert r["trials"][0]["verdict"] == "MET" and "P31000009.abstract" in t["segment_ids"] and "P31000001.abstract" in t["segment_ids"]
+
+
+def test_lapsed_registry_status_with_no_text_is_no_evidence(env):
+    r = submit(env, [study(1, status="UNKNOWN", pcd="2024-01", has_results=False)])
+    assert r["trials"][0]["state"] == "NO_EVIDENCE"
+    r = submit(env, [study(2, status="UNKNOWN", pcd="2027-06", has_results=False)])
+    assert r["trials"][0]["state"] == "NOT_ELIGIBLE"

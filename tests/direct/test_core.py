@@ -192,9 +192,69 @@ def test_segment_id_is_a_hint(C):
 
 
 @pytest.mark.parametrize("v,dsg,code", [("MET", "SUPERIORITY", "Q_VALUES_ONLY"), ("NOT_MET", "SUPERIORITY", "Q_VALUES_ONLY"),
-                                        ("MIXED", "OTHER", "Q_VALUES_ONLY"), ("MET", "SINGLE_ARM", "")])
+                                        ("MIXED", "OTHER", "Q_VALUES_ONLY"), ("MET", "SINGLE_ARM", "Q_NO_THRESHOLD")])
 def test_group_values_alone_decide_nothing(C, v, dsg, code):
     assert chk(C, ans(verdict=v, design=dsg, segment="R.result.1.value.1", quote="Exampletinib: 18.2 months"))["code"] == code
+
+
+def test_single_arm_with_stated_threshold(C):
+    kw = dict(arms=1, primaries=(("Objective response rate", "Success if the lower bound of the 95% CI exceeds the historical control rate of 20%."),),
+              results=[result(title="Objective response rate", analyses=[], values=("45.0", "0"))])
+    r = chk(C, ans(design="SINGLE_ARM", segment="R.result.1.value.1", quote="Exampletinib: 45.0 months"), **kw)
+    assert r["verdict"] == "MET"
+    kw["primaries"] = (("Objective response rate", "Proportion of responders."),)
+    assert chk(C, ans(design="SINGLE_ARM", segment="R.result.1.value.1", quote="Exampletinib: 45.0 months"), **kw)["code"] == "Q_NO_THRESHOLD"
+    assert chk(C, ans(verdict="NOT_MET", design="SINGLE_ARM", segment="R.result.1.value.1", quote="Exampletinib: 45.0 months"), **kw)["code"] == "Q_NO_THRESHOLD"
+
+
+@pytest.mark.parametrize("status,pcd,today,state", [("UNKNOWN", "2024-01", "2026-12", ""), ("UNKNOWN", "2027-01", "2026-12", "NOT_ELIGIBLE"),
+                                                    ("ACTIVE_NOT_RECRUITING", "2025-06", "2026-12", ""), ("RECRUITING", "2020-01", "2026-12", "NOT_ELIGIBLE"),
+                                                    ("UNKNOWN", "2024-01", "", "NOT_ELIGIBLE"), ("COMPLETED", "2030-01", "2026-12", "")])
+def test_lapsed_status_read_after_its_own_completion(C, status, pcd, today, state):
+    assert C.eligibility(F(C, status=status, pcd=pcd), today) == state
+
+
+JATS = ("<article><front><abstract><p>abstract</p></abstract></front><body><sec><title>Introduction</title><p>The primary endpoint of overall survival "
+        "was chosen because 12 trials did so before us and so on.</p></sec><sec><title>Results</title><p>Short.</p>"
+        "<p>Overall survival was longer with exampletinib (median 18.2 vs 14.1 months; hazard ratio 0.71; P=0.002) in the primary analysis.</p>"
+        "<p>Quality of life questionnaires were returned by 88% of the patients in both groups at 12 weeks.</p>"
+        "<p>The primary end point was also met in the per-protocol population (hazard ratio 0.70; 95% CI 0.55 to 0.89).</p></sec>"
+        "<sec><title>Discussion</title><p>The primary endpoint of overall survival was met, which matters for 3 reasons.</p></sec></body></article>")
+
+
+def test_results_paragraphs(C):
+    paras = C.results_paragraphs(JATS, F(C))
+    assert len(paras) == 2 and paras[0].startswith("Overall survival was longer") and "per-protocol" in paras[1]
+    assert C.results_paragraphs("<p>no sections</p>", F(C)) == []
+
+
+def test_fulltext_segments_and_quote(C):
+    p = C.paper_of(paper("31000001"))
+    p["results"] = C.results_paragraphs(JATS, F(C))
+    s = study()
+    segs = C.segments_of(s, [p])
+    assert [x[0] for x in segs if x[0].startswith("P31000001.results")] == ["P31000001.results.1", "P31000001.results.2"]
+    r = C.apply_check(ans(segment="P31000001.results.1", quote="Overall survival was longer with exampletinib (median 18.2 vs 14.1 months"), segs, C.facts_of(s))
+    assert r["verdict"] == "MET"
+    r = C.apply_check(ans(segment="P31000001.results.2", quote="The primary end point was also met in the per-protocol population"), segs, C.facts_of(s))
+    assert r["code"] == "Q_SECONDARY"
+
+
+def test_pick_search_paper(C):
+    recs = [rct("31000003", cited=999, types=("Review",)), rct("31000002", cited=20), paper("31000001", cited=1)]
+    assert C.pick_search_paper(nct(1), recs)["pmid"] == "31000001"
+    assert C.pick_search_paper(nct(1), recs, exclude="31000001")["pmid"] == "31000002"
+    assert C.pick_search_paper(nct(1), [recs[0]]) is None
+
+
+def test_paper_open_access_fields(C):
+    r = paper("31000001")
+    r.update({"pmcid": "PMC7000001", "isOpenAccess": "Y"})
+    p = C.paper_of(r)
+    assert (p["pmcid"], p["open"]) == ("PMC7000001", 1)
+    r["pmcid"] = "PMC<script>"
+    assert C.paper_of(r)["pmcid"] == ""
+    assert C.fulltext_url("PMC7000001") == "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7000001/fulltextXML".replace("fulltextXML", "fullTextXML")
 
 
 def test_quote_cannot_span_two_segments(C):
@@ -543,3 +603,11 @@ def test_trap_quote_states_a_rule_not_a_result(C, comment, quote, code):
     res = [result(analyses=[analysis(p="0.03", pValueComment=comment)])]
     r = chk(C, ans(segment="R.result.1.analysis.1.comment", quote=quote), results=res)
     assert r["code"] == code
+
+
+@pytest.mark.parametrize("q,code", [("The primary endpoint was met in the per-protocol population", "Q_SECONDARY"),
+                                    ("The primary endpoint was met in a prespecified subgroup", "Q_SECONDARY"),
+                                    ("The primary endpoint was met in the intention-to-treat and per-protocol populations", "")])
+def test_trap_per_protocol_or_subgroup_success(C, q, code):
+    p = paper(abstract=q + ".")
+    assert chk(C, ans(segment="P31000001.abstract", quote=q), paper_rec=p)["code"] == code

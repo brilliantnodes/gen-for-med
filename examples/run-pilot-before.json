@@ -1,0 +1,566 @@
+{
+ "tag": "pilot-before",
+ "network": "studionet",
+ "code_sha256": "7f3081bb42c7a63a5ac19ff1fa735d87ebd13652b270888badd1253f08042673",
+ "created": "2026-12-06 17:37:37",
+ "lanes": {
+  "0": {
+   "contract": "0xfa3292056f3255a80e9883064C1383CeD6A65f8a",
+   "deploy_tx": "0x00d9d12e1ee951d5484428e4a8f57128b974a378687d187c8953db37c8df02bf",
+   "deployed": "2026-12-06 17:37:45"
+  },
+  "1": {
+   "contract": "0xC9C1bF962a476350d4e4f21FC831Baea9706F0C6",
+   "deploy_tx": "0x898ea3765fd2873a87842212af0320e6c41e62e68372002df739520f841fb97e",
+   "deployed": "2026-12-06 17:37:45"
+  },
+  "2": {
+   "contract": "0x415F5E2fb68a78276BB4826c2056E398E90Dab33",
+   "deploy_tx": "0xc2d00659d84fb7c4a7171a1ad7957b92b301172c382d49083fd078a6cd88f02e",
+   "deployed": "2026-12-06 17:37:46"
+  }
+ },
+ "batches": [
+  {
+   "i": 0,
+   "lane": 0,
+   "ncts": [
+    "NCT03920293",
+    "NCT02242942",
+    "NCT01369329",
+    "NCT01667419",
+    "NCT02039726",
+    "NCT00824265",
+    "NCT01154140",
+    "NCT02677896",
+    "NCT00883116",
+    "NCT01776970"
+   ],
+   "done": true,
+   "attempts": [
+    {
+     "tx": "0x43b0b144733a045c3bd6bbf9a2a03d586c899fe449355dd30891922b8df6349f",
+     "status": "UNDETERMINED",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 17:37:47",
+     "execution": "SUCCESS",
+     "seconds": 290,
+     "votes": {
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "disagree",
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615": "disagree",
+      "0xe358f855C96d8E7243836cf986eb037175B9467e": "disagree",
+      "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+     },
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT03920293",
+        "quote": "p-value =0.0009",
+        "ruling": 0,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT02242942",
+        "quote": "p-value <0.0001",
+        "ruling": 1,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT01369329",
+        "quote": "p-value 0.002",
+        "ruling": 2,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "Q_NOT_ON_PAGE",
+        "design": "SUPERIORITY",
+        "nct": "NCT01667419",
+        "quote": "In cohort 2 (patients with stage IIIC disease), median disease-free survival was 23.1 months (95% CI 18.6-26.5) in the vemurafenib group versus 15.4 months (11.1-35.9) in the placebo group (hazard ratio [HR] 0.80, 95% CI 0.54-1.18; log-rank p=0.26).",
+        "ruling": 3,
+        "segment": "P29477665.abstract",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT02039726",
+        "quote": "p-value 0.0185",
+        "ruling": 4,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT00824265",
+        "quote": "p-value 0.0032",
+        "ruling": 5,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT01154140",
+        "quote": "p-value <0.0001",
+        "ruling": 6,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT02677896",
+        "quote": "p-value <0.0001",
+        "ruling": 7,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "Q_STOP_REASON",
+        "design": "SUPERIORITY",
+        "nct": "NCT00883116",
+        "quote": "Interim analysis results showed that ixabepilone did not improve survival compared with control chemotherapies.",
+        "ruling": 8,
+        "segment": "R.why_stopped",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT01776970",
+        "quote": "Modified Ashworth Scale scores improved by a mean of 0\u00b711 (SD 0\u00b748) in the nabiximols group and deteriorated by a mean of 0\u00b716 (0\u00b747) in the placebo group (adjusted effect estimate -0\u00b732 [95% CI -0\u00b757 to -0\u00b7069]; p=0\u00b7013).",
+        "ruling": 9,
+        "segment": "P30554828.abstract",
+        "state": "RULED",
+        "verdict": "MET"
+       }
+      ]
+     },
+     "at": "2026-12-06 17:42:35"
+    },
+    {
+     "tx": "0x4e9d77db6b6fb54dc4a93c7464e2b85dc36d90c8a1cd716157823ee8752a1a11",
+     "status": "ACCEPTED",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 17:44:43",
+     "execution": "SUCCESS",
+     "seconds": 41,
+     "votes": {
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+      "0xe358f855C96d8E7243836cf986eb037175B9467e": "disagree"
+     },
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT03920293",
+        "quote": "LS Mean Difference -1.6 (95% CI -2.6 to -0.7)",
+        "ruling": 0,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT02242942",
+        "quote": "Hazard Ratio (HR) 0.35 (95% CI 0.23 to 0.53)",
+        "ruling": 1,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT01369329",
+        "quote": "p-value 0.002",
+        "ruling": 2,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT01667419",
+        "quote": "Hazard Ratio (HR) 0.80 (95% CI 0.54 to 1.18)",
+        "ruling": 3,
+        "segment": "R.result.1.analysis.2.estimate",
+        "state": "RULED",
+        "verdict": "MIXED"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT02039726",
+        "quote": "Hazard Ratio (HR) 0.758 (95% CI 0.584 to 0.983)",
+        "ruling": 4,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT00824265",
+        "quote": "Hazard Ratio (HR) 0.67 (95% CI 0.51 to 0.88)",
+        "ruling": 5,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT01154140",
+        "quote": "Hazard Ratio (HR) 0.454 (95% CI 0.346 to 0.596)",
+        "ruling": 6,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT02677896",
+        "quote": "Cox hazard ratio 0.39 (95% CI 0.30 to 0.50)",
+        "ruling": 7,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "Q_STOP_REASON",
+        "design": "SUPERIORITY",
+        "nct": "NCT00883116",
+        "quote": "Hazard Ratio (HR) 1.3 (95% CI 1.0 to 1.7)",
+        "ruling": 8,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "",
+        "design": "",
+        "nct": "NCT01776970",
+        "quote": "",
+        "ruling": 9,
+        "segment": "",
+        "state": "NO_EVIDENCE",
+        "verdict": ""
+       }
+      ]
+     },
+     "at": "2026-12-06 17:45:22"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "lane": 1,
+   "ncts": [
+    "NCT02189083",
+    "NCT00116142",
+    "NCT00003644",
+    "NCT02252042",
+    "NCT00132301",
+    "NCT00632853",
+    "NCT03191786",
+    "NCT02544763",
+    "NCT01541553",
+    "NCT00036413"
+   ],
+   "done": true,
+   "attempts": [
+    {
+     "tx": "0x25766cf14c11ff2b787cc68cb79500dcb2567b0bb137f74898303f2a7d320f60",
+     "status": "ACCEPTED",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 17:37:47",
+     "execution": "SUCCESS",
+     "seconds": 235,
+     "votes": {
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "disagree",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+      "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+     },
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "M_UNCLEAR",
+        "design": "SUPERIORITY",
+        "nct": "NCT02189083",
+        "quote": "Overall status: COMPLETED; results posted: no",
+        "ruling": 0,
+        "segment": "R.status",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "M_UNCLEAR",
+        "design": "SUPERIORITY",
+        "nct": "NCT00116142",
+        "quote": "Arm2: Docetaxel + Androgen Suppression Therapy + Radiation Therapy: 9.11 years",
+        "ruling": 1,
+        "segment": "R.result.1.value.2",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "Q_NOT_PRIMARY",
+        "design": "SUPERIORITY",
+        "nct": "NCT00003644",
+        "quote": "The cumulative probability of recurring within 5 years for the maintenance paclitaxel regimen is 20% vs. 23% for surveillance (hazard ratio 0.807; 95% CI: 0.565-1.15).",
+        "ruling": 2,
+        "segment": "P21529904.abstract",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "M_UNCLEAR",
+        "design": "SUPERIORITY",
+        "nct": "NCT02252042",
+        "quote": "Hazard Ratio (HR) 0.82 (95% CI 0.67 to 1.01)",
+        "ruling": 3,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT00132301",
+        "quote": "Hazard Ratio (HR) 0.80 (95% CI 0.58 to 1.11)",
+        "ruling": 4,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "NOT_MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT00632853",
+        "quote": "After a median follow-up of 4.7 years, OS was not improved on the once-daily arm (hazard ratio for death, 0.94; 95% CI, 0.76 to 1.17; P = .594).",
+        "ruling": 5,
+        "segment": "P36623230.abstract",
+        "state": "RULED",
+        "verdict": "NOT_MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT03191786",
+        "quote": "Hazard Ratio (HR) 0.78 (95% CI 0.63 to 0.97)",
+        "ruling": 6,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "M_UNCLEAR",
+        "design": "SUPERIORITY",
+        "nct": "NCT02544763",
+        "quote": "Percentage reduction 48.6 (95% CI 40.4 to 55.8)",
+        "ruling": 7,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT01541553",
+        "quote": "complete clearance rates were greater with ingenol mebutate than vehicle (week 11: 60.5% vs 49.4%; P=.04;",
+        "ruling": 8,
+        "segment": "P24918567.abstract",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "",
+        "nct": "NCT00036413",
+        "quote": "",
+        "ruling": 9,
+        "segment": "",
+        "state": "NO_EVIDENCE",
+        "verdict": ""
+       }
+      ]
+     },
+     "at": "2026-12-06 17:41:40"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "lane": 2,
+   "ncts": [
+    "NCT02003924",
+    "NCT02264990",
+    "NCT00281658",
+    "NCT00460265",
+    "NCT02278120",
+    "NCT03504423",
+    "NCT02477644",
+    "NCT03252431",
+    "NCT02049905",
+    "NCT02893254"
+   ],
+   "done": true,
+   "attempts": [
+    {
+     "tx": "0x8fbe09cc8d1756047feac0a0c733dff701ce1fb60f7e095422b2b437b7cacd4b",
+     "status": "ACCEPTED",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 17:37:48",
+     "execution": "SUCCESS",
+     "seconds": 235,
+     "votes": {
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+      "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+     },
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT02003924",
+        "quote": "p-value <0.0001",
+        "ruling": 0,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT02264990",
+        "quote": "p-value 0.113",
+        "ruling": 1,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "NOT_MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT00281658",
+        "quote": "p-value 0.0062",
+        "ruling": 2,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT00460265",
+        "quote": "p-value 0.1403",
+        "ruling": 3,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "NOT_MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT02278120",
+        "quote": "p-value <0.0000001",
+        "ruling": 4,
+        "segment": "R.result.1.analysis.1",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT03504423",
+        "quote": "The median OS was 11.10 months for devimistat plus mFFX versus 11.73 months for FFX (hazard ratio [HR], 0.95 [95% CI, 0.77 to 1.18]; P = .655)",
+        "ruling": 5,
+        "segment": "P39088774.abstract",
+        "state": "RULED",
+        "verdict": "NOT_MET"
+       },
+       {
+        "code": "Q_NOT_PRIMARY",
+        "design": "SUPERIORITY",
+        "nct": "NCT02477644",
+        "quote": "hazard ratio for disease progression or death, 0.59; 95% confidence interval [CI], 0.49 to 0.72; P<0.001",
+        "ruling": 6,
+        "segment": "P31851799.abstract",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "M_UNCLEAR",
+        "design": "OTHER",
+        "nct": "NCT03252431",
+        "quote": "Neulasta: 0.2 days",
+        "ruling": 7,
+        "segment": "R.result.1.value.2",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "M_UNCLEAR",
+        "design": "SUPERIORITY",
+        "nct": "NCT02049905",
+        "quote": "Aldoxorubicin: 4.04 (2.79 to 4.83) Months",
+        "ruling": 8,
+        "segment": "R.result.1.value.1",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "M_UNCLEAR",
+        "design": "OTHER",
+        "nct": "NCT02893254",
+        "quote": "",
+        "ruling": 9,
+        "segment": "",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       }
+      ]
+     },
+     "at": "2026-12-06 17:41:41"
+    }
+   ]
+  }
+ ]
+}

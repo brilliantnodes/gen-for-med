@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Checkpointed batch runner for Gen for Med on GenLayer Studio: many batches of 10, several contracts in parallel,
+resumable in short foreground chunks.
+
+    /home/claude/live-venv/bin/python tools/run.py <tag> --set pilot30|all [--contracts 4] [--minutes 8]
+
+State lives in examples/run-<tag>.json (written after every transaction): the contract per lane, every batch with its
+NCTs, every attempt with tx hash, status, seconds, votes and decoded result. A rerun with the same tag resumes: it
+skips batches already ACCEPTED and resends the rest (NOT_TAKEN: UNDETERMINED, timeouts, stalls; a batch whose NCTs are
+"already recorded" counts as done). One account per lane (faucet-funded test GEN; keys in LIVE_KEY_DIR, never printed).
+
+Sets (pre-registered in PROGRESS.md):
+  pilot30  the first 30 trials of the frozen selection in hash order that are neither in eval/handcheck-draft-v1.csv nor
+           already read by any validator (data/selection/FREEZE.json handcheck_excluded_already_read_live)
+  all      the whole frozen selection in hash order, minus trials read in earlier runs of this tag
+"""
+import csv
+import hashlib
+import json
+import sys
+import threading
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import studio as S  # noqa: E402
+from studio import log, utc  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+CODE = ROOT / "contracts" / "gen_for_med.py"
+WAIT = 1200
+LOCK = threading.Lock()
+TAKEN = ("ACCEPTED", "FINALIZED")
+
+
+def selection() -> list:
+    rows = [json.loads(x) for x in (ROOT / "data" / "selection" / "selection-v1.jsonl").read_text().splitlines() if x.strip()]
+    return sorted(rows, key=lambda r: r["hash"])
+
+
+def pilot30() -> list:
+    hc = {r["nct"] for r in csv.DictReader(open(ROOT / "eval" / "handcheck-draft-v1.csv"))}
+    live = set(json.loads((ROOT / "data" / "selection" / "FREEZE.json").read_text())["handcheck_excluded_already_read_live"])
+    return [r["nct"] for r in selection() if r["nct"] not in hc and r["nct"] not in live][:30]
+
+
+class State:
+    def __init__(self, tag, ncts, lanes):
+        self.path = ROOT / "examples" / f"run-{tag}.json"
+        if self.path.exists():
+            self.d = json.loads(self.path.read_text())
+        else:
+            batches = [{"i": i, "lane": i % lanes, "ncts": ncts[k:k + 10], "done": False, "attempts": []}
+                       for i, k in enumerate(range(0, len(ncts), 10))]
+            self.d = {"tag": tag, "network": "studionet", "code_sha256": hashlib.sha256(CODE.read_bytes()).hexdigest(),
+                      "created": utc(), "lanes": {str(x): {} for x in range(lanes)}, "batches": batches}
+        self.save()
+
+    def save(self):
+        with LOCK:
+            self.path.write_text(json.dumps(self.d, indent=1, default=str))
+
+
+def finish(role, tx):
+    c, _a = S.ACCTS[role]
+    try:
+        return S.result(S.wait(c, tx, seconds=WAIT))
+    except RuntimeError:
+        return {"status": "STUDIO_STALL", "execution": None, "result": None, "votes": {}}
+
+
+def record(st, b, att, res, t0):
+    r = res.get("result")
+    att.update({"status": res.get("status"), "execution": res.get("execution"), "seconds": round(time.time() - t0),
+                "votes": res.get("votes"), "result": r if isinstance(r, (dict, list, str)) else None, "at": utc()})
+    ok = att["status"] in TAKEN and att["execution"] == "SUCCESS" and isinstance(r, dict) and r.get("batch") == "OK"
+    if isinstance(r, str) and "already recorded" in r:
+        ok = True
+    b["done"] = ok
+    st.save()
+    return r
+
+
+def lane_worker(st, tag, lane, deadline):
+    role = f"lane{lane}"
+    info = st.d["lanes"][str(lane)]
+    if info.get("contract"):
+        with LOCK:
+            S.load_account(f"run-{tag}", role)
+    else:
+        with LOCK:
+            S.make_accounts(f"run-{tag}", [role], fund=1000)
+        tx, addr, r = S._backoff(lambda: S.deploy(role, CODE.read_text(), []), "deploy")
+        if r.get("execution") != "SUCCESS":
+            log(f"[lane {lane}] deploy failed {r.get('status')}")
+            return
+        info.update({"contract": addr, "deploy_tx": tx, "deployed": utc()})
+        st.save()
+        log(f"[lane {lane}] deployed {addr}")
+    addr = info["contract"]
+    c, a = S.ACCTS[role]
+    for b in st.d["batches"]:
+        if b["lane"] != lane or b["done"]:
+            continue
+        if b["attempts"] and b["attempts"][-1]["status"] == "SENT":  # a chunk ended while this was waiting: poll, never resend
+            t0 = time.time()
+            r = record(st, b, b["attempts"][-1], finish(role, b["attempts"][-1]["tx"]), t0)
+            log(f"[lane {lane} batch {b['i']}] resumed {b['attempts'][-1]['status']}")
+            if b["done"]:
+                continue
+        if len(b["attempts"]) >= 4 or time.time() > deadline:
+            continue
+        args = [",".join(b["ncts"])]
+        t0 = time.time()
+        fees = S._backoff(lambda: S._fees(c, a, addr, "submit", args, 0), "fee estimate")
+        tx = S._backoff(lambda: c.write_contract(address=addr, function_name="submit", args=args, value=0, fees=fees), "submit")
+        att = {"tx": tx, "status": "SENT", "fee_wei": int(fees.get("feeValue") or 0), "sent": utc()}
+        b["attempts"].append(att)
+        st.save()
+        r = record(st, b, att, finish(role, tx), t0)
+        verdicts = [t.get("verdict") or t.get("state") for t in (r or {}).get("trials", [])] if isinstance(r, dict) else str(r)[:80]
+        log(f"[lane {lane} batch {b['i']}] {att['status']} {att['execution']} {att['seconds']}s {verdicts}")
+
+
+def main():
+    a = sys.argv
+    tag = a[1]
+    which = a[a.index("--set") + 1]
+    lanes = int(a[a.index("--contracts") + 1]) if "--contracts" in a else 4
+    minutes = float(a[a.index("--minutes") + 1]) if "--minutes" in a else 8
+    ncts = pilot30() if which == "pilot30" else [r["nct"] for r in selection()]
+    st = State(tag, ncts, lanes)
+    deadline = time.time() + minutes * 60
+    th = [threading.Thread(target=lane_worker, args=(st, tag, x, deadline)) for x in range(lanes)]
+    for t in th:
+        t.start()
+    for t in th:
+        t.join()
+    done = sum(b["done"] for b in st.d["batches"])
+    log(f"{done}/{len(st.d['batches'])} batches done")
+
+
+if __name__ == "__main__":
+    main()

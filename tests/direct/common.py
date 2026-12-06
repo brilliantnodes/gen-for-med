@@ -21,6 +21,7 @@ CTGOV_RE = r"^https://clinicaltrials\.gov/api/v2/studies\?"
 EPMC_PMID_RE = r"^https://www\.ebi\.ac\.uk/europepmc/webservices/rest/search\?query=%28EXT_ID"
 EPMC_NCT_RE = r"^https://www\.ebi\.ac\.uk/europepmc/webservices/rest/search\?query=%22NCT"
 EXTRA_RE = r"^https://pubmed\.ncbi\.nlm\.nih\.gov/"
+FULLTEXT_RE = r"^https://www\.ebi\.ac\.uk/europepmc/webservices/rest/PMC\d+/fullTextXML$"
 PROMPT_RE = r"(?s)You judge, for each finished clinical trial below"
 DEPLOY = "2026-12-07T08:00:00.000000Z"
 
@@ -137,7 +138,7 @@ def warp(e, seconds: int):
     e.vm.warp(datetime.fromtimestamp(e.now, timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000000Z"))
 
 
-def serve(e, studies, by_pmid=(), by_nct=(), answer=None, ctgov_status=200, epmc_status=200, extra=None, extra_status=200):
+def serve(e, studies, by_pmid=(), by_nct=(), answer=None, ctgov_status=200, epmc_status=200, extra=None, extra_status=200, fulltext=None):
     """Replace every mock: the registry batch, the two Europe PMC searches, an optional extra page and the model."""
     e.vm.clear_mocks()
     e.vm.mock_web(CTGOV_RE, {"status": ctgov_status, "body": ctgov_body(*studies) if ctgov_status == 200 else "error"})
@@ -145,6 +146,8 @@ def serve(e, studies, by_pmid=(), by_nct=(), answer=None, ctgov_status=200, epmc
     e.vm.mock_web(EPMC_NCT_RE, {"status": epmc_status, "body": epmc_body(*by_nct)})
     if extra is not None:
         e.vm.mock_web(EXTRA_RE, {"status": extra_status, "body": extra})
+    if fulltext is not None:
+        e.vm.mock_web(FULLTEXT_RE, {"status": 200, "body": fulltext})
     if answer is not None:
         e.vm.mock_llm(PROMPT_RE, answer if isinstance(answer, str) else json.dumps(answer))
 
