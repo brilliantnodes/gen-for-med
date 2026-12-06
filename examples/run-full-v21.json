@@ -21742,14 +21742,79 @@
     "NCT00486759",
     "NCT04924062"
    ],
-   "done": false,
+   "done": true,
    "attempts": [
     {
      "tx": "0x6fc940d71cc036fc3dbb3679b9e59ef5d5930fe0e3294163b67ff8b4e5f087ad",
      "contract": "0x1D0F913dD0C9cbA73311D906f3B3faac2f41C1b6",
-     "status": "SENT",
+     "status": "ACCEPTED",
      "fee_wei": 100000000000010352,
-     "sent": "2026-12-06 21:20:54"
+     "sent": "2026-12-06 21:20:54",
+     "execution": "SUCCESS",
+     "seconds": 27,
+     "votes": {
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+      "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+     },
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "M_UNCLEAR",
+        "design": "SUPERIORITY",
+        "nct": "NCT00608205",
+        "quote": "Arm A: 30 participants",
+        "ruling": 0,
+        "segment": "R.result.1.value.1",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "Q_NOT_PRIMARY",
+        "design": "SUPERIORITY",
+        "nct": "NCT01413178",
+        "quote": "hazard ratio 0\u00b753 [95% CI 0\u00b730-0\u00b791]; p=0\u00b7022",
+        "ruling": 1,
+        "segment": "P30910541.abstract",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "Q_NOT_PRIMARY",
+        "design": "SUPERIORITY",
+        "nct": "NCT01720407",
+        "quote": "the difference was not significant (p = 0.0743)",
+        "ruling": 2,
+        "segment": "P37114291.abstract",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "M_UNCLEAR",
+        "design": "SUPERIORITY",
+        "nct": "NCT00486759",
+        "quote": "Due to an unfavorable benefit/risk ratio.",
+        "ruling": 3,
+        "segment": "R.why_stopped",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "M_UNCLEAR",
+        "design": "SUPERIORITY",
+        "nct": "NCT04924062",
+        "quote": "Hazard Ratio (HR) 0.74 (95% CI 0.51 to 1.08)",
+        "ruling": 4,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       }
+      ]
+     },
+     "at": "2026-12-06 21:30:33"
     }
    ],
    "gen": 3,
