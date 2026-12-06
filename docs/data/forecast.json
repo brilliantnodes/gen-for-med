@@ -37,7 +37,14 @@
    "base_met": 115,
    "base_decided": 192,
    "prob_bp": 5979,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a PFS primary endpoint met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a PFS primary endpoint met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0x2460e6a3926a2f9d9bab8df660ff357851a42357a9ef03729e3c71eb8aa98efb",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT03729804",
+    "prob_bp": 5979,
+    "sealed_at": 29943256
+   }
   },
   {
    "nct": "NCT04722848",
@@ -51,7 +58,14 @@
    "base_met": 17,
    "base_decided": 59,
    "prob_bp": 2951,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a EFS_DFS primary endpoint met 17/59; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a EFS_DFS primary endpoint met 17/59; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0xbeefb572fffb537f82ce67660a1e1817c1906b7f6f0523b1cd52bee7c4988523",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT04722848",
+    "prob_bp": 2951,
+    "sealed_at": 29943256
+   }
   },
   {
    "nct": "NCT05474846",
@@ -65,7 +79,14 @@
    "base_met": 78,
    "base_decided": 131,
    "prob_bp": 5940,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0x12226508fd54643c7f0e4e7db2f76e060b9ac65afd93b47fcdf8b78edb9894b7",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT05474846",
+    "prob_bp": 5940,
+    "sealed_at": 29943256
+   }
   },
   {
    "nct": "NCT02659293",
@@ -79,7 +100,14 @@
    "base_met": 115,
    "base_decided": 192,
    "prob_bp": 5979,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a PFS primary endpoint met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a PFS primary endpoint met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0xfa5902fceaa58aa59145ff74e4a14bcc0b24b1c4595856f26772493165efd1ad",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT02659293",
+    "prob_bp": 5979,
+    "sealed_at": 29943256
+   }
   },
   {
    "nct": "NCT00223171",
@@ -93,7 +121,14 @@
    "base_met": 78,
    "base_decided": 131,
    "prob_bp": 5940,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0xbda3c148dceac5fbff397b3fe27f87f099d81e113e8aaf19cf9d8fde4e466384",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT00223171",
+    "prob_bp": 5940,
+    "sealed_at": 29943257
+   }
   },
   {
    "nct": "NCT04540692",
@@ -107,7 +142,14 @@
    "base_met": 17,
    "base_decided": 59,
    "prob_bp": 2951,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a EFS_DFS primary endpoint met 17/59; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a EFS_DFS primary endpoint met 17/59; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0x204c03f475313e8211c81991ccfb99d8b98cd5dfe67566964bdf59741a41b3f0",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT04540692",
+    "prob_bp": 2951,
+    "sealed_at": 29943257
+   }
   },
   {
    "nct": "NCT04263025",
@@ -121,7 +163,14 @@
    "base_met": 78,
    "base_decided": 131,
    "prob_bp": 5940,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0xcd31c60ea48f3eefec7cc547e447dc795152035d448441d020dd85bd265bdf4a",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT04263025",
+    "prob_bp": 5940,
+    "sealed_at": 29943257
+   }
   },
   {
    "nct": "NCT02685397",
@@ -135,7 +184,14 @@
    "base_met": 115,
    "base_decided": 192,
    "prob_bp": 5979,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a PFS primary endpoint met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a PFS primary endpoint met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0x86aa098e93fc36846d0948e9249d0b4c07da355087aecf9ac2d72def7ce16ca8",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT02685397",
+    "prob_bp": 5979,
+    "sealed_at": 29943257
+   }
   },
   {
    "nct": "NCT02455141",
@@ -149,7 +205,14 @@
    "base_met": 17,
    "base_decided": 59,
    "prob_bp": 2951,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a EFS_DFS primary endpoint met 17/59; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a EFS_DFS primary endpoint met 17/59; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0xaa19a88e9dbf0ceaf7499fbdb1502ac6cab34634d513ded5355646622c253438",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT02455141",
+    "prob_bp": 2951,
+    "sealed_at": 29943257
+   }
   },
   {
    "nct": "NCT01953588",
@@ -163,7 +226,14 @@
    "base_met": 78,
    "base_decided": 131,
    "prob_bp": 5940,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0xeeda2bf2215d43cc22c2b81fee1c3933839746c9d164662038e34218d9551065",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT01953588",
+    "prob_bp": 5940,
+    "sealed_at": 29943257
+   }
   },
   {
    "nct": "NCT03391869",
@@ -177,7 +247,14 @@
    "base_met": 47,
    "base_decided": 156,
    "prob_bp": 3038,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OS primary endpoint met 47/156; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OS primary endpoint met 47/156; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0x30f5ae2c2087b42f75a61112c79ae88d5023727edde5f9d104101fd172821ca6",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT03391869",
+    "prob_bp": 3038,
+    "sealed_at": 29943257
+   }
   },
   {
    "nct": "NCT00978458",
@@ -191,7 +268,14 @@
    "base_met": 115,
    "base_decided": 192,
    "prob_bp": 5979,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a PFS primary endpoint met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a PFS primary endpoint met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0x0fad9a7ead9614f185f52b13e809654c055c77cd80f9e150233f0afd65973dce",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT00978458",
+    "prob_bp": 5979,
+    "sealed_at": 29943257
+   }
   },
   {
    "nct": "NCT02999087",
@@ -205,7 +289,14 @@
    "base_met": 115,
    "base_decided": 192,
    "prob_bp": 5979,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a PFS primary endpoint met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a PFS primary endpoint met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0x510a2eff5432a930e1813bad9dde2b4a38c0c6258b15e724df47d1cb812bd412",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT02999087",
+    "prob_bp": 5979,
+    "sealed_at": 29943257
+   }
   },
   {
    "nct": "NCT00223145",
@@ -219,7 +310,14 @@
    "base_met": 78,
    "base_decided": 131,
    "prob_bp": 5940,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0x7523dbc6ab45d2c2ff36659f315bb0bbdc5b31366ed168fdcfd40ab465ed71aa",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT00223145",
+    "prob_bp": 5940,
+    "sealed_at": 29943258
+   }
   },
   {
    "nct": "NCT03654053",
@@ -233,7 +331,14 @@
    "base_met": 78,
    "base_decided": 131,
    "prob_bp": 5940,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0x9f0839fccecf4bd221764139574d110f25c6f82b517ff4bc1e86d5bccc3d1630",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT03654053",
+    "prob_bp": 5940,
+    "sealed_at": 29943258
+   }
   },
   {
    "nct": "NCT01407263",
@@ -247,7 +352,14 @@
    "base_met": 78,
    "base_decided": 131,
    "prob_bp": 5940,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0xa847812d0809b27ade56e03166aaf7134472ce8828bd2159800062300bc0ccb4",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT01407263",
+    "prob_bp": 5940,
+    "sealed_at": 29943258
+   }
   },
   {
    "nct": "NCT00734877",
@@ -261,7 +373,14 @@
    "base_met": 115,
    "base_decided": 192,
    "prob_bp": 5979,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a PFS primary endpoint met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a PFS primary endpoint met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0x445d795eff3f6fda681ff312bf76b2dcaf6e9f1c069fcd68ff8c6c5d2be3ced5",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT00734877",
+    "prob_bp": 5979,
+    "sealed_at": 29943258
+   }
   },
   {
    "nct": "NCT03464305",
@@ -275,7 +394,16 @@
    "base_met": 47,
    "base_decided": 156,
    "prob_bp": 3038,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OS primary endpoint met 47/156; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OS primary endpoint met 47/156; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0x4ec535b8bdf68d386c799df5d1fa117c1433e37c99f5098ec4d56a6e4ae2f8e6",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT03464305",
+    "prob_bp": 3038,
+    "sealed_at": 29943258
+   }
   }
- ]
+ ],
+ "contract": "0x61F9010a7b3ccCAAF0134Bfd91475b21BD6dd3f0",
+ "deploy_tx": "0xe4f56c1d8dd6bfebaff4b0ba18c84bd8591dc9bc168a0d94659c666e4664fa4b"
 }

@@ -65,6 +65,16 @@ Project week: Mon 7 Dec 04:00 to Mon 14 Dec 03:59. Build by Tue 8 Dec; trial run
   primary outcome.
 - Accuracy on the 60 hand-checked trials (eval/ACCURACY.md): validators right overall 42/60 (70%), plain rule 18/60 (30%).
 
+- 7 Dec 02:00-02:20 Dubai: **contract v2.2** (matcher fixes found by classifying the 410 UNCLEARs: quotes run across
+  one rendered analysis, ellipsis pieces, decimal middle dots, HTML entities and inline tags, the quote's own sentence
+  naming the endpoint, survival/response aliases; evidence rules unchanged). Re-run on v2.2 (`run-rerun-v22`): the
+  171 trials marked "not on page", "not about the primary outcome" or "model call failed", plus the 60 hand-checked
+  trials. **No verdict: 432 -> 335 of 1,000** (UNCLEAR 410 -> 313). Accuracy on v2.2: 40/60 right overall (v2.1: 42/60;
+  two co-primary trials labelled MET or STOPPED_EFFICACY were now called MIXED), still 0 of 24 missed-goal trials called
+  met. 5 hand-check trials accepted on 0x7AF90E47 were missing from that contract's state and were re-judged.
+- 02:30 Forecast board v1 sealed: 18 trials on 0x61F9010a7b3ccCAAF0134Bfd91475b21BD6dd3f0, probabilities 30% (OS,
+  EFS/DFS main goals) to 60% (PFS, other), from our own met-rates; seal transactions in `data/forecast/board-v1.json`.
+
 ## Estimate for the 1,000 (100 batches of 10, written before the run)
 
 - Time per batch of 10 on Studio: 32 to 326 s over 8 runs (median about 120 s). One contract runs its transactions one at a time:

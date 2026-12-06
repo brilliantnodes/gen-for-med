@@ -7,89 +7,51 @@ Brilliant Nodes, December 2026. A GenLayer builder project. **Research record, n
 trials reported about their own prespecified goal; it does not say whether a treatment helps anyone. No money, no
 token, no trading. Code: MIT. Data: CC BY 4.0.
 
+**Built by Brilliant Nodes on GenLayer.**
+
 ## The problem, in plain words
 
-Thousands of drug trials finish every year. Yet there is no free list, open to checking, of which ones reached their
-main goal (their "primary endpoint").
-- The well-known success rates (BIO, Informa and QLS, *Clinical Development Success Rates 2011-2020*) come from paid
-  databases, and they count whether a drug **moved to the next phase**, not whether a trial met its goal.
-- Open machine-learning labels are weak (CTO: automated labels, partly trained to match another label set) or licensed
-  for non-commercial use only (TOP).
-- Press releases blur the line: spin was found in 47% of press releases about randomized trials (Yavchitz et al., 2012).
-- Simple code is not enough either. A rule like "the first primary outcome has p < 0.05" gives **no answer for 477
-  of the 1,000 trials** in our frozen sample (no posted results, or no p-value), and it cannot read non-inferiority
-  trials, co-primary endpoints, single-arm trials or trials stopped early.
-
-A real example of why "met its goal" matters: the ALS drug Relyvrio (AMX0035) was approved by the US FDA in September
-2022 on the strength of a 137-patient phase 2 trial (CENTAUR, NCT03127514). The 664-patient phase 3 trial (PHOENIX,
-NCT05021536) did not meet its primary endpoint (no significant difference on ALSFRS-R over 48 weeks, P = 0.667), and
-the company withdrew the drug on 4 April 2024 ([NeurologyLive](https://www.neurologylive.com/view/amylyx-pharmaceuticals-discontinues-amx0035-after-failing-primary-end-point-phase-3-phoenix-trial);
-[Alzforum](https://alzforum.org/node/3027811)). Today the registry still lists PHOENIX with status "unknown" and no
-posted results.
+There is no free, checkable list of which finished drug trials met their main goal (their primary endpoint). The
+well-known success rates are paid and count drugs that moved to the next phase, not trials that worked. Press
+releases blur misses into wins. A simple rule ("the first main result has p < 0.05") gives no answer for almost half
+of finished trials and cannot read non-inferiority trials, several main goals or trials stopped early.
 
 ## The solution, in plain words
 
-Anyone sends a list of finished trials by their registry number (NCT...). Several GenLayer validators, each running
-a **different AI model**, each fetch the public record themselves: the ClinicalTrials.gov entry and the results paper
-from Europe PMC. They must **agree** on one plain verdict per trial:
+Anyone sends finished trials by registry number. GenLayer validators, each running a different AI model, fetch the
+public record themselves (ClinicalTrials.gov and the results paper) and must agree on one verdict per trial: MET,
+NOT_MET, MIXED, STOPPED early (for efficacy, futility, safety or another reason) or UNCLEAR. Every verdict carries a
+quote that code checks is word for word on the record and about the main goal. When the record does not decide it,
+the answer is UNCLEAR: it refuses rather than guesses. Facts like phase, sponsor and disease come from the registry in
+code, never from an AI.
 
-MET · NOT_MET · MIXED · STOPPED_EFFICACY · STOPPED_FUTILITY · STOPPED_SAFETY · STOPPED_OTHER · UNCLEAR
+## How often is it right? (60 hard, hand-checked trials, final contract v2.2)
 
-and on the design (superiority, non-inferiority, single-arm, other). Every verdict carries a **quote**. Plain code
-checks that the quote really is on the fetched record, word for word, and that it talks about the primary outcome,
-not a secondary one, a subgroup or a "trend". If a check fails, the verdict becomes UNCLEAR and the reason is stored.
-
-Everything that is not a judgement (phase, status, sponsor type, disease area, enrolment, dates, biomarker words, and
-the plain p < 0.05 rule) is worked out by code from the registry, never by an AI.
-
-Anyone can re-open a trial with new evidence (a new ruling; the old one is kept), and anyone can use GenLayer's own
-appeal to have more validators re-judge a transaction.
-
-## What is new
-
-- A per-trial verdict **with its sentence**, an open method, a public way to challenge, and a published error rate.
-- The headline science is **not** "what works". It is how often the plain p < 0.05 rule disagrees with the validators
-  on hard cases, measured against a hand-checked set labelled with a written rulebook (`docs/rulebook.md`), with
-  the agreement between our own two blind passes reported.
-- Success rates by disease, endpoint type, biomarker selection, drug type and sponsor type, with 95% intervals and the
-  line "linked to, not caused by; small numbers".
-- A sealed forecast board: probabilities stored before results, scored by code later. No skill is claimed.
-
-## Headline result (7 Dec 2026, contract v2.1)
-
-On 60 hard trials (non-inferiority, stopped early, co-primary endpoints, results without p-values, paper-only, ALS),
-labelled in two blind passes under a written rulebook (verdict agreement 55/60, kappa 0.90) and frozen before any
-comparison, scored against the validators and the plain rule on the same trials (`eval/ACCURACY.md`):
-
-| | validators (several AI models agreeing) | plain rule: first primary p < 0.05 |
+| | Gen for Med validators | simple rule: first main result p < 0.05 |
 |---|---|---|
-| right overall (an abstention counts wrong unless the label is UNCLEAR) | **42/60 = 70%** (95% CI 57-80) | **18/60 = 30%** (95% CI 20-42) |
-| gives a verdict at all | 34/60 = 57% (44-68) | 25/60 = 42% (30-54) |
-| exact verdict when it gives one | 32/34 = 94% (81-98) | 11/25 = 44% (27-63) |
-| met vs not met, when it gives one | 34/34 = 100% (90-100) | 18/22 = 82% (62-93) |
-| trials that did not meet their goal but were called met | 0 of 24 | 4 of 15 |
+| right overall (a refusal counts wrong unless the label is UNCLEAR) | **40/60 = 67%** (95% CI 54-77) | **18/60 = 30%** (20-42) |
+| gives a verdict | 33/60 = 55% (42-67) | 25/60 = 42% (30-54) |
+| exact verdict when it gives one | 30/33 = 91% (76-97) | 11/25 = 44% (27-63) |
+| met vs not met when it gives one | 31/33 = 94% (80-98) | 18/22 = 82% (62-93) |
+| trials that missed their goal but were called met | **0 of 24** | 4 of 15 |
 
-The validators abstain often (UNCLEAR), but when they answer they are almost always right on these hard cases; the
-plain rule answers less often and is wrong more than half the time when it does. **The labels were made by two
-separate AI labelling agents and an AI adjudicator, not by clinicians**; AI labellers and AI validators may share
-blind spots. These are hard cases on purpose, not an average trial. Clinicians are invited to challenge any label.
+The 60 trials over-sample hard cases (non-inferiority, stopped early, several main goals, results without p-values,
+paper only, ALS). Labels: two blind AI labelling agents (verdict agreement 55/60, kappa 0.90) and an AI adjudicator
+under a written rulebook (`docs/rulebook-v2.md`), frozen before any comparison. **Not clinicians**; AI labellers and AI
+validators may share blind spots. Every trial: `eval/ACCURACY.md` (the earlier v2.1 table, 42/60, is in
+`eval/ACCURACY-v2.1.md`).
 
-## Status
+## What works (all 1,000 trials; `docs/rates.html`)
 
-- **Selection frozen before any AI run:** 1,000 trials = 886 cancer phase 3 + 114 ALS (every eligible ALS trial),
-  chosen by a published rule and hash (`data/selection/`). The plan was 850 + 150; only 114 ALS trials exist under
-  the rule.
-- **Contract v2.1:** `contracts/gen_for_med.py` (prompt and checks follow `docs/rulebook-v2.md`; earlier versions in
-  `contracts/archive/`; every ruling stores its version). **268 direct-mode tests**, including the traps "met a key
-  secondary endpoint", "positive trend", non-inferiority margins, co-primary MIXED, overall survival never formally
-  tested, stopped early for efficacy versus futility, another trial's stop, CI-only results, wrong registry paper
-  links, and lying leaders.
-- **Live on GenLayer Studio: all 1,000 judged** on contract v2.1 (8 contracts in parallel, 5 trials per transaction;
-  every transaction hash in `examples/run-full-v21.json`): MET 244, NOT_MET 207, MIXED 29, stopped early 88, UNCLEAR 410
-  (41%), no evidence 22. Data: `docs/data/verdicts.csv` (CC BY 4.0).
-- **Relyvrio:** CENTAUR (phase 2) MET, quoting the NEJM result (P = 0.03). PHOENIX (phase 3) is UNCLEAR in the record:
-  its miss was announced by the company and reported by the press, but no peer-reviewed paper or posted registry
-  result was found, and the registry still says "unknown".
+- 287 of 622 decided trials met their main goal (46%, 95% CI 42-50); 335 of 1,000 stayed undecided.
+- In our breast, colorectal and lung cancer phase 3 trials: 47% met (Del Paggio et al. 2021 found 58% in a similar set).
+  Progression-free survival as the main goal: 59% met (Del Paggio 73%); overall survival: 27% (Del Paggio 42%). The same
+  pattern, a little lower.
+- Rates by cancer type, ALS, phase, endpoint, biomarker selection, drug type, sponsor and design are on the dashboard,
+  with 95% intervals, small groups greyed out, and how many trials were undecided in each group (a bias risk).
+  **Linked to, not caused by.**
+- A sealed forecast board: 18 ongoing trials with plain base-rate probabilities, sealed on GenLayer, scored later. No
+  skill claimed.
 
 ## Why GenLayer
 

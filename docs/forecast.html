@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gen for Med: forecast board</title><meta name="description" content="Gen for Med: an open, consensus-checked record of whether finished drug trials met their primary endpoint. Research record, not medical advice.">
+<link rel="stylesheet" href="assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Gen <b>for</b> Med</a><nav>
+<a href="index.html">Trials</a><a href="rates.html">What works</a><a href="method.html">Method</a><a href="forecast.html" aria-current="page">Forecasts</a><a href="data.html">Data</a></nav></div></header>
+<div class="notice"><div class="wrap">Research record, not medical advice. It reports what trials reported about their own primary goal; it does not say whether a treatment helps anyone.</div></div>
+<main><div class="wrap">
+<h1>Sealed forecast board</h1>
+<p class="lede">18 ongoing trials that have finished enrolling, each with a probability of meeting its primary endpoint, sealed on GenLayer before any result. The contract scores each one automatically once the trial is judged.</p>
+<p class="caveat"><b>No skill is claimed.</b> Every probability is a plain base rate from our own open record: the share of decided cancer phase 3 trials with the same type of primary endpoint that met it, as (met + 1) / (decided + 2). No other adjustment. AI models know famous outcomes, so nothing was backtested. Trials were picked by a fixed rule (academic or government sponsors only, enrolment finished, primary completion by end of 2027). Research record, not investment advice.</p>
+<table id="fb"><thead><tr><th>trial</th><th>primary endpoint</th><th>base rate</th><th>sealed probability</th><th>expected readout</th></tr></thead><tbody></tbody></table>
+<p class="hint" id="fbn"></p></div></main><footer><div class="wrap"><b>Built by Brilliant Nodes on GenLayer.</b> Code MIT, data CC BY 4.0. Registry data from ClinicalTrials.gov (U.S. National Library of Medicine); papers via Europe PMC. Research record, not medical advice. No money, no token, no trading.
+<a href="https://github.com/brilliantnodes/gen-for-med">Source</a></div></footer>
+<script src="assets/site.js"></script>
+<script>
+fetch("data/forecast.json").then((r) => r.json()).then((f) => {
+  document.querySelector("#fb tbody").innerHTML = f.board.map((b) => `<tr><td><a class="mono" href="https://clinicaltrials.gov/study/${b.nct}">${b.nct}</a><br>${GFM.esc(b.title)}</td>
+    <td>${GFM.esc(b.primary_outcome.split(" | ")[0])}<br><span class="hint">${b.endpoint_group}</span></td><td class="mono">${b.base_met}/${b.base_decided}</td>
+    <td class="mono"><b>${(b.prob_bp / 100).toFixed(0)}%</b></td><td class="mono">${b.primary_completion}</td></tr>`).join("");
+  document.getElementById("fbn").textContent = `Contract ${f.contract} (GenLayer Studio). Each row's seal transaction is in data/forecast.json.`;
+});
+</script></body></html>
