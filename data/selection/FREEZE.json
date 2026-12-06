@@ -38,7 +38,7 @@
  "script_sha256": {
   "tools/freeze_selection.js": "f14389ff4d47b3ff3dba073be1c8cf98f86797d9d742c384f79cd17cfb130b55"
  },
- "handcheck_sha256": "787b03d6a1cc2ea5867b1e54066d51fd11a6aca45c972d5575f1003527e36060",
+ "handcheck_sha256": "19b79e14a278cd37281f78433f75936154b6692edcf09168e4461d86fd9009df",
  "selected": {
   "total": 1000,
   "oncology": 886,
@@ -157,5 +157,19 @@
   "als": 6,
   "control_naive_met_single_primary": 3,
   "control_naive_not_met_single_primary": 3
- }
+ },
+ "handcheck_excluded_already_read_live": [
+  "NCT00064077",
+  "NCT00601900",
+  "NCT01231906",
+  "NCT01345175",
+  "NCT01404260",
+  "NCT01806259",
+  "NCT01931150",
+  "NCT02429427",
+  "NCT03093207",
+  "NCT03127514",
+  "NCT05021536",
+  "NCT06509880"
+ ]
 }

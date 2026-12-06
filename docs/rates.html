@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gen for Med: success rates</title><meta name="description" content="Gen for Med: an open, consensus-checked record of whether finished drug trials met their primary endpoint. Research record, not medical advice.">
+<link rel="stylesheet" href="assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Gen <b>for</b> Med</a><nav>
+<a href="index.html">Trials</a><a href="rates.html" aria-current="page">Rates</a><a href="method.html">Method</a><a href="data.html">Data</a></nav></div></header>
+<div class="notice"><div class="wrap">Research record, not medical advice. It reports what trials reported about their own primary goal; it does not say whether a treatment helps anyone.</div></div>
+<main><div class="wrap">
+<h1>Success rates</h1>
+<p class="lede">Share of trials with a decided verdict that met their primary endpoint (MET or stopped early for efficacy), by group, with Wilson 95% intervals. Trials marked UNCLEAR or stopped for other reasons are left out and counted separately.</p>
+<p class="caveat"><b>Linked to, not caused by.</b> Small numbers. A group with a higher rate had more trials that met their goal; that does not mean the feature makes a drug work. Groups are keyword labels from registry text (see Method). Benchmark: Del Paggio et al. 2021 found 58% of 298 phase 3 trials in breast, colorectal and lung cancer met their primary endpoint (PFS-primary 73%, OS-primary 42%).</p>
+<label>Group by <select id="dim"><option value="area">disease area</option><option value="endpoint_type">endpoint type</option><option value="phase">phase</option><option value="sponsor_class">sponsor type</option><option value="cohort">cohort</option></select></label>
+<table id="t"><thead><tr><th>group</th><th>met / decided</th><th>rate</th><th>95% interval</th><th></th><th>unclear</th></tr></thead><tbody></tbody></table>
+<p class="hint" id="n"></p></div></main><footer><div class="wrap">Gen for Med by Brilliant Nodes, a GenLayer project. Code MIT, data CC BY 4.0. Registry data from ClinicalTrials.gov (U.S. National Library of Medicine); papers via Europe PMC. Research record, not medical advice. No money, no token, no trading.
+<a href="https://github.com/brilliantnodes/gen-for-med">Source</a></div></footer>
+<script src="assets/site.js"></script>
+<script>
+GFM.load().then(() => {
+  const MET = ["MET", "STOPPED_EFFICACY"], DEC = ["MET", "NOT_MET", "MIXED", "STOPPED_EFFICACY", "STOPPED_FUTILITY", "STOPPED_SAFETY"];
+  const draw = () => {
+    const dim = document.getElementById("dim").value, g = {};
+    for (const r of GFM.ver.values()) {
+      if (r.state !== "RULED") continue;
+      const s = GFM.sel.get(r.nct) || {}, k = s[dim] || r[dim] || "unknown";
+      g[k] = g[k] || {met: 0, dec: 0, unc: 0};
+      if (DEC.includes(r.verdict)) g[k].dec++; if (MET.includes(r.verdict)) g[k].met++; if (r.verdict === "UNCLEAR") g[k].unc++;
+    }
+    document.querySelector("#t tbody").innerHTML = Object.entries(g).sort((a, b) => b[1].dec - a[1].dec).map(([k, x]) => {
+      const [p, lo, hi] = GFM.wilson(x.met, x.dec);
+      return `<tr><td>${GFM.esc(k)}</td><td class="mono">${x.met} / ${x.dec}</td><td class="mono">${x.dec ? (100 * p).toFixed(0) + "%" : "-"}</td>
+        <td class="mono">${x.dec ? (100 * lo).toFixed(0) + "-" + (100 * hi).toFixed(0) + "%" : "-"}</td>
+        <td><div class="bar"><i style="left:${100 * lo}%;right:${100 - 100 * hi}%"></i>${x.dec ? `<b style="left:${100 * p}%"></b>` : ""}</div></td><td class="mono">${x.unc}</td></tr>`;
+    }).join("");
+    document.getElementById("n").textContent = `${GFM.ver.size} trials read so far. Rates fill in as batches are run; with few trials the intervals are wide on purpose.`;
+  };
+  document.getElementById("dim").addEventListener("change", draw); draw();
+});
+</script></body></html>

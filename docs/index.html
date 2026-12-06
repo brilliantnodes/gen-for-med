@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gen for Med: did this trial meet its main goal?</title><meta name="description" content="Gen for Med: an open, consensus-checked record of whether finished drug trials met their primary endpoint. Research record, not medical advice.">
+<link rel="stylesheet" href="assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Gen <b>for</b> Med</a><nav>
+<a href="index.html" aria-current="page">Trials</a><a href="rates.html">Rates</a><a href="method.html">Method</a><a href="data.html">Data</a></nav></div></header>
+<div class="notice"><div class="wrap">Research record, not medical advice. It reports what trials reported about their own primary goal; it does not say whether a treatment helps anyone.</div></div>
+<main><div class="wrap">
+<h1>Did this finished trial meet its main goal?</h1>
+<p class="lede">Several GenLayer validators, each running a different AI model, read each trial's public record and must agree on one verdict. Every verdict carries the sentence it rests on, checked by code.</p>
+<form class="search" id="f"><input id="q" placeholder="NCT number, e.g. NCT02429427" aria-label="NCT number" autocomplete="off"><button>Look up</button></form>
+<p class="hint">1,000 trials in the frozen selection (886 cancer phase 3, 114 ALS). Trials not yet read by validators show as PENDING.</p>
+<div class="stats" id="stats"></div>
+<div id="out" class="cards"></div>
+<h2>Read by validators so far</h2>
+<div id="ruled" class="cards"></div></div></main><footer><div class="wrap">Gen for Med by Brilliant Nodes, a GenLayer project. Code MIT, data CC BY 4.0. Registry data from ClinicalTrials.gov (U.S. National Library of Medicine); papers via Europe PMC. Research record, not medical advice. No money, no token, no trading.
+<a href="https://github.com/brilliantnodes/gen-for-med">Source</a></div></footer>
+<script src="assets/site.js"></script>
+<script>
+GFM.load().then(() => {
+  const v = [...GFM.ver.values()], n = (f) => v.filter(f).length;
+  document.getElementById("stats").innerHTML = [
+    [GFM.sel.size, "trials in the frozen selection"], [v.length, "read by validators"],
+    [n((r) => r.state === "RULED" && r.verdict !== "UNCLEAR"), "with a verdict"],
+    [GFM.meta.selection.void_count, "where the plain p<0.05 rule gives no answer"]].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+  document.getElementById("ruled").innerHTML = v.map((r) => GFM.card(r.nct)).join("");
+  const show = (id) => { id = id.trim().toUpperCase(); document.getElementById("out").innerHTML = /^NCT\d{8}$/.test(id) ? GFM.card(id) : '<p class="hint">Type an NCT number: NCT followed by 8 digits.</p>'; };
+  document.getElementById("f").addEventListener("submit", (e) => { e.preventDefault(); show(document.getElementById("q").value); history.replaceState(null, "", "#" + document.getElementById("q").value.trim()); });
+  if (location.hash.length > 1) { document.getElementById("q").value = location.hash.slice(1); show(location.hash.slice(1)); }
+});
+</script></body></html>

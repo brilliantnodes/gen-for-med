@@ -1,0 +1,87 @@
+{
+ "kind": "live",
+ "tag": "relyvrio2",
+ "network": "studionet",
+ "code_sha256": "add3bfe262b7f66d7e1ae424ebbfed516f57b8e7573f965908976999f95691ea",
+ "rows": [
+  {
+   "step": "deploy",
+   "contract": "0xE737fCe34Da53A273fDb59aC5C3547080d2eDeFf",
+   "tx": "0x2f7462b678a7967972d705b313807f011018307b7014861e6cac4e4344b05e34",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "seconds": 11,
+   "spent_gen": 0.10000000000001036,
+   "at": "2026-12-06 17:22:26"
+  },
+  {
+   "step": "submit",
+   "attempt": 1,
+   "contract": "0xE737fCe34Da53A273fDb59aC5C3547080d2eDeFf",
+   "tx": "0x95febc7d7c4c5d9ae92288eba2c7fe393e0547bea92ad930587c6ebc48979068",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "seconds": 139,
+   "spent_wei": 78628000000823,
+   "spent_gen": 7.8628000000823e-05,
+   "fee_value_wei": 100000000000010352,
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "vote_counts": {
+    "idle": 2,
+    "agree": 3
+   },
+   "ncts": [
+    "NCT03127514",
+    "NCT05021536"
+   ],
+   "result": {
+    "batch": "OK",
+    "trials": [
+     {
+      "code": "",
+      "design": "SUPERIORITY",
+      "nct": "NCT03127514",
+      "quote": "A two-tailed P value of 0.05 or less was considered to indicate statistical significance.",
+      "ruling": 0,
+      "segment": "R.result.1.analysis.1.comment",
+      "state": "RULED",
+      "verdict": "MET"
+     },
+     {
+      "code": "",
+      "design": "",
+      "nct": "NCT05021536",
+      "quote": "",
+      "ruling": 1,
+      "segment": "",
+      "state": "NOT_ELIGIBLE",
+      "verdict": ""
+     }
+    ]
+   },
+   "at": "2026-12-06 17:24:46"
+  }
+ ],
+ "started": "2026-12-06 17:22:14",
+ "contract": "0xE737fCe34Da53A273fDb59aC5C3547080d2eDeFf",
+ "totals": {
+  "batches": 1,
+  "forecasts": 0,
+  "rulings": 2,
+  "states": {
+   "NOT_ELIGIBLE": 1,
+   "RULED": 1
+  },
+  "trials": 2,
+  "verdicts": {
+   "MET": 1
+  }
+ },
+ "finished": "2026-12-06 17:24:46"
+}

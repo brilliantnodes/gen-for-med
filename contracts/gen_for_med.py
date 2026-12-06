@@ -32,7 +32,7 @@ STATES = ("RULED", "NO_EVIDENCE", "NOT_FOUND", "NOT_ELIGIBLE")
 STOPPED = ("STOPPED_EFFICACY", "STOPPED_FUTILITY", "STOPPED_SAFETY", "STOPPED_OTHER")
 # why a model's verdict was turned into UNCLEAR by code (or "" when it stands)
 CODES = ("", "S_SCHEMA", "S_MISSING", "M_UNCLEAR", "M_ERROR", "Q_SHORT", "Q_NOT_ON_PAGE", "Q_NOT_PRIMARY", "Q_SECONDARY",
-         "Q_HEDGE", "Q_CONTRADICTS", "Q_STOP_REASON", "Q_VALUES_ONLY", "C_REGISTRY_CONFLICT")
+         "Q_HEDGE", "Q_CONTRADICTS", "Q_STOP_REASON", "Q_VALUES_ONLY", "Q_CRITERION", "C_REGISTRY_CONFLICT")
 FINISHED = ("COMPLETED", "TERMINATED")
 MAX_BATCH = 10
 MIN_QUOTE, MAX_QUOTE = 12, 320
@@ -382,6 +382,10 @@ STOP_WORDS = {"STOPPED_FUTILITY": r"futil|unlikely to (meet|achieve|show|demonst
               "STOPPED_EFFICACY": r"efficac|benefit|superior|positive|overwhelming|met (its|the) primary|primary (end ?point|outcome) (was )?met",
               "STOPPED_SAFETY": r"safety|toxicit|adverse|death|harm|risk|tolerab"}
 EFFICACY_DENIAL = r"futil|lack of (efficacy|benefit)|no (efficacy|benefit)|unlikely|insufficient"
+CRITERION_RE = (r"\b(was|were|is|are|would be|will be) considered|sample size|power to detect|(was|were|is) designed to|was planned|were planned|"
+                r"significance level|(two|one)-(tailed|sided) p ?-?values? of|alpha (of|level|was set)|assum(ed|ing) (a|an|that)")
+RESULT_RE = (r"\b(was|were) (not )?(met|achieved|significant|significantly|improved|longer|shorter|reduced|increased|similar|superior|non-?inferior)|"
+             r"\bmet\b|p ?[=<>]|p-value \d|did not|showed|demonstrated|hazard ratio,? \d|\bhr\b ?=? ?\d")
 
 
 def tokens(s: str) -> list:
@@ -465,6 +469,9 @@ def check_trial(ans, segs: list, facts: dict) -> dict:
         if not speaks_of_primary(kind, qf, facts):
             out["code"] = "Q_NOT_PRIMARY"
             return out
+    if v in ("MET", "NOT_MET", "MIXED") and re.search(CRITERION_RE, qf) and not re.search(RESULT_RE, qf):
+        out["code"] = "Q_CRITERION"  # the quote states a rule (alpha, sample size), not a result (live run relyvrio2)
+        return out
     if kind == "PRIMARY_VALUE" and v in ("MET", "NOT_MET", "MIXED") and dsg != "SINGLE_ARM":
         out["code"] = "Q_VALUES_ONLY"  # a group's number is not a comparison: the verdict must rest on a test or a statement
         return out

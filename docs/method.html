@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gen for Med: method</title><meta name="description" content="Gen for Med: an open, consensus-checked record of whether finished drug trials met their primary endpoint. Research record, not medical advice.">
+<link rel="stylesheet" href="assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Gen <b>for</b> Med</a><nav>
+<a href="index.html">Trials</a><a href="rates.html">Rates</a><a href="method.html" aria-current="page">Method</a><a href="data.html">Data</a></nav></div></header>
+<div class="notice"><div class="wrap">Research record, not medical advice. It reports what trials reported about their own primary goal; it does not say whether a treatment helps anyone.</div></div>
+<main><div class="wrap">
+<h1>Method</h1>
+<p class="lede">What the validators do, what code does, and how we measure the error rate.</p>
+<h2>1. Who decides what</h2>
+<table><tr><th>by AI validators (must agree)</th><th>by code (no AI)</th></tr>
+<tr><td>verdict: MET, NOT_MET, MIXED, STOPPED_EFFICACY, STOPPED_FUTILITY, STOPPED_SAFETY, STOPPED_OTHER, UNCLEAR<br>design: superiority, non-inferiority, single-arm, other<br>a quote and the segment it comes from</td>
+<td>phase, status, sponsor type, disease area, enrolment, dates, biomarker words, endpoint type, the plain p&lt;0.05 rule, whether a quote is on the record and about the primary outcome, NO_EVIDENCE / NOT_ELIGIBLE / NOT_FOUND</td></tr></table>
+<h2>2. The checks on every quote</h2>
+<p>A verdict becomes UNCLEAR, with the reason stored, if its quote is not word for word inside one segment of the fetched record; is not about a primary outcome; speaks of a secondary endpoint, subgroup or per-protocol result; rests only on one group's number; calls a "trend" or "not statistically significant" result MET; or claims MET for a superiority trial whose every posted primary p-value is 0.05 or higher.</p>
+<h2>3. Two kinds of challenge</h2>
+<p><b>GenLayer appeal:</b> more validators re-judge the same transaction. <b>Reopen:</b> a new transaction with new evidence (new results, a paper, a regulator page); the old ruling stays in the history.</p>
+<h2>4. Error rates</h2>
+<p class="caveat">To be filled after blind labelling: 60 hard trials (non-inferiority, stopped early, co-primary endpoints, results without p-values, paper-only, ALS), two blind passes with the <a href="https://github.com/brilliantnodes/gen-for-med/blob/main/docs/rulebook.md">rulebook</a>, agreement reported. Then: coverage and accuracy of the plain p&lt;0.05 rule and of the validators, with the confusion matrix. Already known: the plain rule gives no answer for 477 of the 1,000 selected trials.</p>
+<table><thead><tr><th>measure</th><th>plain p&lt;0.05 rule</th><th>validators</th></tr></thead>
+<tr><td>coverage on the 1,000</td><td class="mono">523 / 1,000</td><td class="mono">pending</td></tr>
+<tr><td>accuracy on the hand-checked 60</td><td class="mono">pending</td><td class="mono">pending</td></tr>
+<tr><td>agreement between our two blind passes</td><td colspan="2" class="mono">pending</td></tr></table>
+<h2>5. The selection</h2>
+<p>Frozen before any validator run (6 Dec 2026, 20:40 Dubai time): every eligible trial from fixed ClinicalTrials.gov queries, ordered by a published hash; 886 cancer phase 3 + 114 ALS. Details in <a href="https://github.com/brilliantnodes/gen-for-med/blob/main/data/selection/RULE.md">RULE.md</a>.</p>
+<h2>6. Wording</h2>
+<p>"Did not meet its primary endpoint", never "failed drug". Sponsor names stay in the data, not in headlines. We are not clinicians; clinicians are invited to challenge any verdict.</p></div></main><footer><div class="wrap">Gen for Med by Brilliant Nodes, a GenLayer project. Code MIT, data CC BY 4.0. Registry data from ClinicalTrials.gov (U.S. National Library of Medicine); papers via Europe PMC. Research record, not medical advice. No money, no token, no trading.
+<a href="https://github.com/brilliantnodes/gen-for-med">Source</a></div></footer>
+<script src="assets/site.js"></script></body></html>

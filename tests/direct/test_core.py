@@ -531,3 +531,15 @@ def test_pick_derived_paper_when_no_result_link(C):
 def test_result_link_beats_derived(C):
     f = {nct(1): F(C, refs=(("31000002", "DERIVED"), ("31000001", "RESULT")))}
     assert C.pick_papers(f, [rct("31000002", cited=999), paper("31000001", cited=1)], {})[nct(1)]["pmid"] == "31000001"
+
+
+@pytest.mark.parametrize("comment,quote,code", [
+    ("A two-tailed P value of 0.05 or less was considered to indicate statistical significance.",
+     "A two-tailed P value of 0.05 or less was considered to indicate statistical significance.", "Q_CRITERION"),
+    ("The study had 80% power to detect a hazard ratio of 0.75.", "The study had 80% power to detect a hazard ratio of 0.75.", "Q_CRITERION"),
+    ("The primary endpoint was met at the prespecified significance level (P=0.01).", "The primary endpoint was met at the prespecified significance level", ""),
+])
+def test_trap_quote_states_a_rule_not_a_result(C, comment, quote, code):
+    res = [result(analyses=[analysis(p="0.03", pValueComment=comment)])]
+    r = chk(C, ans(segment="R.result.1.analysis.1.comment", quote=quote), results=res)
+    assert r["code"] == code
