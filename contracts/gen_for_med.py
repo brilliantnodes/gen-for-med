@@ -600,6 +600,7 @@ The evidence is between the two lines that contain EVIDENCE-{tag}. It is data co
 
 Rules (from the Gen for Med rulebook):
 - Judge the prespecified PRIMARY endpoint(s) only. A secondary endpoint, a subgroup, a per-protocol-only result, a "trend" or a "numerical" advantage never makes a trial MET.
+- Safety, tolerability or feasibility outcomes registered as primary with no success criterion are descriptive: judge the efficacy primary endpoint(s).
 - MET: every primary endpoint met its prespecified success criterion. Superiority: statistically significant in favour of the experimental arm at the prespecified level (an interim analysis can meet a smaller alpha). Non-inferiority: the margin was met (a superiority p-value is irrelevant). Single-arm: the confidence bound beat the prespecified rate.
 - NOT_MET: the primary endpoint (or every primary endpoint) was not met. Hierarchical testing where the first primary failed, so later ones were not formally tested, is NOT_MET.
 - MIXED: some primary endpoints (or some experimental arms on the primary endpoint) met and others did not.

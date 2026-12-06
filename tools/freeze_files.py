@@ -39,7 +39,8 @@ def multi(r) -> bool:
 
 
 # Hand-check strata, in this order; a trial joins the first stratum it fits. Within a stratum: hash order
-# (the same sha256 order as the selection). Quotas sum to 60. Only registry fields are used, never a verdict.
+# (the same sha256 order as the selection). Quotas sum to 60. Only registry fields are used, never a verdict, and a
+# trial a validator has already read (any examples/live-*.json) is skipped, so the labels stay blind.
 STRATA = [
     ("non_inferiority_or_equivalence", 10, ni),
     ("stopped_efficacy_words", 4, lambda r: r["stop_reason_keyword"] == "EFFICACY_WORDS"),
@@ -56,8 +57,17 @@ STRATA = [
 ]
 
 
+def run_live() -> set:
+    """Trials any validator has already read (examples/live-*.json): they never enter the blind hand-check set."""
+    seen = set()
+    for f in sorted((ROOT / "examples").glob("live-*.json")):
+        for r in json.loads(f.read_text()).get("rows", []):
+            seen |= set(r.get("ncts") or [])
+    return seen
+
+
 def handcheck(rows: list) -> list:
-    taken, out = set(), []
+    taken, out = set(run_live()), []
     for name, quota, pred in STRATA:
         n = 0
         for r in sorted(rows, key=lambda x: x["hash"]):
@@ -112,6 +122,7 @@ def main():
             "biomarker_words": sum(r["biomarker_words"] for r in rows),
         },
         "handcheck_strata": dict(Counter(h["stratum"] for h in hc)),
+        "handcheck_excluded_already_read_live": sorted(run_live()),
     })
     (SEL / "FREEZE.json").write_text(json.dumps(manifest, indent=1) + "\n")
     print(json.dumps(manifest["selected"]), len(hc))
