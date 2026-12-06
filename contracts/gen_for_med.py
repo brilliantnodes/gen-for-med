@@ -223,6 +223,7 @@ def facts_of(study: dict) -> dict:
     conds = (p.get("conditionsModule") or {}).get("conditions") or []
     refs = (p.get("referencesModule") or {}).get("references") or []
     pmids = [str(r.get("pmid")) for r in refs if isinstance(r, dict) and r.get("type") == "RESULT" and str(r.get("pmid") or "").isdigit()]
+    derived = [str(r.get("pmid")) for r in refs if isinstance(r, dict) and r.get("type") == "DERIVED" and str(r.get("pmid") or "").isdigit()]
     desc = p.get("descriptionModule") or {}
     elig = str((p.get("eligibilityModule") or {}).get("eligibilityCriteria") or "")
     inclusion = re.split(r"(?i)exclusion criteria", elig)[0]
@@ -262,7 +263,7 @@ def facts_of(study: dict) -> dict:
         "endpoint_type": endpoint_type(str((prim[0] or {}).get("measure") or "") if prim else ""),
         "ni_words": 1 if re.search(NI_RE, text_ni, re.I) else 0,
         "biomarker_words": 1 if re.search(BIOMARKER_RE, " ".join([str(idm.get("officialTitle") or ""), str(idm.get("briefTitle") or ""), inclusion]), re.I) else 0,
-        "has_results": 1 if study.get("hasResults") else 0, "result_pmids": pmids[:3],
+        "has_results": 1 if study.get("hasResults") else 0, "result_pmids": pmids[:3], "derived_pmids": derived[:3],
         "last_update": cut(_g(st, "lastUpdatePostDateStruct", "date", default=""), 10),
         "naive": naive, "naive_p": first_p, "primary_p": ps, "ni_type": ni_type,
     }
@@ -543,15 +544,24 @@ def paper_tier(rec: dict, nct: str) -> int:
     return 1 if re.search(TRIAL_TYPES, pt) else 9
 
 
+def _rank(tr) -> tuple:
+    t, r = tr
+    return (t, -(r.get("citedByCount") if isinstance(r.get("citedByCount"), int) else 0), str(r.get("pubYear") or "9999"), int(r["pmid"]))
+
+
 def pick_papers(facts_by_nct: dict, by_pmid: list, by_nct: dict) -> dict:
-    """nct -> one paper (or nothing). A registry-linked results paper comes first (registry order). Otherwise, among
-    the papers Europe PMC finds for that trial's own NCT search: papers naming the NCT id in title or abstract, then
-    papers indexed as clinical trials (reviews, meta-analyses, letters and protocols never); within a tier the most
-    cited, then the earlier year, then the lower PubMed id."""
+    """nct -> one paper (or nothing), in this order:
+    1. a paper the registry links as the trial's RESULT (registry order);
+    2. a paper the registry links as DERIVED (PubMed matched the NCT id in the paper's record), not a review,
+       meta-analysis, letter or protocol: those naming the NCT id or indexed as trials first, then the most cited;
+    3. a paper from the Europe PMC search for the NCT id that names it in title or abstract (or, when the search was
+       for this trial alone, is indexed as a clinical trial); never a review or meta-analysis.
+    Within a tier: the most cited, then the earlier year, then the lower PubMed id."""
     linked = {}
     for r in by_pmid or []:
         if isinstance(r, dict) and str(r.get("pmid") or "").isdigit():
             linked.setdefault(str(r["pmid"]), r)
+    alone = len([k for k, ff in facts_by_nct.items() if not ff.get("result_pmids") and not ff.get("derived_pmids")]) == 1
     out = {}
     for nct, f in facts_by_nct.items():
         chosen = None
@@ -560,13 +570,15 @@ def pick_papers(facts_by_nct: dict, by_pmid: list, by_nct: dict) -> dict:
                 chosen = linked[pm]
                 break
         if chosen is None:
+            cands = [(paper_tier(linked[pm], nct), linked[pm]) for pm in f.get("derived_pmids") or [] if pm in linked]
+            cands = [(min(t, 1) if t < 9 else (2 if not re.search(NOT_RESULTS, _pubtypes(r)) else 9), r) for t, r in cands]
+            cands = sorted([tr for tr in cands if tr[0] < 9], key=_rank)
+            chosen = cands[0][1] if cands else None
+        if chosen is None:
             cands = [r for r in (by_nct or {}).get(nct, []) if isinstance(r, dict) and str(r.get("pmid") or "").isdigit()]
             cands = [(paper_tier(r, nct), r) for r in cands]
             # a paper indexed as a trial but not naming this NCT id is only credited when the search was for this trial alone
-            alone = len([k for k, ff in facts_by_nct.items() if not ff.get("result_pmids")]) == 1
-            cands = [(t, r) for t, r in cands if t == 0 or (t == 1 and alone)]
-            cands.sort(key=lambda tr: (tr[0], -(tr[1].get("citedByCount") if isinstance(tr[1].get("citedByCount"), int) else 0),
-                                       str(tr[1].get("pubYear") or "9999"), int(tr[1]["pmid"])))
+            cands = sorted([(t, r) for t, r in cands if t == 0 or (t == 1 and alone)], key=_rank)
             chosen = cands[0][1] if cands else None
         if chosen is not None:
             out[nct] = paper_of(chosen)
@@ -785,8 +797,8 @@ def fetch_batch(ncts: list, extra_url: str = "") -> dict:
             studies[n] = s
     facts = {n: facts_of(studies[n]) for n in ncts if n in studies}
     readable = {n: f for n, f in facts.items() if not eligibility(f)}
-    pmids = sorted({p for f in readable.values() for p in f["result_pmids"]})
-    no_pmid = [n for n, f in readable.items() if not f["result_pmids"]]
+    pmids = sorted({p for f in readable.values() for p in f["result_pmids"] + f["derived_pmids"]})
+    no_pmid = [n for n, f in readable.items() if not f["result_pmids"] and not f["derived_pmids"]]
     by_pmid, by_nct = [], {}
     if pmids:
         j = _json(epmc_pmid_url(pmids[:25]))

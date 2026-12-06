@@ -316,3 +316,11 @@ def test_each_trial_gets_its_own_paper(env):
                              ans(2, segment="P31000001.abstract", quote="The trial met its primary end point")), by_nct=[p1, p2])
     assert [t["verdict"] for t in r["trials"]] == ["MET", "MET"] and r["trials"][1]["segment"] == "P31000002.abstract"
     assert env.c.get_trial(nct(2))["rulings"][0]["paper"]["pmid"] == "31000002"
+
+
+def test_derived_paper_end_to_end(env):
+    s = study(1, has_results=False, refs=(("31000002", "DERIVED"),))
+    p = paper("31000002", abstract="Results: the primary end point of overall survival was met (HR 0.71; P=0.002).")
+    p["pubTypeList"] = {"pubType": ["Journal Article", "Randomized Controlled Trial"]}
+    r = submit(env, [s], model(ans(1, segment="P31000002.abstract", quote="the primary end point of overall survival was met")), by_pmid=[p])
+    assert r["trials"][0]["verdict"] == "MET"

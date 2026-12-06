@@ -511,3 +511,23 @@ def test_agree_trial(C):
     U = dict(L, verdict="UNCLEAR", code="M_UNCLEAR")
     assert C.agree_trial(dict(L), U) and C.agree_trial(dict(L, verdict="NOT_MET"), U)
     assert not C.agree_trial(dict(U), L)
+
+
+def test_derived_pmids_in_facts(C):
+    f = F(C, refs=(("31000001", "RESULT"), ("31000002", "DERIVED"), ("31000003", "BACKGROUND")))
+    assert (f["result_pmids"], f["derived_pmids"]) == (["31000001"], ["31000002"])
+
+
+def test_pick_derived_paper_when_no_result_link(C):
+    f = {nct(1): F(C, refs=(("31000002", "DERIVED"), ("31000003", "DERIVED"), ("31000004", "DERIVED")))}
+    rev = rct("31000004", cited=999, types=("Review",))
+    plain = rct("31000003", cited=500, types=("Journal Article",))
+    trial = rct("31000002", cited=10)
+    assert C.pick_papers(f, [rev, plain, trial], {})[nct(1)]["pmid"] == "31000002"
+    assert C.pick_papers(f, [rev, plain], {})[nct(1)]["pmid"] == "31000003"
+    assert C.pick_papers(f, [rev], {}) == {}
+
+
+def test_result_link_beats_derived(C):
+    f = {nct(1): F(C, refs=(("31000002", "DERIVED"), ("31000001", "RESULT")))}
+    assert C.pick_papers(f, [rct("31000002", cited=999), paper("31000001", cited=1)], {})[nct(1)]["pmid"] == "31000001"
