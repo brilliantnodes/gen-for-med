@@ -2,20 +2,18 @@
 
 Run `full-v21`, contract code sha256 `a8004fcdc16b5ddb` (version v2.1, rulebook v2). Hand labels frozen in commit 4b4c47b before this comparison. 60 trials drawn to over-sample hard cases, so these numbers are for hard cases, not for an average trial. We are not clinicians.
 
-Not yet judged in the run: 10 trials (NCT02672527, NCT01688479, NCT00538239, NCT03505021, NCT04098406, NCT01257581, NCT01492686, NCT04055623, NCT00647296, NCT01610284); numbers below use the judged ones.
-
 | measure | validators | plain p<0.05 rule (same trials) |
 |---|---|---|
-| coverage (gives a verdict) | 29/50 = 58% (95% CI 44-71) | 22/50 = 44% (95% CI 31-58) |
-| exact verdict, when it answers | 27/29 = 93% (95% CI 78-98) | 8/22 = 36% (95% CI 20-57) |
-| MET vs not-MET, when it answers | 29/29 = 100% (95% CI 88-100) | 15/19 = 79% (95% CI 57-92) |
-| exact over all (abstaining counts wrong unless hand says UNCLEAR) | 35/50 = 70% (95% CI 56-81) | 13/50 = 26% (95% CI 16-40) |
-| MET sensitivity, when it answers | 9/9 = 100% (95% CI 70-100) | 6/6 = 100% (95% CI 61-100) |
-| MET specificity, when it answers | 20/20 = 100% (95% CI 84-100) | 9/13 = 69% (95% CI 42-87) |
-| hand-MET trials it calls met | 9/13 = 69% (95% CI 42-87) | 6/13 = 46% (95% CI 23-71) |
-| hand not-MET trials it calls not met | 20/29 = 69% (95% CI 51-83) | 9/29 = 31% (95% CI 17-49) |
+| coverage (gives a verdict) | 34/60 = 57% (95% CI 44-68) | 25/60 = 42% (95% CI 30-54) |
+| exact verdict, when it answers | 32/34 = 94% (95% CI 81-98) | 11/25 = 44% (95% CI 27-63) |
+| MET vs not-MET, when it answers | 34/34 = 100% (95% CI 90-100) | 18/22 = 82% (95% CI 62-93) |
+| exact over all (abstaining counts wrong unless hand says UNCLEAR) | 42/60 = 70% (95% CI 57-80) | 18/60 = 30% (95% CI 20-42) |
+| MET sensitivity, when it answers | 10/10 = 100% (95% CI 72-100) | 7/7 = 100% (95% CI 65-100) |
+| MET specificity, when it answers | 24/24 = 100% (95% CI 86-100) | 11/15 = 73% (95% CI 48-89) |
+| hand-MET trials it calls met | 10/17 = 59% (95% CI 36-78) | 7/17 = 41% (95% CI 22-64) |
+| hand not-MET trials it calls not met | 24/33 = 73% (95% CI 56-85) | 11/33 = 33% (95% CI 20-50) |
 
-Design agreement (validators, when answering): 28/29 = 97% (95% CI 83-99).
+Design agreement (validators, when answering): 32/34 = 94% (95% CI 81-98).
 
 The plain rule can only say MET or NOT_MET, so its exact score is capped on trials whose true verdict is MIXED, STOPPED_* or UNCLEAR.
 
@@ -30,10 +28,10 @@ The plain rule can only say MET or NOT_MET, so its exact score is capped on tria
 | stopped_business_or_accrual | 3 | 0/3 = 0% (95% CI 0-56) | n/a | 0/3 = 0% (95% CI 0-56) | n/a |
 | co_primary_or_multiple_primary | 10 | 4/10 = 40% (95% CI 17-69) | 4/4 = 100% (95% CI 51-100) | 5/10 = 50% (95% CI 24-76) | 2/5 = 40% (95% CI 12-77) |
 | primaries_disagree_in_registry | 4 | 2/4 = 50% (95% CI 15-85) | 2/2 = 100% (95% CI 34-100) | 4/4 = 100% (95% CI 51-100) | 0/4 = 0% (95% CI 0-49) |
-| results_posted_no_p_value | 6 | 3/6 = 50% (95% CI 19-81) | 3/3 = 100% (95% CI 44-100) | 0/6 = 0% (95% CI 0-39) | n/a |
-| paper_only_no_posted_results | 5 | 0/2 = 0% (95% CI 0-66) | n/a | 0/5 = 0% (95% CI 0-43) | n/a |
-| als | 6 | n/a | n/a | 2/6 = 33% (95% CI 10-70) | 2/2 = 100% (95% CI 34-100) |
-| control_naive_met_single_primary | 3 | 2/2 = 100% (95% CI 34-100) | 1/2 = 50% (95% CI 10-90) | 3/3 = 100% (95% CI 44-100) | 2/3 = 67% (95% CI 21-94) |
+| results_posted_no_p_value | 6 | 4/6 = 67% (95% CI 30-90) | 4/4 = 100% (95% CI 51-100) | 0/6 = 0% (95% CI 0-39) | n/a |
+| paper_only_no_posted_results | 5 | 1/5 = 20% (95% CI 4-62) | 1/1 = 100% (95% CI 21-100) | 0/5 = 0% (95% CI 0-43) | n/a |
+| als | 6 | 2/6 = 33% (95% CI 10-70) | 2/2 = 100% (95% CI 34-100) | 2/6 = 33% (95% CI 10-70) | 2/2 = 100% (95% CI 34-100) |
+| control_naive_met_single_primary | 3 | 3/3 = 100% (95% CI 44-100) | 2/3 = 67% (95% CI 21-94) | 3/3 = 100% (95% CI 44-100) | 2/3 = 67% (95% CI 21-94) |
 | control_naive_not_met_single_primary | 3 | 1/3 = 33% (95% CI 6-79) | 1/1 = 100% (95% CI 21-100) | 3/3 = 100% (95% CI 44-100) | 2/3 = 67% (95% CI 21-94) |
 
 ## Every trial
@@ -82,25 +80,25 @@ The plain rule can only say MET or NOT_MET, so its exact score is capped on tria
 | NCT01732913 | results_posted_no_p_value | STOPPED_SAFETY | UNCLEAR | M_UNCLEAR | VOID () |
 | NCT03102606 | results_posted_no_p_value | MET | MET |  | VOID () |
 | NCT03361865 | results_posted_no_p_value | STOPPED_OTHER | STOPPED_OTHER |  | VOID () |
-| NCT02085408 | results_posted_no_p_value | NOT_MET | UNCLEAR | S_MISSING | VOID () |
-| NCT00064116 | paper_only_no_posted_results | MET | UNCLEAR | S_MISSING | VOID () |
-| NCT01107639 | paper_only_no_posted_results | NOT_MET | UNCLEAR | S_MISSING | VOID () |
-| NCT02672527 | paper_only_no_posted_results | MET | MISSING |  | VOID () |
-| NCT01688479 | paper_only_no_posted_results | NOT_MET | MISSING |  | VOID () |
-| NCT00538239 | paper_only_no_posted_results | MET | MISSING |  | VOID () |
-| NCT03505021 | als | NOT_MET | MISSING |  | NOT_MET (0.8253) |
-| NCT04098406 | als | NOT_MET | MISSING |  | NOT_MET (0.4304) |
-| NCT01257581 | als | UNCLEAR | MISSING |  | VOID () |
-| NCT01492686 | als | MET | MISSING |  | VOID () |
-| NCT04055623 | als | NOT_MET | MISSING |  | VOID () |
-| NCT00647296 | als | UNCLEAR | MISSING |  | VOID () |
-| NCT01610284 | control_naive_met_single_primary | MET | MISSING |  | MET (<0.001) |
+| NCT02085408 | results_posted_no_p_value | NOT_MET | NOT_MET |  | VOID () |
+| NCT00064116 | paper_only_no_posted_results | MET | UNCLEAR | M_UNCLEAR | VOID () |
+| NCT01107639 | paper_only_no_posted_results | NOT_MET | NOT_MET |  | VOID () |
+| NCT02672527 | paper_only_no_posted_results | MET | UNCLEAR | Q_NOT_PRIMARY | VOID () |
+| NCT01688479 | paper_only_no_posted_results | NOT_MET | UNCLEAR | Q_NOT_PRIMARY | VOID () |
+| NCT00538239 | paper_only_no_posted_results | MET | UNCLEAR | Q_NOT_PRIMARY | VOID () |
+| NCT03505021 | als | NOT_MET | NOT_MET |  | NOT_MET (0.8253) |
+| NCT04098406 | als | NOT_MET | NOT_MET |  | NOT_MET (0.4304) |
+| NCT01257581 | als | UNCLEAR | UNCLEAR | M_UNCLEAR | VOID () |
+| NCT01492686 | als | MET | UNCLEAR | Q_NOT_PRIMARY | VOID () |
+| NCT04055623 | als | NOT_MET | UNCLEAR | M_UNCLEAR | VOID () |
+| NCT00647296 | als | UNCLEAR | UNCLEAR | M_UNCLEAR | VOID () |
+| NCT01610284 | control_naive_met_single_primary | MET | MET |  | MET (<0.001) |
 | NCT01103323 | control_naive_met_single_primary | STOPPED_EFFICACY | MET |  | MET (0.005178) |
 | NCT02105636 | control_naive_met_single_primary | MET | MET |  | MET (0.0101) |
 | NCT03414983 | control_naive_not_met_single_primary | NOT_MET | NOT_MET |  | NOT_MET (0.3022) |
 | NCT02752035 | control_naive_not_met_single_primary | STOPPED_FUTILITY | UNCLEAR | Q_STOP_REASON | NOT_MET (0.523) |
 | NCT03768414 | control_naive_not_met_single_primary | NOT_MET | UNCLEAR | Q_NOT_PRIMARY | NOT_MET (0.41) |
 
-Confusion (hand -> validators): MET->MET: 8, MET->MISSING: 4, MET->UNCLEAR: 3, MIXED->MIXED: 3, NOT_MET->MISSING: 4, NOT_MET->NOT_MET: 3, NOT_MET->STOPPED_OTHER: 1, NOT_MET->UNCLEAR: 4, STOPPED_EFFICACY->MET: 1, STOPPED_EFFICACY->UNCLEAR: 1, STOPPED_FUTILITY->STOPPED_FUTILITY: 6, STOPPED_FUTILITY->UNCLEAR: 2, STOPPED_OTHER->STOPPED_OTHER: 6, STOPPED_OTHER->UNCLEAR: 2, STOPPED_SAFETY->STOPPED_SAFETY: 1, STOPPED_SAFETY->UNCLEAR: 1, UNCLEAR->MISSING: 2, UNCLEAR->UNCLEAR: 8
+Confusion (hand -> validators): MET->MET: 9, MET->UNCLEAR: 6, MIXED->MIXED: 3, NOT_MET->NOT_MET: 7, NOT_MET->STOPPED_OTHER: 1, NOT_MET->UNCLEAR: 4, STOPPED_EFFICACY->MET: 1, STOPPED_EFFICACY->UNCLEAR: 1, STOPPED_FUTILITY->STOPPED_FUTILITY: 6, STOPPED_FUTILITY->UNCLEAR: 2, STOPPED_OTHER->STOPPED_OTHER: 6, STOPPED_OTHER->UNCLEAR: 2, STOPPED_SAFETY->STOPPED_SAFETY: 1, STOPPED_SAFETY->UNCLEAR: 1, UNCLEAR->UNCLEAR: 10
 
 Confusion (hand -> plain rule): MET->MET: 5, MET->VOID: 10, MIXED->MET: 2, MIXED->VOID: 1, NOT_MET->NOT_MET: 6, NOT_MET->VOID: 6, STOPPED_EFFICACY->MET: 2, STOPPED_FUTILITY->MET: 2, STOPPED_FUTILITY->NOT_MET: 4, STOPPED_FUTILITY->VOID: 2, STOPPED_OTHER->VOID: 8, STOPPED_SAFETY->NOT_MET: 1, STOPPED_SAFETY->VOID: 1, UNCLEAR->NOT_MET: 3, UNCLEAR->VOID: 7

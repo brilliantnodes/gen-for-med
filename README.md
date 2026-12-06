@@ -55,21 +55,40 @@ appeal to have more validators re-judge a transaction.
   line "linked to, not caused by; small numbers".
 - A sealed forecast board: probabilities stored before results, scored by code later. No skill is claimed.
 
-## Status (6 Dec 2026)
+## Headline result (7 Dec 2026, contract v2.1)
+
+On 60 hard trials (non-inferiority, stopped early, co-primary endpoints, results without p-values, paper-only, ALS),
+labelled in two blind passes under a written rulebook (verdict agreement 55/60, kappa 0.90) and frozen before any
+comparison, scored against the validators and the plain rule on the same trials (`eval/ACCURACY.md`):
+
+| | validators (several AI models agreeing) | plain rule: first primary p < 0.05 |
+|---|---|---|
+| right overall (an abstention counts wrong unless the label is UNCLEAR) | **42/60 = 70%** (95% CI 57-80) | **18/60 = 30%** (95% CI 20-42) |
+| gives a verdict at all | 34/60 = 57% (44-68) | 25/60 = 42% (30-54) |
+| exact verdict when it gives one | 32/34 = 94% (81-98) | 11/25 = 44% (27-63) |
+| met vs not met, when it gives one | 34/34 = 100% (90-100) | 18/22 = 82% (62-93) |
+| trials that did not meet their goal but were called met | 0 of 24 | 4 of 15 |
+
+The validators abstain often (UNCLEAR), but when they answer they are almost always right on these hard cases; the
+plain rule answers less often and is wrong more than half the time when it does. **The labels were made by two
+separate AI labelling agents and an AI adjudicator, not by clinicians**; AI labellers and AI validators may share
+blind spots. These are hard cases on purpose, not an average trial. Clinicians are invited to challenge any label.
+
+## Status
 
 - **Selection frozen before any AI run:** 1,000 trials = 886 cancer phase 3 + 114 ALS (every eligible ALS trial),
   chosen by a published rule and hash (`data/selection/`). The plan was 850 + 150; only 114 ALS trials exist under
   the rule.
-- **Contract:** `contracts/gen_for_med.py`; **226 direct-mode tests** (`tests/direct/`), including the traps "met a
-  key secondary endpoint", "positive trend", non-inferiority margins, co-primary MIXED, overall survival never formally
-  tested, stopped early for efficacy versus futility, and lying leaders.
-- **Live on GenLayer Studio:** batches of 10 real trials ruled by consensus in 0.5-6 minutes each
-  (`examples/live-*.json`, `PROGRESS.md`). The validators fetched ClinicalTrials.gov and Europe PMC themselves. On the
-  final contract, the first pre-registered batch gave 3 verdicts (all "did not meet its primary endpoint", each with a
-  paper quote) and 7 UNCLEAR (results posted with no statistical test and no paper found). The Relyvrio showcase:
-  CENTAUR MET (quote from the NEJM abstract, P = 0.03); PHOENIX recorded NOT_ELIGIBLE because the registry still
-  says "unknown".
-- **Hand-check set:** 60 trials drafted (`eval/handcheck-draft-v1.csv`); blind labelling is the next step.
+- **Contract v2.1:** `contracts/gen_for_med.py` (prompt and checks follow `docs/rulebook-v2.md`; earlier versions in
+  `contracts/archive/`; every ruling stores its version). **268 direct-mode tests**, including the traps "met a key
+  secondary endpoint", "positive trend", non-inferiority margins, co-primary MIXED, overall survival never formally
+  tested, stopped early for efficacy versus futility, another trial's stop, CI-only results, wrong registry paper
+  links, and lying leaders.
+- **Live on GenLayer Studio:** the full run of the 1,000 is under way on 8 contracts in parallel, 5 trials per
+  transaction (`examples/run-full-v21.json` holds every transaction hash; `PROGRESS.md` has the counts).
+- **Relyvrio:** CENTAUR (phase 2) MET, quoting the NEJM result (P = 0.03). PHOENIX (phase 3) is UNCLEAR in the record:
+  its miss was announced by the company and reported by the press, but no peer-reviewed paper or posted registry
+  result was found, and the registry still says "unknown".
 
 ## Why GenLayer
 
