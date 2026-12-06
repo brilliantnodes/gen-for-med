@@ -1,0 +1,87 @@
+{
+ "kind": "live",
+ "tag": "relyvrio3",
+ "network": "studionet",
+ "code_sha256": "66e6f6735e9663da03b77cb7f907dd6a1a4518effb1950ff679ede07aad71b35",
+ "rows": [
+  {
+   "step": "deploy",
+   "contract": "0x36911074f3498bFe27123C56492B4B86D17891A4",
+   "tx": "0x38050be9b102baef592b2f01c74d50d702db0f60eb2c67ad3ce464333c39fbf2",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "seconds": 7,
+   "spent_gen": 0.10000000000001036,
+   "at": "2026-12-06 17:26:19"
+  },
+  {
+   "step": "submit",
+   "attempt": 1,
+   "contract": "0x36911074f3498bFe27123C56492B4B86D17891A4",
+   "tx": "0xbb1da5acdf38bca1daed7f59983133d65a85e400dd08509ddeef575d06782df3",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "seconds": 102,
+   "spent_wei": 78628000001058,
+   "spent_gen": 7.8628000001058e-05,
+   "fee_value_wei": 100000000000010352,
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "vote_counts": {
+    "idle": 2,
+    "agree": 3
+   },
+   "ncts": [
+    "NCT03127514",
+    "NCT05021536"
+   ],
+   "result": {
+    "batch": "OK",
+    "trials": [
+     {
+      "code": "Q_CRITERION",
+      "design": "SUPERIORITY",
+      "nct": "NCT03127514",
+      "quote": "A two-tailed P value of 0.05 or less was considered to indicate statistical significance.",
+      "ruling": 0,
+      "segment": "R.result.1.analysis.1.comment",
+      "state": "RULED",
+      "verdict": "UNCLEAR"
+     },
+     {
+      "code": "",
+      "design": "",
+      "nct": "NCT05021536",
+      "quote": "",
+      "ruling": 1,
+      "segment": "",
+      "state": "NOT_ELIGIBLE",
+      "verdict": ""
+     }
+    ]
+   },
+   "at": "2026-12-06 17:28:01"
+  }
+ ],
+ "started": "2026-12-06 17:26:11",
+ "contract": "0x36911074f3498bFe27123C56492B4B86D17891A4",
+ "totals": {
+  "batches": 1,
+  "forecasts": 0,
+  "rulings": 2,
+  "states": {
+   "NOT_ELIGIBLE": 1,
+   "RULED": 1
+  },
+  "trials": 2,
+  "verdicts": {
+   "UNCLEAR": 1
+  }
+ },
+ "finished": "2026-12-06 17:28:02"
+}

@@ -1,0 +1,47 @@
+# Progress (Dubai time, UTC+4)
+
+Project week: Mon 7 Dec 04:00 to Mon 14 Dec 03:59. Build by Tue 8 Dec; trial runs Wed to Fri.
+
+## Sunday 6 Dec
+
+- 20:33 Start. ClinicalTrials.gov API v2 reached from the built-in browser (v2.0.5, data timestamp 2026-12-04 10:00).
+- 20:40 **Selection frozen** (`data/selection/`, commit 2607a1d at 20:44), before any validator run: 886 cancer
+  phase 3 + 114 ALS = 1,000. Only 114 ALS trials exist under the rule, so the planned 150 could not be met; the gap
+  went to cancer (RULE.md). The plain p < 0.05 rule gives no answer for 477 of the 1,000.
+- 20:53 Contract and 207 direct-mode tests (d345575).
+- 20:55 Smoke run s1 on Studio (1 trial, 15 s): validators fetched ClinicalTrials.gov themselves. Confirmed day-1
+  question: GenVM fetches ClinicalTrials.gov API v2 and Europe PMC (papers came back in L1).
+- Pre-registered live batch **L1** (tools/live.py `l1()`): the first 10 cancer-cohort trials in hash order with
+  posted results and a non-industry lead sponsor. Run five times while fixing what each run showed:
+
+| run | Dubai | contract | tx | seconds | votes | verdicts (not UNCLEAR) | what it showed / fix |
+|---|---|---|---|---|---|---|---|
+| s1 | 20:55 | 0xecab5a116aa70E58d77c30bB86dDc7eCCAB6C62E | 0x92fbb9de...9a87b41 | 15 | 3 agree, 1 disagree, 1 timeout | 1 of 1 | works |
+| l1 | 20:59 | 0xcCA0B60688BcB2560C82f3d06D90F002f23f95Cd | 0x354d0753...60c28fb | 233 | 3 agree, 2 idle | 2 of 10 | journal field missing; no audit trail of segments |
+| l1b | 21:04 | 0x6F46d88d80F777e9a7442949c5B72A8812Ed437f | 0x7718b11e...0ee4455 | 114 | 3 agree, 2 idle | 0 of 10 | models merged long rendered lines (misquotes caught by code); per-trial paper searches returned nothing |
+| l1c | 21:07 | 0xd8c6b06af2e118002f22f8F3d5c3C11F0D93Df10 | 0xf57941cf...51725df8 | 76 | 3 agree, 2 idle | 0 of 10 | models wrote the quote into the segment field; MET/NOT_MET from group medians alone |
+| l1d | 21:11 | 0x85F02885DD3d26Ef78c721c2DfceE94b23A4EC53 | 0x66f6aa67...fa88b474 | 132 | 3 agree, 2 idle | 2 of 10 | stable; coverage limited by missing papers |
+| l1e | 21:18 | 0x8a023cA31787918fBA7229d1e5Eafe5969f2Dc45 | 0x256939c1...ded74 | 326 | 3 agree, 2 disagree | 3 of 10 | DERIVED registry links found the Ewing sarcoma paper (JCO 2021) |
+| relyvrio | 21:21 | 0x8E9f07236365B4a4D6D15FEaF605AC4468523883 | 0xe9aa16ff...e2d5e7 | 122 | 3 agree, 2 idle | 0 of 1 (+ PHOENIX NOT_ELIGIBLE) | CENTAUR UNCLEAR: safety outcomes registered as primary; prompt now says they are descriptive |
+| relyvrio2 | 21:24 | 0xE737fCe34Da53A273fDb59aC5C3547080d2eDeFf | 0x95febc7d...79068 | 139 | 3 agree, 2 idle | 1 of 1 | CENTAUR MET, but quoted the alpha rule, not the result: new check Q_CRITERION |
+
+  L1e verdicts (all with paper quotes, all "did not meet its primary endpoint"): NCT02429427 (REACT, celecoxib, JAMA
+  Oncol 2021), NCT01231906 (Ewing sarcoma VTC, JCO 2021), NCT01806259 (ketorolac, PLoS One 2019). The other 7 posted
+  results with no statistical test and no paper was found: UNCLEAR, as the rulebook requires.
+- 21:22 Rulebook v1 and DESIGN.md. 21:26 README, SKILL.md, CLI, site skeleton. Hand-check draft regenerated so that
+  no trial any validator has read is in it (12 such trials excluded; strata unchanged).
+
+## Estimate for the 1,000 (100 batches of 10)
+
+- Time per batch on Studio: 76 to 326 s (median about 130 s). One contract runs its transactions one at a time:
+  about 4 hours serial (2 to 9), or about 1 to 2.5 hours on 4 contracts in parallel, plus about 20% resends.
+- GEN: Studio charges the fee estimate, 0.1 test GEN per transaction (faucet-funded, free): about 10 to 12 GEN for 100
+  batches plus resends. Bradbury was not used: no funded Bradbury key is on disk. A Bradbury showcase needs a funded
+  testnet account set up by Petros (key kept off chat).
+
+## Next
+
+1. Freeze the prompt and contract (v1) and deploy one production contract per 25 batches; run the 1,000.
+2. Blind labelling of the 60 hand-check trials (two passes, kappa), then the accuracy tables.
+3. Forecast board: 15-20 ongoing trials that finished enrolling, with met-rate base rates (Del Paggio).
+4. Enable GitHub Pages on `docs/` (Petros), Medium article, X post, video and thumbnail.

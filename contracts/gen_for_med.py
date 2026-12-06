@@ -614,7 +614,7 @@ Rules (from the Gen for Med rulebook):
 - STOPPED_EFFICACY / STOPPED_FUTILITY / STOPPED_SAFETY: stopped early because an interim analysis showed efficacy / showed the primary endpoint was unlikely to be met / showed harm. STOPPED_OTHER: stopped early for another reason (slow accrual, business, funding) before the primary endpoint could be judged.
 - UNCLEAR: the evidence shown does not let you decide. Prefer UNCLEAR to a guess.
 - design: SUPERIORITY, NON_INFERIORITY (equivalence counts here), SINGLE_ARM or OTHER.
-- segment: the id in square brackets of ONE segment (such as R.result.1.analysis.1; the id, not its text); quote: a short span copied word for word from that segment (12 to 300 characters; do not join, reorder or skip words) that states the primary result, or the reason the trial stopped. Never quote a secondary endpoint for MET.
+- segment: the id in square brackets of ONE segment (such as R.result.1.analysis.1; the id, not its text); quote: a short span copied word for word from that segment (12 to 300 characters; do not join, reorder or skip words) that states the primary RESULT (such as the p-value, the estimate with its interval, or the paper's sentence reporting the primary result), or the reason the trial stopped. Never quote a rule (the significance level, the sample size) or a secondary endpoint.
 - Group medians or percentages alone, with no test, confidence interval or prespecified criterion, do not show that an endpoint was met: say UNCLEAR unless other evidence decides it.
 - why: one plain sentence (max 200 characters). Say "did not meet its primary endpoint", never "failed drug".
 
