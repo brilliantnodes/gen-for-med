@@ -13,6 +13,11 @@
      "contract": "0xDCdd20aA0Ee215421de699a7410cC8c4d9E58ec1",
      "deploy_tx": "0x4e62d0d7b88299f46364fbe65c6631e4f1bdcc3c946efce77904d5a339744cef",
      "deployed": "2026-12-06 19:34:58"
+    },
+    "3": {
+     "contract": "0x8d1b170816A517789708bfEE284B2147718ea4a5",
+     "deploy_tx": "0x5133a6ac39122cba385683f0596243d77e849fd39b41071672a782abdf11c6c6",
+     "deployed": "2026-12-06 21:20:51"
     }
    }
   },
@@ -56,6 +61,11 @@
      "contract": "0x206cf9bDab1704b014615aEE2346916beDF5A884",
      "deploy_tx": "0xadeaa9fdc5b6bf3885af31edf21a70c0a7b4e2e70c804957029f7a8a1e2da2c1",
      "deployed": "2026-12-06 19:25:07"
+    },
+    "3": {
+     "contract": "0x1D0F913dD0C9cbA73311D906f3B3faac2f41C1b6",
+     "deploy_tx": "0xee1f475bd182c36d7ec65ae7431288f9644004f3a1eae9259daa5abce874bc0d",
+     "deployed": "2026-12-06 21:20:52"
     }
    }
   },
@@ -21632,6 +21642,119 @@
    ],
    "gen": 1,
    "redo_of": 171
+  },
+  {
+   "i": 268,
+   "lane": 0,
+   "ncts": [
+    "NCT01748448",
+    "NCT03743064",
+    "NCT00936390",
+    "NCT00928018",
+    "NCT02864394"
+   ],
+   "done": true,
+   "attempts": [
+    {
+     "tx": "0xab2c517b0378c21c83dcc0631290d7093b8d8fa8f83ec789b36c01440d39200c",
+     "contract": "0x8d1b170816A517789708bfEE284B2147718ea4a5",
+     "status": "ACCEPTED",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 21:20:52",
+     "execution": "SUCCESS",
+     "seconds": 396,
+     "votes": {
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+     },
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT01748448",
+        "quote": "Cox Proportional Hazard 1.27 (95% CI 0.79 to 2.03)",
+        "ruling": 0,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "NOT_MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT03743064",
+        "quote": "Mean Difference (Final Values) 0.141 (95% CI -0.641 to 0.923)",
+        "ruling": 1,
+        "segment": "R.result.2.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "MIXED"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT00936390",
+        "quote": "Hazard Ratio (HR) 0.85 (95% CI 0.65 to 1.11)",
+        "ruling": 2,
+        "segment": "R.result.1.analysis.1.estimate",
+        "state": "RULED",
+        "verdict": "NOT_MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT00928018",
+        "quote": "There was no difference overall in 2-year overall survival, progression-free survival, relapse, non-relapse mortality or chronic GVHD.",
+        "ruling": 3,
+        "segment": "P26729448.abstract",
+        "state": "RULED",
+        "verdict": "NOT_MET"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT02864394",
+        "quote": "Because the significance threshold was not met, sequential testing of OS and PFS was ceased.",
+        "ruling": 4,
+        "segment": "P37141294.abstract",
+        "state": "RULED",
+        "verdict": "NOT_MET"
+       }
+      ]
+     },
+     "at": "2026-12-06 21:27:26"
+    }
+   ],
+   "gen": 3,
+   "redo_of": null,
+   "note": "accepted earlier on 0x4C8A462c (batches 26, 146) but missing from that contract's state when read back; re-judged on a fresh v2.1 contract"
+  },
+  {
+   "i": 269,
+   "lane": 3,
+   "ncts": [
+    "NCT00608205",
+    "NCT01413178",
+    "NCT01720407",
+    "NCT00486759",
+    "NCT04924062"
+   ],
+   "done": false,
+   "attempts": [
+    {
+     "tx": "0x6fc940d71cc036fc3dbb3679b9e59ef5d5930fe0e3294163b67ff8b4e5f087ad",
+     "contract": "0x1D0F913dD0C9cbA73311D906f3B3faac2f41C1b6",
+     "status": "SENT",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 21:20:54"
+    }
+   ],
+   "gen": 3,
+   "redo_of": null,
+   "note": "accepted earlier on 0x4C8A462c (batches 26, 146) but missing from that contract's state when read back; re-judged on a fresh v2.1 contract"
   }
  ],
  "rebalanced": [
