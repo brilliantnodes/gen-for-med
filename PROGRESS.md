@@ -54,7 +54,18 @@ Project week: Mon 7 Dec 04:00 to Mon 14 Dec 03:59. Build by Tue 8 Dec; trial run
   leader's model call fails, the contract records abstentions (S_MISSING); the runner redoes those trials in pairs on
   a fresh contract of the same version.
 
-## Estimate for the 1,000 (100 batches of 10)
+- 7 Dec 01:40 Dubai: **full run complete on contract v2.1**: all 1,000 judged (270 batches incl. redos, 322 Gen for
+  Med transactions in total, 57 contract deploys, about 38 test GEN at Studio's 0.1 fee estimate). Verdicts: MET 244,
+  NOT_MET 207, MIXED 29, STOPPED_FUTILITY 33, STOPPED_OTHER 45, STOPPED_SAFETY 7, STOPPED_EFFICACY 3, UNCLEAR 410
+  (41%), NO_EVIDENCE 22. Met-rate among decided verdicts: 247/523. 10 trials accepted on 0x4C8A462c were missing from
+  that contract's state when read back and were re-judged on fresh v2.1 contracts (noted in the run file).
+- Coverage pilot on v2.1: 10/30 UNCLEAR (33%), the same as before the coverage work (10/30), under the stricter
+  rulebook v2. The coordinator's target (35% or less) is met on the pilot but not across the 1,000 (41%). Main UNCLEAR
+  reasons: the models abstain (M_UNCLEAR, about half), quotes not word for word on the page, quotes not about the
+  primary outcome.
+- Accuracy on the 60 hand-checked trials (eval/ACCURACY.md): validators right overall 42/60 (70%), plain rule 18/60 (30%).
+
+## Estimate for the 1,000 (100 batches of 10, written before the run)
 
 - Time per batch of 10 on Studio: 32 to 326 s over 8 runs (median about 120 s). One contract runs its transactions one at a time:
   about 4 hours serial (2 to 9), or about 1 to 2.5 hours on 4 contracts in parallel, plus about 20% resends.

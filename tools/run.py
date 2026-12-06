@@ -160,7 +160,7 @@ def lane_worker(st, tag, lane, deadline):
         if deploy_lane(st, role, info, lane) is None:
             return
     c, a = S.ACCTS[role]
-    order = lambda b: (b.get("redo_of", b["i"]), b.get("gen", 0), b["i"])  # a redo runs right after the batch it redoes
+    order = lambda b: (b.get("redo_of") if b.get("redo_of") is not None else b["i"], b.get("gen", 0), b["i"])  # a redo runs right after the batch it redoes
     for b in sorted(list(st.d["batches"]), key=order):
         if b["lane"] != lane or b["done"]:
             continue

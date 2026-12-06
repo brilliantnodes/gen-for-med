@@ -84,8 +84,9 @@ blind spots. These are hard cases on purpose, not an average trial. Clinicians a
   secondary endpoint", "positive trend", non-inferiority margins, co-primary MIXED, overall survival never formally
   tested, stopped early for efficacy versus futility, another trial's stop, CI-only results, wrong registry paper
   links, and lying leaders.
-- **Live on GenLayer Studio:** the full run of the 1,000 is under way on 8 contracts in parallel, 5 trials per
-  transaction (`examples/run-full-v21.json` holds every transaction hash; `PROGRESS.md` has the counts).
+- **Live on GenLayer Studio: all 1,000 judged** on contract v2.1 (8 contracts in parallel, 5 trials per transaction;
+  every transaction hash in `examples/run-full-v21.json`): MET 244, NOT_MET 207, MIXED 29, stopped early 88, UNCLEAR 410
+  (41%), no evidence 22. Data: `docs/data/verdicts.csv` (CC BY 4.0).
 - **Relyvrio:** CENTAUR (phase 2) MET, quoting the NEJM result (P = 0.03). PHOENIX (phase 3) is UNCLEAR in the record:
   its miss was announced by the company and reported by the press, but no peer-reviewed paper or posted registry
   result was found, and the registry still says "unknown".
