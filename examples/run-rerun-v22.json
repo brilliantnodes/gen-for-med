@@ -13,6 +13,11 @@
      "contract": "0x71E116F58b389E00f9aCC349b523dFC4C6D421c3",
      "deploy_tx": "0x27e0fd5c90e337e5e91434eceaf1675b0ef67fda89d77119706a6b992fd80332",
      "deployed": "2026-12-06 22:05:16"
+    },
+    "3": {
+     "contract": "0x78Fdd3fd23978e6588D649c9F6BdE9f24492Db95",
+     "deploy_tx": "0x4d6d834d60ff4c8de76b68c6ad0e34cc8a775338c3376b4294347bf4986a30f6",
+     "deployed": "2026-12-06 22:12:41"
     }
    }
   },
@@ -5184,6 +5189,95 @@
    ],
    "gen": 1,
    "redo_of": 32
+  },
+  {
+   "i": 60,
+   "lane": 0,
+   "ncts": [
+    "NCT03151408",
+    "NCT02119663",
+    "NCT02641639",
+    "NCT05493501",
+    "NCT01767857"
+   ],
+   "done": true,
+   "attempts": [
+    {
+     "tx": "0x7b74e047dd9d89ab582b4400c3abf38d7e5b70da3086635370ed1448449255a2",
+     "contract": "0x78Fdd3fd23978e6588D649c9F6BdE9f24492Db95",
+     "status": "ACCEPTED",
+     "fee_wei": 100000000000010352,
+     "sent": "2026-12-06 22:12:43",
+     "execution": "SUCCESS",
+     "seconds": 97,
+     "votes": {
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "disagree",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "disagree"
+     },
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT03151408",
+        "quote": "The IDMC recommended to stop the study prematurely due to a lack of efficacy.",
+        "ruling": 0,
+        "segment": "R.why_stopped",
+        "state": "RULED",
+        "verdict": "STOPPED_FUTILITY"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT02119663",
+        "quote": "recommended halting the study based on a lack of efficacy in a similar trial",
+        "ruling": 1,
+        "segment": "R.why_stopped",
+        "state": "RULED",
+        "verdict": "STOPPED_OTHER"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT02641639",
+        "quote": "The study was terminated early due to the lack of efficacy",
+        "ruling": 2,
+        "segment": "R.why_stopped",
+        "state": "RULED",
+        "verdict": "STOPPED_FUTILITY"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT05493501",
+        "quote": "The study is being closed based on corporate changes at EQRx",
+        "ruling": 3,
+        "segment": "R.why_stopped",
+        "state": "RULED",
+        "verdict": "STOPPED_OTHER"
+       },
+       {
+        "code": "",
+        "design": "SUPERIORITY",
+        "nct": "NCT01767857",
+        "quote": "The study crossed the prospective futility boundary of primary endpoint",
+        "ruling": 4,
+        "segment": "R.why_stopped",
+        "state": "RULED",
+        "verdict": "STOPPED_FUTILITY"
+       }
+      ]
+     },
+     "at": "2026-12-06 22:14:18"
+    }
+   ],
+   "gen": 3,
+   "redo_of": null,
+   "note": "batch 2 was FINALIZED on 0x7AF90E47 but its trials are missing from that contract's state when read back; re-judged on a fresh v2.2 contract"
   }
  ]
 }
