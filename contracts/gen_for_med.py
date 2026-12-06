@@ -780,14 +780,16 @@ def _get(url: str):
     return int(resp.status), (resp.body or b"")
 
 
-def _json(url: str):
-    st, body = _get(url)
-    if st != 200:
-        return None
-    try:
-        return json.loads(bytes(body).decode("utf-8", "replace"))
-    except Exception:
-        return None
+def _json(url: str, tries: int = 1):
+    """One GET parsed as JSON; Europe PMC calls get a second try (live runs L1b and L1f: it sometimes answered nothing)."""
+    for _ in range(tries):
+        st, body = _get(url)
+        if st == 200:
+            try:
+                return json.loads(bytes(body).decode("utf-8", "replace"))
+            except Exception:
+                pass
+    return None
 
 
 def fetch_batch(ncts: list, extra_url: str = "") -> dict:
@@ -809,10 +811,10 @@ def fetch_batch(ncts: list, extra_url: str = "") -> dict:
     no_pmid = [n for n, f in readable.items() if not f["result_pmids"] and not f["derived_pmids"]]
     by_pmid, by_nct = [], {}
     if pmids:
-        j = _json(epmc_pmid_url(pmids[:25]))
+        j = _json(epmc_pmid_url(pmids[:25]), tries=2)
         by_pmid = _g(j, "resultList", "result", default=[]) or []
     if no_pmid:  # one search for the whole batch (live batch L1b: one search per trial overloaded Europe PMC)
-        j = _json(epmc_nct_url(no_pmid))
+        j = _json(epmc_nct_url(no_pmid), tries=2)
         found = _g(j, "resultList", "result", default=[]) or []
         by_nct = {n: found for n in no_pmid}
     papers = pick_papers(readable, by_pmid, by_nct)

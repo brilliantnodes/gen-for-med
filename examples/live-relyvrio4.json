@@ -1,0 +1,87 @@
+{
+ "kind": "live",
+ "tag": "relyvrio4",
+ "network": "studionet",
+ "code_sha256": "9bfb60814a67e3789d9936e86b54e4e56bb3b418b4d811e7e4061cadf4f5ca00",
+ "rows": [
+  {
+   "step": "deploy",
+   "contract": "0xfCEe14c766938aF12A607D85D100a73A96526872",
+   "tx": "0x33fa6b278ae9e27be70418f0916757cb39f1db2b71b9f06bd2432e0ae8436b52",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "seconds": 7,
+   "spent_gen": 0.10000000000001036,
+   "at": "2026-12-06 17:29:09"
+  },
+  {
+   "step": "submit",
+   "attempt": 1,
+   "contract": "0xfCEe14c766938aF12A607D85D100a73A96526872",
+   "tx": "0x6c259392bab1b5fd945c584b0f6d70770b106d52189b405df53ba709adbc42b4",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "seconds": 54,
+   "spent_wei": 78628000000823,
+   "spent_gen": 7.8628000000823e-05,
+   "fee_value_wei": 100000000000010352,
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "vote_counts": {
+    "idle": 2,
+    "agree": 3
+   },
+   "ncts": [
+    "NCT03127514",
+    "NCT05021536"
+   ],
+   "result": {
+    "batch": "OK",
+    "trials": [
+     {
+      "code": "",
+      "design": "SUPERIORITY",
+      "nct": "NCT03127514",
+      "quote": "the mean rate of change in the ALSFRS-R score was -1.24 points per month with the active drug and -1.66 points per month with placebo (difference, 0.42 points per month; 95% confidence interval, 0.03 to 0.81; P = 0.03)",
+      "ruling": 0,
+      "segment": "P32877582.abstract",
+      "state": "RULED",
+      "verdict": "MET"
+     },
+     {
+      "code": "",
+      "design": "",
+      "nct": "NCT05021536",
+      "quote": "",
+      "ruling": 1,
+      "segment": "",
+      "state": "NOT_ELIGIBLE",
+      "verdict": ""
+     }
+    ]
+   },
+   "at": "2026-12-06 17:30:04"
+  }
+ ],
+ "started": "2026-12-06 17:29:01",
+ "contract": "0xfCEe14c766938aF12A607D85D100a73A96526872",
+ "totals": {
+  "batches": 1,
+  "forecasts": 0,
+  "rulings": 2,
+  "states": {
+   "NOT_ELIGIBLE": 1,
+   "RULED": 1
+  },
+  "trials": 2,
+  "verdicts": {
+   "MET": 1
+  }
+ },
+ "finished": "2026-12-06 17:30:04"
+}

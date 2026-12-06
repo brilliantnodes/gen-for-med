@@ -24,6 +24,8 @@ Project week: Mon 7 Dec 04:00 to Mon 14 Dec 03:59. Build by Tue 8 Dec; trial run
 | l1e | 21:18 | 0x8a023cA31787918fBA7229d1e5Eafe5969f2Dc45 | 0x256939c1...ded74 | 326 | 3 agree, 2 disagree | 3 of 10 | DERIVED registry links found the Ewing sarcoma paper (JCO 2021) |
 | relyvrio | 21:21 | 0x8E9f07236365B4a4D6D15FEaF605AC4468523883 | 0xe9aa16ff...e2d5e7 | 122 | 3 agree, 2 idle | 0 of 1 (+ PHOENIX NOT_ELIGIBLE) | CENTAUR UNCLEAR: safety outcomes registered as primary; prompt now says they are descriptive |
 | relyvrio2 | 21:24 | 0xE737fCe34Da53A273fDb59aC5C3547080d2eDeFf | 0x95febc7d...79068 | 139 | 3 agree, 2 idle | 1 of 1 | CENTAUR MET, but quoted the alpha rule, not the result: new check Q_CRITERION |
+| relyvrio3 | 21:28 | 0x36911074f3498bFe27123C56492B4B86D17891A4 | 0xbb1da5ac...06782df3 | 102 | 3 agree, 2 idle | 0 of 1 | Q_CRITERION caught the same rule quote; prompt now asks for the result sentence |
+| relyvrio4 | 21:30 | 0xfCEe14c766938aF12A607D85D100a73A96526872 | 0x6c259392...adbc42b4 | 54 | 3 agree, 2 idle | 1 of 1 | **CENTAUR MET** quoting the NEJM abstract's ALSFRS-R result; **PHOENIX NOT_ELIGIBLE** (registry status still "unknown") |
 
   L1e verdicts (all with paper quotes, all "did not meet its primary endpoint"): NCT02429427 (REACT, celecoxib, JAMA
   Oncol 2021), NCT01231906 (Ewing sarcoma VTC, JCO 2021), NCT01806259 (ketorolac, PLoS One 2019). The other 7 posted
