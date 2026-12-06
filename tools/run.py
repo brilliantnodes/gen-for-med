@@ -12,8 +12,9 @@ skips batches already ACCEPTED and resends the rest (NOT_TAKEN: UNDETERMINED, ti
 Sets (pre-registered in PROGRESS.md):
   pilot30  the first 30 trials of the frozen selection in hash order that are neither in eval/handcheck-draft-v1.csv nor
            already read by any validator (data/selection/FREEZE.json handcheck_excluded_already_read_live)
-  all      the whole frozen selection in hash order, minus trials read in earlier runs of this tag
+  all      the whole frozen selection: the 60 hand-checked trials first, then pilot30, then the rest in hash order
 """
+import calendar
 import csv
 import hashlib
 import json
@@ -28,7 +29,7 @@ from studio import log, utc  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CODE = ROOT / "contracts" / "gen_for_med.py"
-WAIT = 1200
+WAIT = 900
 LOCK = threading.Lock()
 TAKEN = ("ACCEPTED", "FINALIZED")
 
@@ -36,6 +37,18 @@ TAKEN = ("ACCEPTED", "FINALIZED")
 def selection() -> list:
     rows = [json.loads(x) for x in (ROOT / "data" / "selection" / "selection-v1.jsonl").read_text().splitlines() if x.strip()]
     return sorted(rows, key=lambda r: r["hash"])
+
+
+def handcheck() -> list:
+    return [r["nct"] for r in csv.DictReader(open(ROOT / "eval" / "handcheck-final-v1.csv"))]
+
+
+def all_ordered() -> list:
+    """The whole frozen selection: the 60 hand-checked trials first (file order), then the pilot30, then the rest in
+    hash order, so accuracy and the coverage pilot come from the same contract version as everything else."""
+    first = handcheck() + [n for n in pilot30() if n not in set(handcheck())]
+    seen = set(first)
+    return first + [r["nct"] for r in selection() if r["nct"] not in seen]
 
 
 def pilot30() -> list:
@@ -57,8 +70,10 @@ class State:
         self.save()
 
     def save(self):
-        with LOCK:
-            self.path.write_text(json.dumps(self.d, indent=1, default=str))
+        with LOCK:  # atomic: a chunk killed mid-write never leaves a broken checkpoint
+            tmp = self.path.with_suffix(".tmp")
+            tmp.write_text(json.dumps(self.d, indent=1, default=str))
+            tmp.replace(self.path)
 
 
 def finish(role, tx):
@@ -81,45 +96,66 @@ def record(st, b, att, res, t0):
     return r
 
 
+def deploy_lane(st, role, info, lane):
+    tx, addr, r = S._backoff(lambda: S.deploy(role, CODE.read_text(), []), "deploy")
+    if r.get("execution") != "SUCCESS":
+        log(f"[lane {lane}] deploy failed {r.get('status')}")
+        return None
+    if info.get("contract"):
+        info.setdefault("retired", []).append({"contract": info["contract"], "deploy_tx": info.get("deploy_tx"), "why": "stalled queue"})
+    info.update({"contract": addr, "deploy_tx": tx, "deployed": utc()})
+    st.save()
+    log(f"[lane {lane}] deployed {addr}")
+    return addr
+
+
 def lane_worker(st, tag, lane, deadline):
     role = f"lane{lane}"
     info = st.d["lanes"][str(lane)]
-    if info.get("contract"):
-        with LOCK:
+    with LOCK:
+        if info.get("contract") or info.get("retired"):
             S.load_account(f"run-{tag}", role)
-    else:
-        with LOCK:
+        else:
             S.make_accounts(f"run-{tag}", [role], fund=1000)
-        tx, addr, r = S._backoff(lambda: S.deploy(role, CODE.read_text(), []), "deploy")
-        if r.get("execution") != "SUCCESS":
-            log(f"[lane {lane}] deploy failed {r.get('status')}")
+    if not info.get("contract") or info.get("stalled"):
+        info.pop("stalled", None)
+        if deploy_lane(st, role, info, lane) is None:
             return
-        info.update({"contract": addr, "deploy_tx": tx, "deployed": utc()})
-        st.save()
-        log(f"[lane {lane}] deployed {addr}")
-    addr = info["contract"]
     c, a = S.ACCTS[role]
     for b in st.d["batches"]:
         if b["lane"] != lane or b["done"]:
             continue
         if b["attempts"] and b["attempts"][-1]["status"] == "SENT":  # a chunk ended while this was waiting: poll, never resend
+            att = b["attempts"][-1]
+            sent = calendar.timegm(time.strptime(att["sent"], "%Y-%m-%d %H:%M:%S"))
             t0 = time.time()
-            r = record(st, b, b["attempts"][-1], finish(role, b["attempts"][-1]["tx"]), t0)
-            log(f"[lane {lane} batch {b['i']}] resumed {b['attempts'][-1]['status']}")
+            if time.time() - sent > WAIT:
+                res = {"status": "STUDIO_STALL", "execution": None, "result": None, "votes": {}}
+            else:
+                res = finish(role, att["tx"])
+            record(st, b, att, res, t0)
+            log(f"[lane {lane} batch {b['i']}] resumed {att['status']}")
+            if att["status"] == "STUDIO_STALL":  # a stalled queue: this lane moves to a fresh contract
+                if deploy_lane(st, role, info, lane) is None:
+                    return
             if b["done"]:
                 continue
         if len(b["attempts"]) >= 4 or time.time() > deadline:
             continue
+        addr = info["contract"]
         args = [",".join(b["ncts"])]
         t0 = time.time()
         fees = S._backoff(lambda: S._fees(c, a, addr, "submit", args, 0), "fee estimate")
         tx = S._backoff(lambda: c.write_contract(address=addr, function_name="submit", args=args, value=0, fees=fees), "submit")
-        att = {"tx": tx, "status": "SENT", "fee_wei": int(fees.get("feeValue") or 0), "sent": utc()}
+        att = {"tx": tx, "contract": addr, "status": "SENT", "fee_wei": int(fees.get("feeValue") or 0), "sent": utc()}
         b["attempts"].append(att)
         st.save()
         r = record(st, b, att, finish(role, tx), t0)
         verdicts = [t.get("verdict") or t.get("state") for t in (r or {}).get("trials", [])] if isinstance(r, dict) else str(r)[:80]
         log(f"[lane {lane} batch {b['i']}] {att['status']} {att['execution']} {att['seconds']}s {verdicts}")
+        if att["status"] == "STUDIO_STALL":
+            if deploy_lane(st, role, info, lane) is None:
+                return
 
 
 def main():
@@ -128,7 +164,7 @@ def main():
     which = a[a.index("--set") + 1]
     lanes = int(a[a.index("--contracts") + 1]) if "--contracts" in a else 4
     minutes = float(a[a.index("--minutes") + 1]) if "--minutes" in a else 8
-    ncts = pilot30() if which == "pilot30" else [r["nct"] for r in selection()]
+    ncts = pilot30() if which == "pilot30" else all_ordered()
     st = State(tag, ncts, lanes)
     deadline = time.time() + minutes * 60
     th = [threading.Thread(target=lane_worker, args=(st, tag, x, deadline)) for x in range(lanes)]

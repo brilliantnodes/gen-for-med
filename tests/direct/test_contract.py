@@ -351,3 +351,9 @@ def test_lapsed_registry_status_with_no_text_is_no_evidence(env):
     assert r["trials"][0]["state"] == "NO_EVIDENCE"
     r = submit(env, [study(2, status="UNKNOWN", pcd="2027-06", has_results=False)])
     assert r["trials"][0]["state"] == "NOT_ELIGIBLE"
+
+
+def test_rulings_record_the_contract_version(env):
+    submit(env, [study(1)], model(ans(1)))
+    assert env.c.get_trial(nct(1))["rulings"][0]["version"].startswith("gen-for-med v2")
+    assert env.c.version().startswith("gen-for-med v2")

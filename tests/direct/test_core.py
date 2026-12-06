@@ -611,3 +611,91 @@ def test_trap_quote_states_a_rule_not_a_result(C, comment, quote, code):
 def test_trap_per_protocol_or_subgroup_success(C, q, code):
     p = paper(abstract=q + ".")
     assert chk(C, ans(segment="P31000001.abstract", quote=q), paper_rec=p)["code"] == code
+
+
+# ---------------------------------------------------------------- rulebook v2 (docs/rulebook-v2.md section 8)
+
+
+def stop(C, why, verdict, **kw):
+    return chk(C, ans(verdict=verdict, segment="R.why_stopped", quote=why), status="TERMINATED", why_stopped=why, has_results=False, **kw)
+
+
+def test_v2_version_constant(C):
+    assert C.VERSION.startswith("gen-for-med v2") and "rulebook v2" in C.build_prompt(["x"])
+
+
+@pytest.mark.parametrize("why,verdict,code", [
+    ("Terminated after the futility result of the sister trial JANUS 1.", "STOPPED_FUTILITY", "Q_STOP_REASON"),     # (a)
+    ("Terminated after the futility result of the sister trial JANUS 1.", "STOPPED_OTHER", ""),
+    ("Stopped because another trial showed overwhelming efficacy.", "STOPPED_EFFICACY", "Q_STOP_REASON"),
+    ("Lack of efficacy; sponsor business decision.", "STOPPED_FUTILITY", ""),                                       # (d)
+    ("Lack of efficacy; sponsor business decision.", "STOPPED_OTHER", "Q_STOP_REASON"),
+    ("Based on assessment of the clinical data.", "STOPPED_OTHER", "Q_STOP_REASON"),                                # (d) -> UNCLEAR
+    ("Due to interim analysis and business concerns.", "STOPPED_OTHER", "Q_STOP_REASON"),
+    ("Sponsor decision, not related to safety or efficacy.", "STOPPED_OTHER", ""),
+    ("Slow accrual.", "STOPPED_OTHER", ""),
+])
+def test_v2_stop_reasons(C, why, verdict, code):
+    assert stop(C, why, verdict)["code"] == code
+
+
+def test_v2_futility_boundary_then_final_analysis_is_stopped_futility(C):
+    p = paper(abstract="The study was closed at the protocol-specified futility boundary at the interim analysis; the final analysis showed HR 1.05.")
+    q = "The study was closed at the protocol-specified futility boundary at the interim analysis"
+    assert chk(C, ans(verdict="NOT_MET", segment="P31000001.abstract", quote=q), paper_rec=p)["code"] == "Q_STOP_REASON"     # (b)
+    assert chk(C, ans(verdict="STOPPED_FUTILITY", segment="P31000001.abstract", quote=q), paper_rec=p)["verdict"] == "STOPPED_FUTILITY"
+
+
+def test_v2_interim_efficacy_boundary_is_stopped_efficacy(C):
+    p = paper(abstract="Overall survival crossed the efficacy boundary at the second interim analysis and the study was unblinded (P=0.005).")
+    q = "Overall survival crossed the efficacy boundary at the second interim analysis and the study was unblinded"
+    assert chk(C, ans(verdict="MET", segment="P31000001.abstract", quote=q), paper_rec=p)["code"] == "Q_STOP_REASON"            # (c)
+    assert chk(C, ans(verdict="STOPPED_EFFICACY", segment="P31000001.abstract", quote=q), paper_rec=p)["verdict"] == "STOPPED_EFFICACY"
+
+
+def test_v2_boundary_crossed_without_stop_stays_met(C):
+    p = paper(abstract="At the interim analysis, the primary endpoint of overall survival crossed the prespecified boundary (P=0.001).")
+    q = "the primary endpoint of overall survival crossed the prespecified boundary (P=0.001)"
+    assert chk(C, ans(segment="P31000001.abstract", quote=q), paper_rec=p)["verdict"] == "MET"
+
+
+@pytest.mark.parametrize("q", ["The nominal p-value for overall survival was 0.03", "Overall survival was descriptively longer (HR 0.80)",
+                               "In an exploratory analysis, overall survival improved"])
+def test_v2_nominal_descriptive_exploratory_do_not_count(C, q):
+    p = paper(abstract=q + ".")
+    assert chk(C, ans(segment="P31000001.abstract", quote=q), paper_rec=p)["code"] in ("Q_SECONDARY", "Q_HEDGE")
+
+
+def test_v2_ci_only_reporting(C):
+    res = [result(analyses=[analysis(p=None, value="0.74", lo="0.61", hi="0.90")])]
+    r = chk(C, ans(segment="R.result.1.analysis.1.estimate", quote="Hazard Ratio (HR) 0.74 (95% CI 0.61 to 0.90)"), results=res)
+    assert r["verdict"] == "MET"                                                                                           # (g)
+    res = [result(analyses=[analysis(p=None, value="0.94", lo="0.78", hi="1.13")])]
+    r = chk(C, ans(verdict="NOT_MET", segment="R.result.1.analysis.1.estimate", quote="Hazard Ratio (HR) 0.94 (95% CI 0.78 to 1.13)"), results=res)
+    assert r["verdict"] == "NOT_MET"
+
+
+def test_v2_safety_only_primaries(C):
+    kw = dict(primaries=(("Number of participants with adverse events", ""), ("Incidence of serious adverse events", "")),
+              results=[result(title="Number of participants with adverse events", analyses=[analysis(p="0.01")])])
+    assert chk(C, ans(design="OTHER", quote="p-value 0.01 "), **kw)["code"] == "Q_SAFETY_ONLY"                              # (n)
+    assert chk(C, ans(verdict="UNCLEAR", design="OTHER"), **kw)["code"] == "M_UNCLEAR"
+    assert chk(C, ans(design="NON_INFERIORITY", quote="p-value 0.01 "), **kw)["verdict"] == "MET"   # a safety primary with an NI criterion is judged
+
+
+def test_v2_wrong_result_link_is_skipped(C):
+    f = {nct(1): F(C, refs=(("31000001", "RESULT"), ("31000002", "DERIVED")))}
+    wrong = paper("31000001", abstract="Phase 1 dose escalation (ClinicalTrials.gov NCT01999999).")
+    right = rct("31000002", cited=5)
+    assert C.other_trial_paper(wrong, nct(1)) and not C.other_trial_paper(right, nct(1))                                  # (l)
+    assert C.pick_papers(f, [wrong, right], {})[nct(1)]["pmid"] == "31000002"
+    assert C.pick_search_paper(nct(1), [wrong]) is None
+    both = paper("31000003", abstract=f"Pooled {nct(1)} and NCT01999999.")
+    assert not C.other_trial_paper(both, nct(1))
+
+
+def test_v2_prompt_rules_present(C):
+    pr = C.build_prompt(["### TRIAL NCT09000001"])
+    for w in ("ANOTHER trial's result", "futility boundary", "efficacy boundary", "95% CI excluding the null", "Power or sample size never decides",
+              "different trial, phase or part", "EVERY primary is such a safety outcome"):
+        assert w in pr
