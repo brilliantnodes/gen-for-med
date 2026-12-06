@@ -1,6 +1,6 @@
 {
  "network": "studionet",
- "address": "0x218b805fAb5192366701322c3336054DD5Ee5F86",
- "run": "full-v21",
- "code_sha256": "a8004fcdc16b5ddbb3c696b540175ef57fed689f84f7bfe886196f6f520458e2"
+ "address": "0x7549D0f0B8d8DCa200c36b7b756a6A406E899CE5",
+ "run": "rerun-v22",
+ "code_sha256": "f77111522ae7f621da271ea35580d0129df2504276b0ed984b54d0c7fdd1c001"
 }

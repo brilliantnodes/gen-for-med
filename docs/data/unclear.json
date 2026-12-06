@@ -1,0 +1,63 @@
+{
+ "judged": 1000,
+ "no_verdict": 335,
+ "causes": {
+  "The AI abstained: the evidence did not decide it": 211,
+  "Quote not about the primary outcome": 52,
+  "Quote not word for word on the fetched record": 26,
+  "No evidence fetched (no posted results, no paper found)": 22,
+  "A rulebook check disagreed with the AI's verdict": 20,
+  "The model call failed (no answer)": 4
+ },
+ "codes": {
+  "M_UNCLEAR": 208,
+  "Q_NOT_PRIMARY": 35,
+  "NO_EVIDENCE": 22,
+  "Q_STOP_REASON": 17,
+  "Q_SHORT": 16,
+  "Q_NOT_ON_PAGE": 10,
+  "Q_VALUES_ONLY": 7,
+  "Q_SECONDARY": 5,
+  "Q_SAFETY_ONLY": 4,
+  "S_MISSING": 4,
+  "S_SCHEMA": 3,
+  "C_REGISTRY_CONFLICT": 2,
+  "Q_CRITERION": 1,
+  "Q_HEDGE": 1
+ },
+ "by_version": {
+  "v2.1": 778,
+  "v2.2": 222
+ },
+ "before_v22": {
+  "judged": 1000,
+  "no_verdict": 432,
+  "causes": {
+   "The AI abstained: the evidence did not decide it": 201,
+   "Quote not about the primary outcome": 96,
+   "Quote not word for word on the fetched record": 91,
+   "No evidence fetched (no posted results, no paper found)": 22,
+   "A rulebook check disagreed with the AI's verdict": 18,
+   "The model call failed (no answer)": 4
+  },
+  "codes": {
+   "M_UNCLEAR": 199,
+   "Q_NOT_PRIMARY": 84,
+   "Q_NOT_ON_PAGE": 83,
+   "NO_EVIDENCE": 22,
+   "Q_STOP_REASON": 16,
+   "Q_SHORT": 8,
+   "Q_VALUES_ONLY": 6,
+   "S_MISSING": 4,
+   "Q_SAFETY_ONLY": 4,
+   "S_SCHEMA": 2,
+   "Q_SECONDARY": 2,
+   "C_REGISTRY_CONFLICT": 1,
+   "Q_HEDGE": 1
+  },
+  "by_version": {
+   "full-v21": 999,
+   "relyvrio6": 1
+  }
+ }
+}

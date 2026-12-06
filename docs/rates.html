@@ -1,38 +1,38 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gen for Med: success rates</title><meta name="description" content="Gen for Med: an open, consensus-checked record of whether finished drug trials met their primary endpoint. Research record, not medical advice.">
+<title>Gen for Med: what works</title><meta name="description" content="Gen for Med: an open, consensus-checked record of whether finished drug trials met their primary endpoint. Research record, not medical advice.">
 <link rel="stylesheet" href="assets/site.css"></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">Gen <b>for</b> Med</a><nav>
-<a href="index.html">Trials</a><a href="rates.html" aria-current="page">Rates</a><a href="method.html">Method</a><a href="data.html">Data</a></nav></div></header>
+<a href="index.html">Trials</a><a href="rates.html" aria-current="page">What works</a><a href="method.html">Method</a><a href="data.html">Data</a></nav></div></header>
 <div class="notice"><div class="wrap">Research record, not medical advice. It reports what trials reported about their own primary goal; it does not say whether a treatment helps anyone.</div></div>
 <main><div class="wrap">
-<h1>Success rates</h1>
-<p class="lede">Share of trials with a decided verdict that met their primary endpoint (MET or stopped early for efficacy), by group, with Wilson 95% intervals. Trials marked UNCLEAR or stopped for other reasons are left out and counted separately.</p>
-<p class="caveat"><b>Linked to, not caused by.</b> Small numbers. A group with a higher rate had more trials that met their goal; that does not mean the feature makes a drug work. Groups are keyword labels from registry text (see Method). Benchmark: Del Paggio et al. 2021 found 58% of 298 phase 3 trials in breast, colorectal and lung cancer met their primary endpoint (PFS-primary 73%, OS-primary 42%).</p>
-<label>Group by <select id="dim"><option value="area">disease area</option><option value="endpoint_type">endpoint type</option><option value="phase">phase</option><option value="sponsor_class">sponsor type</option><option value="cohort">cohort</option></select></label>
-<table id="t"><thead><tr><th>group</th><th>met / decided</th><th>rate</th><th>95% interval</th><th></th><th>unclear</th></tr></thead><tbody></tbody></table>
+<h1>What works: success rates from the open record</h1>
+<p class="lede">Of the trials with a decided verdict, how many met their primary endpoint, by group. Each bar is the rate with its 95% interval (Wilson). Groups with fewer than 20 decided trials are greyed out.</p>
+<div class="stats" id="ov"></div>
+<p class="caveat"><b>Linked to, not caused by.</b> A group with a higher rate had more trials that met their goal; that does not mean the feature makes a drug work. Groups come from keyword rules over registry text (see Method). Trials the validators could not decide (UNCLEAR) are left out, and they are not spread evenly: the "unclear" column shows how many were left out per group, which is a bias risk. "Met" counts MET and stopped early for efficacy; "decided" adds NOT_MET, MIXED and stops for futility or safety (stops for other reasons say nothing about efficacy).</p>
+<h2>Compared with Del Paggio et al. 2021</h2>
+<table id="dp"><thead><tr><th></th><th>Del Paggio 2021 (298 phase 3 trials, breast, colorectal, lung)</th><th>Gen for Med (our phase 3 trials in the same three cancers)</th></tr></thead><tbody></tbody></table>
+<div id="dims"></div>
 <p class="hint" id="n"></p></div></main><footer><div class="wrap">Gen for Med by Brilliant Nodes, a GenLayer project. Code MIT, data CC BY 4.0. Registry data from ClinicalTrials.gov (U.S. National Library of Medicine); papers via Europe PMC. Research record, not medical advice. No money, no token, no trading.
 <a href="https://github.com/brilliantnodes/gen-for-med">Source</a></div></footer>
 <script src="assets/site.js"></script>
 <script>
-GFM.load().then(() => {
-  const MET = ["MET", "STOPPED_EFFICACY"], DEC = ["MET", "NOT_MET", "MIXED", "STOPPED_EFFICACY", "STOPPED_FUTILITY", "STOPPED_SAFETY"];
-  const draw = () => {
-    const dim = document.getElementById("dim").value, g = {};
-    for (const r of GFM.ver.values()) {
-      if (r.state !== "RULED") continue;
-      const s = GFM.sel.get(r.nct) || {}, k = s[dim] || r[dim] || "unknown";
-      g[k] = g[k] || {met: 0, dec: 0, unc: 0};
-      if (DEC.includes(r.verdict)) g[k].dec++; if (MET.includes(r.verdict)) g[k].met++; if (r.verdict === "UNCLEAR") g[k].unc++;
-    }
-    document.querySelector("#t tbody").innerHTML = Object.entries(g).sort((a, b) => b[1].dec - a[1].dec).map(([k, x]) => {
-      const [p, lo, hi] = GFM.wilson(x.met, x.dec);
-      return `<tr><td>${GFM.esc(k)}</td><td class="mono">${x.met} / ${x.dec}</td><td class="mono">${x.dec ? (100 * p).toFixed(0) + "%" : "-"}</td>
-        <td class="mono">${x.dec ? (100 * lo).toFixed(0) + "-" + (100 * hi).toFixed(0) + "%" : "-"}</td>
-        <td><div class="bar"><i style="left:${100 * lo}%;right:${100 - 100 * hi}%"></i>${x.dec ? `<b style="left:${100 * p}%"></b>` : ""}</div></td><td class="mono">${x.unc}</td></tr>`;
-    }).join("");
-    document.getElementById("n").textContent = `${GFM.ver.size} trials read so far. Rates fill in as batches are run; with few trials the intervals are wide on purpose.`;
-  };
-  document.getElementById("dim").addEventListener("change", draw); draw();
+fetch("data/dashboard.json").then((r) => r.json()).then((d) => {
+  const pc = (x) => x == null ? "-" : Math.round(100 * x) + "%";
+  const ci = (r) => r[0] == null ? "-" : `${pc(r[1])}-${pc(r[2])}`;
+  document.getElementById("ov").innerHTML = [[`${d.overall.met}/${d.overall.decided}`, "decided trials met their primary endpoint"],
+    [pc(d.overall.rate[0]), `met-rate (95% ${ci(d.overall.rate)})`], [d.judged, "trials judged"], [d.overall.unclear, "left undecided (UNCLEAR or no evidence)"]]
+    .map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+  const dp = d.del_paggio, us = d.ours_del_paggio_subset, f = (k, n) => `${k}/${n} = ${pc(k / n)}`, g = (x) => `${x.met}/${x.decided} = ${pc(x.rate[0])} <span class="hint">(${ci(x.rate)})</span>`;
+  document.querySelector("#dp tbody").innerHTML = `<tr><td>all trials</td><td class="mono">${f(...dp.met_all)}</td><td class="mono">${g(us.all)}</td></tr>
+    <tr><td>progression-free survival primary</td><td class="mono">${f(...dp.met_pfs_primary)}</td><td class="mono">${g(us.pfs_primary)}</td></tr>
+    <tr><td>overall survival primary</td><td class="mono">${f(...dp.met_os_primary)}</td><td class="mono">${g(us.os_primary)}</td></tr>`;
+  document.getElementById("dims").innerHTML = d.dimensions.map((dim) => `<h2>${GFM.esc(dim.title)}</h2>
+    <table><thead><tr><th>group</th><th>met / decided</th><th>rate</th><th>95% interval</th><th></th><th>unclear / judged</th></tr></thead><tbody>${dim.rows.map((r) =>
+      `<tr style="${r.small ? "opacity:.45" : ""}"><td>${GFM.esc(r.group)}${r.small ? ' <span class="hint">(fewer than 20)</span>' : ""}</td><td class="mono">${r.met} / ${r.decided}</td>
+      <td class="mono">${pc(r.rate[0])}</td><td class="mono">${ci(r.rate)}</td>
+      <td><div class="bar">${r.rate[0] == null ? "" : `<i style="left:${100 * r.rate[1]}%;right:${100 - 100 * r.rate[2]}%"></i><b style="left:${100 * r.rate[0]}%"></b>`}</div></td>
+      <td class="mono">${dim.key === "design" ? "n/a" : `${r.unclear} / ${r.judged} (${pc(r.unclear_rate[0])})`}</td></tr>`).join("")}</tbody></table>`).join("");
+  document.getElementById("n").textContent = d.definition;
 });
 </script></body></html>

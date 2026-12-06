@@ -3,7 +3,7 @@
 <title>Gen for Med: method</title><meta name="description" content="Gen for Med: an open, consensus-checked record of whether finished drug trials met their primary endpoint. Research record, not medical advice.">
 <link rel="stylesheet" href="assets/site.css"></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">Gen <b>for</b> Med</a><nav>
-<a href="index.html">Trials</a><a href="rates.html">Rates</a><a href="method.html" aria-current="page">Method</a><a href="data.html">Data</a></nav></div></header>
+<a href="index.html">Trials</a><a href="rates.html">What works</a><a href="method.html" aria-current="page">Method</a><a href="data.html">Data</a></nav></div></header>
 <div class="notice"><div class="wrap">Research record, not medical advice. It reports what trials reported about their own primary goal; it does not say whether a treatment helps anyone.</div></div>
 <main><div class="wrap">
 <h1>Method</h1>
@@ -21,6 +21,10 @@
 <table id="acc"><thead><tr><th>measure</th><th>validators</th><th>plain p&lt;0.05 rule</th></tr></thead><tbody><tr><td colspan="3" class="hint">loading</td></tr></tbody></table>
 <p class="hint" id="accnote"></p>
 <p class="caveat"><b>Who labelled:</b> two separate AI labelling agents, blind to each other and to the validators, and an AI adjudicator, under the written rulebook. Not clinicians. AI labellers and AI validators may share blind spots. These are hard cases on purpose, so the numbers describe hard cases, not an average trial. Intervals are Wilson 95%. We are not clinicians. Every trial, label and verdict: <a href="https://github.com/brilliantnodes/gen-for-med/blob/main/eval/ACCURACY.md">eval/ACCURACY.md</a>.</p>
+<h2>4b. Why some trials have no verdict</h2>
+<p>Gen for Med refuses rather than guesses. When the record does not decide a trial, or a quote fails a check, the verdict is UNCLEAR and the reason is stored. On the 60 hand-checked trials this refusal is what kept the error rate low: none of the 24 trials that missed their goal was called met.</p>
+<table id="unc"><thead><tr><th>cause</th><th>trials (final record)</th><th>before the v2.2 matcher fixes</th></tr></thead><tbody></tbody></table>
+<p class="hint" id="uncnote"></p>
 <h2>5. The selection</h2>
 <p>Frozen before any validator run (6 Dec 2026, 20:40 Dubai time): every eligible trial from fixed ClinicalTrials.gov queries, ordered by a published hash; 886 cancer phase 3 + 114 ALS. Details in <a href="https://github.com/brilliantnodes/gen-for-med/blob/main/data/selection/RULE.md">RULE.md</a>.</p>
 <h2>6. Wording</h2>
@@ -34,5 +38,12 @@ fetch("data/accuracy.json").then((r) => r.json()).then((a) => {
     ["exact over all 60 (abstaining counts wrong unless the hand label is UNCLEAR)", "end_to_end_exact"], ["hand-MET trials it calls met", "hand_met_found"], ["hand not-MET trials it calls not met", "hand_not_met_found"]];
   document.querySelector("#acc tbody").innerHTML = rows.map(([l, k]) => `<tr><td>${l}</td><td class="mono">${f(a.validators[k])}</td><td class="mono">${f(a.plain_rule_same_trials[k])}</td></tr>`).join("");
   document.getElementById("accnote").textContent = `Run ${a.run}; ${a.n - a.missing_from_run.length} of ${a.n} hand-checked trials judged so far.`;
+});
+fetch("data/unclear.json").then((r) => r.json()).then((u) => {
+  const b = (u.before_v22 || {}).causes || {};
+  const keys = [...new Set([...Object.keys(u.causes), ...Object.keys(b)])];
+  document.querySelector("#unc tbody").innerHTML = keys.map((k) => `<tr><td>${GFM.esc(k)}</td><td class="mono">${u.causes[k] || 0}</td><td class="mono">${b[k] || 0}</td></tr>`).join("")
+    + `<tr><td><b>all without a verdict</b></td><td class="mono"><b>${u.no_verdict} of ${u.judged}</b></td><td class="mono">${(u.before_v22 || {}).no_verdict || ""}</td></tr>`;
+  document.getElementById("uncnote").textContent = "Codes per trial are in data/verdicts.csv (column code).";
 }).catch(() => { document.querySelector("#acc tbody").innerHTML = '<tr><td colspan="3">Accuracy will appear when the hand-checked trials have been judged.</td></tr>'; });
 </script></body></html>

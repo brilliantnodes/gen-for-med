@@ -27,6 +27,9 @@ def selection():
     (ROOT / "docs" / "data" / "selection.json").write_text(json.dumps(out, separators=(",", ":")))
 
 
+VERSIONS = {"full-v21": "v2.1", "rerun-v22": "v2.2", "relyvrio6": "v2.1"}
+
+
 def rows_of_contract(addr, run, code_sha, sel):
     out, start = {}, 0
     while True:
@@ -39,7 +42,8 @@ def rows_of_contract(addr, run, code_sha, sel):
                              "code": r.get("code", ""), "quote": r.get("quote", ""), "segment": seg,
                              "paper_pmid": seg[1:].split(".")[0] if seg.startswith("P") else "", "why": "",
                              "phase": r.get("phase", ""), "area": r.get("area", ""), "naive": r.get("naive", ""),
-                             "title": (sel.get(r["nct"]) or {}).get("title", ""), "contract": addr, "run": run, "code_sha256": code_sha}
+                             "title": (sel.get(r["nct"]) or {}).get("title", ""), "contract": addr, "run": run, "code_sha256": code_sha,
+                             "version_label": VERSIONS.get(run, run)}
         start += len(page)
     return out
 

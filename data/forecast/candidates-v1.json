@@ -1,0 +1,22 @@
+{"pulled_at_dubai": "2026-12-07 02:05", "registry": "ClinicalTrials.gov API v2",
+ "rule": "condition 'neoplasms'; interventional, randomized, phase 3, primary purpose treatment; status ACTIVE_NOT_RECRUITING with ACTUAL enrollment (enrolment finished); primary completion 2026-12-07 to 2027-12-31; no posted results; lead sponsor class OTHER/NETWORK/FED/OTHER_GOV/NIH whose name is not a company; enrollment >= 100; at least one DRUG or BIOLOGICAL intervention; ordered by sha256('gen-for-med|forecast|v1|' + NCT); first 18 (113 matched the query, 29 passed the filters before the company-name rule)",
+ "trials": [
+["NCT03729804","COBRA","Carfilzomib, Lenalidomide, and Dexamethasone Versus Bortezomib, Lenalidomide and Dexamethasone (KRd vs. VRd)","2026-12-28",250,"University of Chicago","Number of Participants with progression free survival with the group taking KRd versus VRd after randomization"],
+["NCT04722848","","Sequential Treatment With Ponatinib and Blinatumomab vs Chemotherapy and Imatinib in Newly Diagnosed Adult Ph+ ALL","2027-09",236,"Gruppo Italiano Malattie EMatologiche dell'Adulto","Number of patients who are event-free"],
+["NCT05474846","","Combination Therapy for Treatment of Sleep Disturbance in Patients With Advanced Cancer","2027-02-28",169,"M.D. Anderson Cancer Center","Pittsburgh Sleep Quality Index (PSQI) questionnaires"],
+["NCT02659293","","Trial of Carfilzomib, Lenalidomide, Dexamethasone Versus Lenalidomide Alone After Stem-cell Transplant for Multiple Myeloma","2027-11",180,"University of Chicago","Progression free survival rates in participants receiving drug combination"],
+["NCT00223171","PCS IV","Duration of Androgen Blockade Combined With Pelvic Irradiation in Prostate Cancers","2026-12-31",630,"Universite de Sherbrooke","Specific survival | Overall survival"],
+["NCT04540692","NEOSAMBA","Evaluation of Sequencing of Anthracyclines and Taxanes for Locally Advanced HER2-negative Breast Cancer","2027-04",446,"Latin American Cooperative Oncology Group","Invasive disease-free survival (IDFS)"],
+["NCT04263025","","AMNIOX CORD Study - Radical Prostatectomy With and Without Cryopreserved Umbilical Cord Allograft","2027-04-01",100,"Hackensack Meridian Health","Erectile function | Erectile function"],
+["NCT02685397","PCS IX","Management of Castration-Resistant Prostate Cancer with Oligometastases","2027-04",102,"Sir Mortimer B. Davis - Jewish General Hospital","Radiographic Progression-free Survival"],
+["NCT02455141","TCTN","Adjuvant Treatment of EC Followed by Taxane +/- Carboplatin in Triple-Negative Breast Cancer","2027-03",786,"Shanghai Jiao Tong University School of Medicine","Disease-free survival"],
+["NCT01953588","","Fulvestrant and/or Anastrozole in Treating Postmenopausal Patients With Stage II-III Breast Cancer Undergoing Surgery","2027-04-01",1473,"Alliance for Clinical Trials in Oncology","Rate of endocrine resistant disease-(First Phase) | Recurrence-free survival (RFS)-(Second Phase)"],
+["NCT03391869","","Nivolumab and Ipilimumab With or Without Local Consolidation Therapy in Stage IV Non-Small Cell Lung Cancer","2027-03-31",339,"M.D. Anderson Cancer Center","Overall survival (OS) in overall population | OS in oligometastatic subgroup"],
+["NCT00978458","","Radiation Therapy With or Without Temozolomide in Treating Patients With Low-Grade Glioma","2026-12-31",540,"Eastern Cooperative Oncology Group","Progression-free survival (PFS) | Overall survival (OS)"],
+["NCT02999087","REACH","Randomized Trial of Avelumab-cetuximab-radiotherapy Versus SOCs in LA SCCHN","2027-12",707,"Groupe Oncologie Radiotherapie Tete et Cou","Progression free survival"],
+["NCT00223145","PCS III","Study on the Role of Hormonal Treatment for Two Dosage Levels of Prostate Radiation Therapy Versus Prostate Radiation Therapy Alone","2026-12-31",600,"Abdenour Nabid","Interval before biochemical failure"],
+["NCT03654053","SACRED","Multi-Center Study of the Effects of Simvastatin on Hepatic Decompensation and Death","2026-12-31",142,"VA Office of Research and Development","Survival free from hepatic decompensation"],
+["NCT01407263","","Trial of Modifications to Radical Prostatectomy","2027-07",3204,"Memorial Sloan Kettering Cancer Center","Patient-reported hernia"],
+["NCT00734877","TT4B","UARK 2013-13, Total Therapy 4B - A Phase III Trial for Low Risk Myeloma","2027-09",382,"University of Arkansas","Progression-free survival rate"],
+["NCT03464305","ASPIRIN","ASPIRIN Trial Belgium","2027-12-31",148,"University Hospital, Antwerp","5 year overall survival"]
+]}
