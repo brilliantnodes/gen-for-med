@@ -25,9 +25,11 @@ Project week: Mon 7 Dec 04:00 to Mon 14 Dec 03:59. Build by Tue 8 Dec; trial run
 | relyvrio | 21:21 | 0x8E9f07236365B4a4D6D15FEaF605AC4468523883 | 0xe9aa16ff...e2d5e7 | 122 | 3 agree, 2 idle | 0 of 1 (+ PHOENIX NOT_ELIGIBLE) | CENTAUR UNCLEAR: safety outcomes registered as primary; prompt now says they are descriptive |
 | relyvrio2 | 21:24 | 0xE737fCe34Da53A273fDb59aC5C3547080d2eDeFf | 0x95febc7d...79068 | 139 | 3 agree, 2 idle | 1 of 1 | CENTAUR MET, but quoted the alpha rule, not the result: new check Q_CRITERION |
 | relyvrio3 | 21:28 | 0x36911074f3498bFe27123C56492B4B86D17891A4 | 0xbb1da5ac...06782df3 | 102 | 3 agree, 2 idle | 0 of 1 | Q_CRITERION caught the same rule quote; prompt now asks for the result sentence |
+| l1f | 21:31 | 0xE0b5681188Aa1B3079508527edEa2433ECB0e654 | 0x3ffe3023...d7ca85f6 | 45 | 3 agree, 2 disagree | 1 of 10 | final prompt; Europe PMC answered nothing to the leader: one retry added |
+| **l1g** | 21:33 | 0x7db5a24af22efa58D5a00897cB211115FC792a63 | 0x4c104ad2...f99d868cb | 32 | 3 agree, 2 idle | 3 of 10 | **final contract**: same 3 NOT_MET as L1e (another leader model), 7 UNCLEAR |
 | relyvrio4 | 21:30 | 0xfCEe14c766938aF12A607D85D100a73A96526872 | 0x6c259392...adbc42b4 | 54 | 3 agree, 2 idle | 1 of 1 | **CENTAUR MET** quoting the NEJM abstract's ALSFRS-R result; **PHOENIX NOT_ELIGIBLE** (registry status still "unknown") |
 
-  L1e verdicts (all with paper quotes, all "did not meet its primary endpoint"): NCT02429427 (REACT, celecoxib, JAMA
+  L1e and L1g verdicts (the same three, all with paper quotes, all "did not meet its primary endpoint"): NCT02429427 (REACT, celecoxib, JAMA
   Oncol 2021), NCT01231906 (Ewing sarcoma VTC, JCO 2021), NCT01806259 (ketorolac, PLoS One 2019). The other 7 posted
   results with no statistical test and no paper was found: UNCLEAR, as the rulebook requires.
 - 21:22 Rulebook v1 and DESIGN.md. 21:26 README, SKILL.md, CLI, site skeleton. Hand-check draft regenerated so that
@@ -35,7 +37,7 @@ Project week: Mon 7 Dec 04:00 to Mon 14 Dec 03:59. Build by Tue 8 Dec; trial run
 
 ## Estimate for the 1,000 (100 batches of 10)
 
-- Time per batch on Studio: 76 to 326 s (median about 130 s). One contract runs its transactions one at a time:
+- Time per batch of 10 on Studio: 32 to 326 s over 8 runs (median about 120 s). One contract runs its transactions one at a time:
   about 4 hours serial (2 to 9), or about 1 to 2.5 hours on 4 contracts in parallel, plus about 20% resends.
 - GEN: Studio charges the fee estimate, 0.1 test GEN per transaction (faucet-funded, free): about 10 to 12 GEN for 100
   batches plus resends. Bradbury was not used: no funded Bradbury key is on disk. A Bradbury showcase needs a funded

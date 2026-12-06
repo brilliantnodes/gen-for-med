@@ -22,7 +22,8 @@ const GFM = {
   },
   card(nct) {
     const s = GFM.sel.get(nct) || {}, v = GFM.ver.get(nct), lab = GFM.label(v);
-    const q = v && v.quote ? `<blockquote>&ldquo;${GFM.esc(v.quote)}&rdquo;<br><span class="meta">${GFM.source(v.segment, v.paper_pmid)}</span></blockquote>` : "";
+    const pre = lab === "UNCLEAR" ? '<span class="meta">Closest evidence the model pointed to (not a verdict):</span><br>' : "";
+    const q = v && v.quote ? `<blockquote>${pre}&ldquo;${GFM.esc(v.quote)}&rdquo;<br><span class="meta">${GFM.source(v.segment, v.paper_pmid)}</span></blockquote>` : "";
     const why = v && v.why ? `<div class="meta">${GFM.esc(v.why)}</div>` : "";
     const code = v && v.code ? `<div class="meta">Code check: <span class="mono">${GFM.esc(v.code)}</span>${v.model_verdict ? ` (the model said ${GFM.esc(v.model_verdict)})` : ""}</div>` : "";
     return `<article class="card"><div class="row"><a class="nct" href="https://clinicaltrials.gov/study/${GFM.esc(nct)}">${GFM.esc(nct)}</a>

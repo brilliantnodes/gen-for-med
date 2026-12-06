@@ -85,6 +85,7 @@ page); the previous ruling is kept.
    - `Q_CONTRADICTS`: NOT_MET quoting a success sentence with no negation;
    - `Q_STOP_REASON`: a STOPPED_* verdict whose quote does not state that reason (futility words for FUTILITY;
      efficacy words and no futility words for EFFICACY; harm words for SAFETY);
+   - `Q_CRITERION`: MET, NOT_MET or MIXED quoting a rule (significance level, sample size, power) with no result in it;
    - `C_REGISTRY_CONFLICT`: MET with design SUPERIORITY while every posted primary p-value is 0.05 or higher.
    The model's own verdict is kept as `model_verdict`, so every downgrade is visible.
 
@@ -164,7 +165,7 @@ hand-checked set, not "what works".
 - A true quote can still sit beside a wrong verdict; the checks narrow this, the hand-check set measures it.
 - Models know famous outcomes and may "agree from memory"; the quote must still be on the fetched page.
 - Coverage: registry results often have no analysis and many papers do not carry the NCT id; such trials end UNCLEAR.
-  In live batch L1e, 3 of 10 academic trials got a verdict (all NOT_MET, all with paper quotes).
+  In live batches L1e and L1g (different leader models), the same 3 of 10 academic trials got a verdict (all NOT_MET, all with paper quotes). Europe PMC sometimes answers nothing (L1b, L1f); it gets one retry.
 - Registry status lags reality: PHOENIX (Relyvrio's phase 3, NCT05021536) still shows status UNKNOWN and no posted
   results, so the code records it NOT_ELIGIBLE until the registry changes or a reopen brings the paper.
 - Europe PMC and ClinicalTrials.gov rate limits; Studio runs one contract's transactions one at a time.

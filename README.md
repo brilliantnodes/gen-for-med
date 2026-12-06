@@ -60,11 +60,15 @@ appeal to have more validators re-judge a transaction.
 - **Selection frozen before any AI run:** 1,000 trials = 886 cancer phase 3 + 114 ALS (every eligible ALS trial),
   chosen by a published rule and hash (`data/selection/`). The plan was 850 + 150; only 114 ALS trials exist under
   the rule.
-- **Contract:** `contracts/gen_for_med.py`; **223 direct-mode tests** (`tests/direct/`), including the traps "met a
+- **Contract:** `contracts/gen_for_med.py`; **226 direct-mode tests** (`tests/direct/`), including the traps "met a
   key secondary endpoint", "positive trend", non-inferiority margins, co-primary MIXED, overall survival never formally
   tested, stopped early for efficacy versus futility, and lying leaders.
-- **Live on GenLayer Studio:** batches of 10 real trials ruled by consensus in 1-6 minutes each
-  (`examples/live-*.json`, `PROGRESS.md`). The validators fetched ClinicalTrials.gov and Europe PMC themselves.
+- **Live on GenLayer Studio:** batches of 10 real trials ruled by consensus in 0.5-6 minutes each
+  (`examples/live-*.json`, `PROGRESS.md`). The validators fetched ClinicalTrials.gov and Europe PMC themselves. On the
+  final contract, the first pre-registered batch gave 3 verdicts (all "did not meet its primary endpoint", each with a
+  paper quote) and 7 UNCLEAR (results posted with no statistical test and no paper found). The Relyvrio showcase:
+  CENTAUR MET (quote from the NEJM abstract, P = 0.03); PHOENIX recorded NOT_ELIGIBLE because the registry still
+  says "unknown".
 - **Hand-check set:** 60 trials drafted (`eval/handcheck-draft-v1.csv`); blind labelling is the next step.
 
 ## Why GenLayer
