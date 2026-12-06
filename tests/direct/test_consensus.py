@@ -23,7 +23,7 @@ def test_honest_leader_accepted(env):
 
 def test_validator_quoting_differently_same_verdict_accepts(env):
     first(env)
-    serve(env, TWO, answer=model(ans(1, segment="R.result.1.values", quote="Exampletinib: 18.2; Placebo: 14.1"), ans(2, verdict="NOT_MET", quote="p-value 0.40")))
+    serve(env, TWO, answer=model(ans(1, segment="R.result.1.analysis.1.estimate", quote="Hazard Ratio (HR) 0.71"), ans(2, verdict="NOT_MET", quote="p-value 0.40")))
     assert env.vm.run_validator() is True
 
 

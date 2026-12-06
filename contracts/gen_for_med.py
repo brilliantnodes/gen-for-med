@@ -280,38 +280,42 @@ def eligibility(f: dict) -> str:
 # results are rendered by code into fixed sentences. A quote must lie inside one segment.
 
 
-def _analysis_text(a: dict) -> str:
-    bits = []
+def _analysis_parts(a: dict) -> list:
+    """One analysis -> short segments [(suffix, text)]: the p-value alone, the estimate, the method, the comments.
+    Short segments are easy to copy exactly (live batch L1b: models merged long rendered lines)."""
+    out = []
     if a.get("pValue") not in (None, ""):
-        bits.append("p-value " + cut(a.get("pValue"), 20))
-    if a.get("statisticalMethod"):
-        bits.append("method " + cut(a.get("statisticalMethod"), 60))
-    if a.get("nonInferiorityType"):
-        bits.append("hypothesis " + cut(a.get("nonInferiorityType"), 40))
+        out.append(("", "p-value " + cut(a.get("pValue"), 20)))
     if a.get("paramType") and a.get("paramValue") not in (None, ""):
         ci = ""
         if a.get("ciLowerLimit") not in (None, "") and a.get("ciUpperLimit") not in (None, ""):
             ci = f" ({cut(a.get('ciPctValue'), 6) or '95'}% CI {cut(a.get('ciLowerLimit'), 16)} to {cut(a.get('ciUpperLimit'), 16)})"
-        bits.append(cut(a.get("paramType"), 60) + " " + cut(a.get("paramValue"), 16) + ci)
-    for k in ("pValueComment", "groupDescription", "nonInferiorityComment", "estimateComment"):
-        if a.get(k):
-            bits.append(cut(a.get(k), 400))
-    return "; ".join(bits)[:SEGMENT_CHARS]
+        out.append((".estimate", cut(a.get("paramType"), 60) + " " + cut(a.get("paramValue"), 16) + ci))
+    meth = []
+    if a.get("statisticalMethod"):
+        meth.append("method " + cut(a.get("statisticalMethod"), 60))
+    if a.get("nonInferiorityType"):
+        meth.append("hypothesis " + cut(a.get("nonInferiorityType"), 40))
+    if meth:
+        out.append((".method", "; ".join(meth)))
+    com = [cut(a.get(k), 400) for k in ("pValueComment", "groupDescription", "nonInferiorityComment", "estimateComment") if a.get(k)]
+    if com:
+        out.append((".comment", " ".join(com)[:SEGMENT_CHARS]))
+    return out
 
 
-def _measure_values(m: dict) -> str:
-    groups = {g.get("id"): cut(g.get("title"), 60) for g in (m.get("groups") or []) if isinstance(g, dict)}
+def _measure_values(m: dict) -> list:
+    groups = {g.get("id"): cut(g.get("title"), 80) for g in (m.get("groups") or []) if isinstance(g, dict)}
+    unit = cut(m.get("unitOfMeasure"), 40)
     out = []
     for c in (m.get("classes") or [])[:1]:
         for cat in (c.get("categories") or [])[:1]:
             for x in (cat.get("measurements") or [])[:MAX_GROUPS]:
-                v = cut(x.get("value"), 16)
                 rng = ""
                 if x.get("lowerLimit") not in (None, "") and x.get("upperLimit") not in (None, ""):
                     rng = f" ({cut(x.get('lowerLimit'), 16)} to {cut(x.get('upperLimit'), 16)})"
-                out.append(f"{groups.get(x.get('groupId'), '?')}: {v}{rng}")
-    unit = cut(m.get("unitOfMeasure"), 40)
-    return ("; ".join(out) + (f" [{unit}]" if unit and out else ""))[:SEGMENT_CHARS]
+                out.append(f"{groups.get(x.get('groupId'), '?')}: {cut(x.get('value'), 16)}{rng}" + (f" {unit}" if unit else ""))
+    return out
 
 
 def segments_of(study: dict, paper) -> list:
@@ -337,13 +341,11 @@ def segments_of(study: dict, paper) -> list:
         if m.get("description"):
             head += ". " + cut(m.get("description"), 500)
         segs.append((f"R.result.{i + 1}", "PRIMARY_RESULT", head[:SEGMENT_CHARS]))
-        vals = _measure_values(m)
-        if vals:
-            segs.append((f"R.result.{i + 1}.values", "PRIMARY_RESULT", vals))
+        for g, v in enumerate(_measure_values(m)):
+            segs.append((f"R.result.{i + 1}.value.{g + 1}", "PRIMARY_RESULT", v))
         for k, a in enumerate((m.get("analyses") or [])[:MAX_ANALYSES]):
-            t = _analysis_text(a)
-            if t:
-                segs.append((f"R.result.{i + 1}.analysis.{k + 1}", "PRIMARY_RESULT", t))
+            for suffix, t in _analysis_parts(a):
+                segs.append((f"R.result.{i + 1}.analysis.{k + 1}{suffix}", "PRIMARY_RESULT", t))
     if isinstance(paper, dict) and paper.get("pmid"):
         segs.append((f"P{paper['pmid']}.title", "PAPER_TITLE", cut(paper.get("title"), 400)))
         if paper.get("abstract"):
@@ -379,6 +381,18 @@ STOP_WORDS = {"STOPPED_FUTILITY": r"futil|unlikely to (meet|achieve|show|demonst
               "STOPPED_EFFICACY": r"efficac|benefit|superior|positive|overwhelming|met (its|the) primary|primary (end ?point|outcome) (was )?met",
               "STOPPED_SAFETY": r"safety|toxicit|adverse|death|harm|risk|tolerab"}
 EFFICACY_DENIAL = r"futil|lack of (efficacy|benefit)|no (efficacy|benefit)|unlikely|insufficient"
+
+
+def tokens(s: str) -> list:
+    """Word and number tokens of folded text; punctuation and spacing never decide whether a quote is on the page."""
+    return re.findall(r"[a-z0-9]+(?:\.[0-9]+)?", fold(s))
+
+
+def on_segment(quote: str, text: str) -> bool:
+    q, t = tokens(quote), tokens(text)
+    if not q or len(q) > len(t):
+        return False
+    return (" " + " ".join(q) + " ") in (" " + " ".join(t) + " ")
 
 
 def words(s: str) -> set:
@@ -423,7 +437,7 @@ def check_trial(ans, segs: list, facts: dict) -> dict:
         out["code"] = "Q_SHORT"
         return out
     seg = next((s for s in segs if s[0] == sid), None)
-    if seg is None or qf not in fold(seg[2]):
+    if seg is None or not on_segment(qf, seg[2]):
         out["code"] = "Q_NOT_ON_PAGE"
         return out
     kind = seg[1]
@@ -487,8 +501,9 @@ def epmc_pmid_url(pmids: list) -> str:
     return f"{EPMC}?query={q_enc(q)}&resultType=core&format=json&pageSize=25"
 
 
-def epmc_nct_url(nct: str) -> str:
-    return f"{EPMC}?query={q_enc(chr(34) + nct + chr(34))}&resultType=core&format=json&pageSize=25"
+def epmc_nct_url(ncts: list) -> str:
+    q = " OR ".join('"' + n + '"' for n in ncts)
+    return f"{EPMC}?query={q_enc(q)}&resultType=core&format=json&pageSize=25"
 
 
 def _journal(rec: dict) -> str:
@@ -539,7 +554,9 @@ def pick_papers(facts_by_nct: dict, by_pmid: list, by_nct: dict) -> dict:
         if chosen is None:
             cands = [r for r in (by_nct or {}).get(nct, []) if isinstance(r, dict) and str(r.get("pmid") or "").isdigit()]
             cands = [(paper_tier(r, nct), r) for r in cands]
-            cands = [(t, r) for t, r in cands if t < 9]
+            # a paper indexed as a trial but not naming this NCT id is only credited when the search was for this trial alone
+            alone = len([k for k, ff in facts_by_nct.items() if not ff.get("result_pmids")]) == 1
+            cands = [(t, r) for t, r in cands if t == 0 or (t == 1 and alone)]
             cands.sort(key=lambda tr: (tr[0], -(tr[1].get("citedByCount") if isinstance(tr[1].get("citedByCount"), int) else 0),
                                        str(tr[1].get("pubYear") or "9999"), int(tr[1]["pmid"])))
             chosen = cands[0][1] if cands else None
@@ -569,7 +586,8 @@ Rules (from the Gen for Med rulebook):
 - STOPPED_EFFICACY / STOPPED_FUTILITY / STOPPED_SAFETY: stopped early because an interim analysis showed efficacy / showed the primary endpoint was unlikely to be met / showed harm. STOPPED_OTHER: stopped early for another reason (slow accrual, business, funding) before the primary endpoint could be judged.
 - UNCLEAR: the evidence shown does not let you decide. Prefer UNCLEAR to a guess.
 - design: SUPERIORITY, NON_INFERIORITY (equivalence counts here), SINGLE_ARM or OTHER.
-- segment: the id in square brackets of ONE segment; quote: words copied exactly from that segment (12 to 300 characters) that state the primary result, or the reason the trial stopped. Never quote a secondary endpoint for MET.
+- segment: the id in square brackets of ONE segment; quote: a short span copied word for word from that segment (12 to 300 characters; do not join, reorder or skip words) that states the primary result, or the reason the trial stopped. Never quote a secondary endpoint for MET.
+- Group medians or percentages alone, with no test, confidence interval or prespecified criterion, do not show that an endpoint was met: say UNCLEAR unless other evidence decides it.
 - why: one plain sentence (max 200 characters). Say "did not meet its primary endpoint", never "failed drug".
 
 Answer with JSON only: {{"trials": [{{"nct": "NCT...", "verdict": "...", "design": "...", "segment": "...", "quote": "...", "why": "..."}}]}} with one entry per trial, in the order shown.
@@ -765,9 +783,10 @@ def fetch_batch(ncts: list, extra_url: str = "") -> dict:
     if pmids:
         j = _json(epmc_pmid_url(pmids[:25]))
         by_pmid = _g(j, "resultList", "result", default=[]) or []
-    for n in no_pmid:  # one search per trial, so a paper is never credited to the wrong trial of the batch
-        j = _json(epmc_nct_url(n))
-        by_nct[n] = _g(j, "resultList", "result", default=[]) or []
+    if no_pmid:  # one search for the whole batch (live batch L1b: one search per trial overloaded Europe PMC)
+        j = _json(epmc_nct_url(no_pmid))
+        found = _g(j, "resultList", "result", default=[]) or []
+        by_nct = {n: found for n in no_pmid}
     papers = pick_papers(readable, by_pmid, by_nct)
     extra = ""
     if extra_url:

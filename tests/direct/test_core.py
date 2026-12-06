@@ -136,18 +136,28 @@ def test_segments_ids_and_kinds(C):
     s = segs(C, paper_rec=paper(), status="TERMINATED", why_stopped="Stopped for futility at the interim analysis.")
     ids = {sid: k for sid, k, _t in s}
     assert ids["R.why_stopped"] == "STOP" and ids["R.primary.1"] == "PRIMARY_REGISTERED" and ids["R.result.1"] == "PRIMARY_RESULT"
-    assert ids["R.result.1.analysis.1"] == "PRIMARY_RESULT" and ids["R.result.1.values"] == "PRIMARY_RESULT"
+    assert ids["R.result.1.analysis.1"] == "PRIMARY_RESULT" and ids["R.result.1.value.1"] == "PRIMARY_RESULT"
     assert ids["P31000001.abstract"] == "PAPER" and ids["P31000001.title"] == "PAPER_TITLE"
 
 
 def test_analysis_rendering(C):
-    t = dict((sid, txt) for sid, _k, txt in segs(C))["R.result.1.analysis.1"]
-    assert t.startswith("p-value 0.003; method Log Rank; hypothesis SUPERIORITY; Hazard Ratio (HR) 0.71 (95% CI 0.58 to 0.86)")
+    t = dict((sid, txt) for sid, _k, txt in segs(C))
+    assert t["R.result.1.analysis.1"] == "p-value 0.003"
+    assert t["R.result.1.analysis.1.estimate"] == "Hazard Ratio (HR) 0.71 (95% CI 0.58 to 0.86)"
+    assert t["R.result.1.analysis.1.method"] == "method Log Rank; hypothesis SUPERIORITY"
+    assert "R.result.1.analysis.1.comment" not in t
 
 
 def test_values_rendering(C):
-    t = dict((sid, txt) for sid, _k, txt in segs(C))["R.result.1.values"]
-    assert t == "Exampletinib: 18.2; Placebo: 14.1 [months]"
+    t = dict((sid, txt) for sid, _k, txt in segs(C))
+    assert (t["R.result.1.value.1"], t["R.result.1.value.2"]) == ("Exampletinib: 18.2 months", "Placebo: 14.1 months")
+
+
+def test_quote_match_ignores_punctuation_not_words(C):
+    assert C.on_segment("Hazard Ratio HR 0.71, 95% CI 0.58-0.86", "Hazard Ratio (HR) 0.71 (95% CI 0.58 to 0.86)") is False
+    assert C.on_segment("Hazard Ratio HR 0.71 95% CI 0.58", "Hazard Ratio (HR) 0.71 (95% CI 0.58 to 0.86)") is True
+    assert C.on_segment("ratio (HR) 0.7", "Hazard Ratio (HR) 0.71") is False
+    assert C.on_segment("", "x") is False
 
 
 def test_abstract_tags_stripped_and_cut(C):
@@ -248,9 +258,10 @@ def test_trap_hierarchical_os_not_tested_is_not_met(C):
 def test_trap_non_inferiority_met_despite_superiority_p(C):
     res = [result(title="Disease-free survival", analyses=[analysis(p="0.40", hyp="NON_INFERIORITY", nonInferiorityComment="Margin HR 1.25; upper CI bound 1.10 below margin.")])]
     kw = dict(results=res, primaries=(("Disease-free survival", "Non-inferiority margin HR 1.25"),), official_title="A Non-Inferiority Trial of 3 vs 6 Months")
-    r = chk(C, ans(design="NON_INFERIORITY", quote="upper CI bound 1.10 below margin"), **kw)
+    seg = "R.result.1.analysis.1.comment"
+    r = chk(C, ans(design="NON_INFERIORITY", segment=seg, quote="upper CI bound 1.10 below margin"), **kw)
     assert (r["verdict"], r["design"]) == ("MET", "NON_INFERIORITY")
-    r = chk(C, ans(design="SUPERIORITY", quote="upper CI bound 1.10 below margin"), **kw)
+    r = chk(C, ans(design="SUPERIORITY", segment=seg, quote="upper CI bound 1.10 below margin"), **kw)
     assert r["code"] == "C_REGISTRY_CONFLICT"
 
 
@@ -372,6 +383,12 @@ def test_pick_indexed_trial_paper_when_none_names_the_number(C):
     assert C.pick_papers({nct(1): F(C)}, [], {nct(1): recs})[nct(1)]["pmid"] == "31000002"
 
 
+def test_indexed_but_unnamed_paper_not_credited_in_a_shared_search(C):
+    recs = [rct("31000002", cited=20)]
+    out = C.pick_papers({nct(1): F(C), nct(2): F(C, n=2)}, [], {nct(1): recs, nct(2): recs})
+    assert out == {}
+
+
 def test_pick_naming_beats_indexed(C):
     recs = [rct("31000002", cited=999), paper("31000005", cited=1)]
     assert C.pick_papers({nct(1): F(C)}, [], {nct(1): recs})[nct(1)]["pmid"] == "31000005"
@@ -402,7 +419,7 @@ def test_journal_from_journal_info(C):
 
 def test_urls_are_encoded(C):
     assert C.epmc_pmid_url(["1", "2"]).startswith(C.EPMC + "?query=%28EXT_ID%3A1%20OR%20EXT_ID%3A2%29%20AND%20SRC%3AMED&resultType=core")
-    assert C.epmc_nct_url(nct(1)).startswith(C.EPMC + "?query=%22NCT09000001%22&")
+    assert C.epmc_nct_url([nct(1)]).startswith(C.EPMC + "?query=%22NCT09000001%22&")
     u = C.ctgov_url([nct(1), nct(2)])
     assert u.startswith("https://clinicaltrials.gov/api/v2/studies?format=json&pageSize=2&filter.ids=NCT09000001,NCT09000002&fields=NCTId,")
 
