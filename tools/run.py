@@ -76,10 +76,10 @@ class State:
             tmp.replace(self.path)
 
 
-def finish(role, tx):
+def finish(role, tx, seconds=WAIT):
     c, _a = S.ACCTS[role]
     try:
-        return S.result(S.wait(c, tx, seconds=WAIT))
+        return S.result(S.wait(c, tx, seconds=seconds))
     except RuntimeError:
         return {"status": "STUDIO_STALL", "execution": None, "result": None, "votes": {}}
 
@@ -94,6 +94,28 @@ def record(st, b, att, res, t0):
     b["done"] = ok
     st.save()
     return r
+
+
+def model_failed(r) -> bool:
+    """Every trial the validators were asked about came back S_MISSING: the leader's model call failed, and the
+    contract recorded abstentions (consensus accepts a leader's UNCLEAR). Such a batch is redone on a fresh contract."""
+    if not isinstance(r, dict) or r.get("batch") != "OK":
+        return False
+    ruled = [t for t in r["trials"] if t.get("state") == "RULED"]
+    return bool(ruled) and all(t.get("code") == "S_MISSING" for t in ruled)
+
+
+def add_redos(st):
+    have = {(b.get("redo_of"), b.get("gen", 0)) for b in st.d["batches"]}
+    for b in list(st.d["batches"]):
+        if not b["done"] or b.get("gen", 0) >= 2 or not b["attempts"]:
+            continue
+        if model_failed(b["attempts"][-1].get("result")) and (b["i"], b.get("gen", 0) + 1) not in have:
+            ruled = [t["nct"] for t in b["attempts"][-1]["result"]["trials"] if t.get("state") == "RULED"]
+            for k in range(0, len(ruled), 2):  # smaller redo batches: a failed model call is often a too-long prompt
+                st.d["batches"].append({"i": len(st.d["batches"]), "lane": b["lane"], "ncts": ruled[k:k + 2], "done": False, "attempts": [],
+                                        "gen": b.get("gen", 0) + 1, "redo_of": b["i"]})
+    st.save()
 
 
 def judged_elsewhere(tags) -> dict:
@@ -138,15 +160,16 @@ def lane_worker(st, tag, lane, deadline):
         if deploy_lane(st, role, info, lane) is None:
             return
     c, a = S.ACCTS[role]
-    for b in st.d["batches"]:
+    order = lambda b: (b.get("redo_of", b["i"]), b.get("gen", 0), b["i"])  # a redo runs right after the batch it redoes
+    for b in sorted(list(st.d["batches"]), key=order):
         if b["lane"] != lane or b["done"]:
             continue
         if b["attempts"] and b["attempts"][-1]["status"] == "SENT":  # a chunk ended while this was waiting: poll, never resend
             att = b["attempts"][-1]
             sent = calendar.timegm(time.strptime(att["sent"], "%Y-%m-%d %H:%M:%S"))
             t0 = time.time()
-            res = finish(role, att["tx"])  # slow is not stalled: wait for the receipt
-            if res["status"] == "STUDIO_STALL" and time.time() - sent < 2700:
+            res = finish(role, att["tx"], 240 if time.time() - sent < 2400 else 20)  # slow is not stalled: wait a while
+            if res["status"] == "STUDIO_STALL" and time.time() - sent < 2400:
                 log(f"[lane {lane} batch {b['i']}] still running after {round(time.time() - sent)} s; next chunk polls again")
                 continue
             record(st, b, att, res, t0)
@@ -167,7 +190,19 @@ def lane_worker(st, tag, lane, deadline):
         if todo != b["ncts"]:
             b["skipped_judged_elsewhere"] = sorted(set(b["ncts"]) - set(todo))
             b["ncts"] = todo
-        addr = info["contract"]
+        gen = b.get("gen", 0)
+        if gen == 0:
+            addr = info["contract"]
+        else:  # a redo goes to this lane's redo contract of that generation (the first contract already holds the abstentions)
+            redo = info.setdefault("redo", {})
+            if str(gen) not in redo:
+                tx, raddr, rr = S._backoff(lambda: S.deploy(role, CODE.read_text(), []), "deploy")
+                if rr.get("execution") != "SUCCESS":
+                    continue
+                redo[str(gen)] = {"contract": raddr, "deploy_tx": tx, "deployed": utc()}
+                st.save()
+                log(f"[lane {lane}] redo contract gen {gen} {raddr}")
+            addr = redo[str(gen)]["contract"]
         args = [",".join(b["ncts"])]
         t0 = time.time()
         fees = S._backoff(lambda: S._fees(c, a, addr, "submit", args, 0), "fee estimate")
@@ -176,6 +211,8 @@ def lane_worker(st, tag, lane, deadline):
         b["attempts"].append(att)
         st.save()
         r = record(st, b, att, finish(role, tx), t0)
+        if model_failed(r):
+            add_redos(st)
         verdicts = [t.get("verdict") or t.get("state") for t in (r or {}).get("trials", [])] if isinstance(r, dict) else str(r)[:80]
         log(f"[lane {lane} batch {b['i']}] {att['status']} {att['execution']} {att['seconds']}s {verdicts}")
         if att["status"] == "STUDIO_STALL":
@@ -201,6 +238,7 @@ def main():
             b["lane"] = k % lanes
         st.save()
     lanes = len(st.d["lanes"])
+    add_redos(st)
     deadline = time.time() + minutes * 60
     th = [threading.Thread(target=lane_worker, args=(st, tag, x, deadline)) for x in range(lanes)]
     for t in th:

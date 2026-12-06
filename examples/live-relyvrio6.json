@@ -1,0 +1,87 @@
+{
+ "kind": "live",
+ "tag": "relyvrio6",
+ "network": "studionet",
+ "code_sha256": "a8004fcdc16b5ddbb3c696b540175ef57fed689f84f7bfe886196f6f520458e2",
+ "rows": [
+  {
+   "step": "deploy",
+   "contract": "0x4cE846197580169a3f571A4fe7C6D2c7cB7de1Ae",
+   "tx": "0x931013bdce4e911621a0bfccf1b6e9c8b30357077987e4dd128b5d1774fb9840",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "seconds": 33,
+   "spent_gen": 0.10000000000001036,
+   "at": "2026-12-06 18:51:44"
+  },
+  {
+   "step": "submit",
+   "attempt": 1,
+   "contract": "0x4cE846197580169a3f571A4fe7C6D2c7cB7de1Ae",
+   "tx": "0x9fdd0a85683fe8be639894af51b47ee5b3cef5f39c8e97e14b797cd14bdf109f",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "seconds": 820,
+   "spent_wei": 78628000000823,
+   "spent_gen": 7.8628000000823e-05,
+   "fee_value_wei": 100000000000010352,
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "idle": 2
+   },
+   "ncts": [
+    "NCT03127514",
+    "NCT05021536"
+   ],
+   "result": {
+    "batch": "OK",
+    "trials": [
+     {
+      "code": "",
+      "design": "SUPERIORITY",
+      "nct": "NCT03127514",
+      "quote": "p-value 0.03",
+      "ruling": 0,
+      "segment": "R.result.1.analysis.1",
+      "state": "RULED",
+      "verdict": "MET"
+     },
+     {
+      "code": "M_UNCLEAR",
+      "design": "SUPERIORITY",
+      "nct": "NCT05021536",
+      "quote": "Amyotrophic Lateral Sclerosis Functional Rating Scale-Revised (ALSFRS-R) Slope Change.",
+      "ruling": 1,
+      "segment": "R.primary.1",
+      "state": "RULED",
+      "verdict": "UNCLEAR"
+     }
+    ]
+   },
+   "at": "2026-12-06 19:05:25"
+  }
+ ],
+ "started": "2026-12-06 18:51:10",
+ "contract": "0x4cE846197580169a3f571A4fe7C6D2c7cB7de1Ae",
+ "totals": {
+  "batches": 1,
+  "forecasts": 0,
+  "rulings": 2,
+  "states": {
+   "RULED": 2
+  },
+  "trials": 2,
+  "verdicts": {
+   "MET": 1,
+   "UNCLEAR": 1
+  }
+ },
+ "finished": "2026-12-06 19:05:26"
+}

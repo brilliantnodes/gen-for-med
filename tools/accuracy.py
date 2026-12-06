@@ -78,7 +78,7 @@ def score(name, rows, get):
 
 
 def main():
-    tags = (sys.argv[1] if len(sys.argv) > 1 else "full-v2,full-v2s5").split(",")
+    tags = (sys.argv[1] if len(sys.argv) > 1 else "full-v21").split(",")
     tag = ",".join(tags)
     hand = list(csv.DictReader(open(ROOT / "eval" / "handcheck-final-v1.csv")))
     strata = {r["nct"]: r["stratum"] for r in csv.DictReader(open(ROOT / "eval" / "handcheck-draft-v1.csv"))}
@@ -93,7 +93,7 @@ def main():
                      "naive": sel[n]["naive"], "naive_p": sel[n]["p"]})
     missing = [r["nct"] for r in rows if r["validators"] == "MISSING"]
     res = {"run": tag, "contract_code_sha256": code_sha, "n": len(rows), "missing_from_run": missing,
-           "validators": score("validators (contract v2)", [r for r in rows if r["validators"] != "MISSING"], lambda r: r["validators"]),
+           "validators": score("validators (contract v2.1)", [r for r in rows if r["validators"] != "MISSING"], lambda r: r["validators"]),
            "plain_rule": score("plain p<0.05 rule", rows, lambda r: r["naive"]),
            "plain_rule_same_trials": score("plain p<0.05 rule", [r for r in rows if r["validators"] != "MISSING"], lambda r: r["naive"]),
            "design_agreement": ratio(sum(r["validators_design"] == r["hand_design"] for r in rows if r["validators"] not in ("MISSING", "UNCLEAR", "NO_EVIDENCE", "NOT_ELIGIBLE")),
@@ -125,7 +125,7 @@ def pct(x):
 def write_md(res):
     v, p = res["validators"], res["plain_rule_same_trials"]
     L = ["# Accuracy against the hand-checked set (v1)", "",
-         f"Run `{res['run']}`, contract code sha256 `{res['contract_code_sha256'][:16]}` (version v2, rulebook v2). Hand labels frozen in commit "
+         f"Run `{res['run']}`, contract code sha256 `{res['contract_code_sha256'][:16]}` (version v2.1, rulebook v2). Hand labels frozen in commit "
          "4b4c47b before this comparison. 60 trials drawn to over-sample hard cases, so these numbers are for hard cases, not for an average trial. "
          "We are not clinicians.", ""]
     if res["missing_from_run"]:

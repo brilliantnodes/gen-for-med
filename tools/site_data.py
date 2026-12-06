@@ -50,7 +50,8 @@ def verdicts(run_tags, live_tags):
     for tag in run_tags:  # checkpointed runs (tools/run.py): every lane contract, retired ones first
         rec = json.loads((ROOT / "examples" / f"run-{tag}.json").read_text())
         for lane in rec["lanes"].values():
-            for c in [x["contract"] for x in lane.get("retired", [])] + ([lane["contract"]] if lane.get("contract") else []):
+            redo = [lane["redo"][g]["contract"] for g in sorted(lane.get("redo", {}))]
+            for c in [x["contract"] for x in lane.get("retired", [])] + ([lane["contract"]] if lane.get("contract") else []) + redo:
                 rows.update(rows_of_contract(c, tag, rec["code_sha256"], sel))
                 last = (tag, c, rec["code_sha256"])
     for tag in live_tags:  # showcase runs (tools/live.py): full rulings with the model's one-line reason

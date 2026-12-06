@@ -28,9 +28,11 @@ biomarker words, the plain p < 0.05 rule) is computed by code from the registry 
 
 | verdicts (validators) | designs (validators) | states (code, no model) |
 |---|---|---|
-| MET, NOT_MET, MIXED, STOPPED_EFFICACY, STOPPED_FUTILITY, STOPPED_SAFETY, STOPPED_OTHER, UNCLEAR | SUPERIORITY, NON_INFERIORITY (equivalence too), SINGLE_ARM, OTHER | RULED (read by validators), NO_EVIDENCE (completed, no posted results, no paper), NOT_ELIGIBLE (not interventional, or not completed/terminated), NOT_FOUND |
+| MET, NOT_MET, MIXED, STOPPED_EFFICACY, STOPPED_FUTILITY, STOPPED_SAFETY, STOPPED_OTHER, UNCLEAR | SUPERIORITY, NON_INFERIORITY (equivalence too), SINGLE_ARM, OTHER | RULED (read by validators), NO_EVIDENCE (no posted results, no paper, no stop reason), NOT_ELIGIBLE (not interventional; or not completed/terminated, except a registry status that lapsed to "unknown" or "active, not recruiting" after the trial's own primary completion month), NOT_FOUND |
 
-Definitions are in `docs/rulebook.md`; the prompt carries a short form.
+Definitions are in `docs/rulebook.md` (v1) and `docs/rulebook-v2.md` (v2 adds 14 rules written after the two blind
+labelling passes); the prompt of contract v2 and later carries a short form of v2. Every ruling stores the contract
+version (`version` view). Earlier versions are in `contracts/archive/`.
 
 ## 3. Interface
 
@@ -57,11 +59,16 @@ page); the previous ruling is kept.
 
 ## 4. What each node does (the non-deterministic half)
 
-1. **Fetch** (at most 3 requests per node per batch): one ClinicalTrials.gov request for the whole batch
-   (`/api/v2/studies?filter.ids=...&fields=...`); one Europe PMC request for every registry-linked paper (RESULT and
-   DERIVED PubMed ids); one Europe PMC search for the NCT ids of trials with no linked paper. Papers are chosen by a
-   fixed order (rulebook section 1; `pick_papers`). A shared search never credits a paper that does not name the NCT
-   id, so a paper cannot land on the wrong trial of the batch.
+1. **Fetch** (v2.1): one ClinicalTrials.gov request for the whole batch (`/api/v2/studies?filter.ids=...&fields=...`);
+   one Europe PMC request for every registry-linked paper (RESULT and DERIVED PubMed ids); one Europe PMC search per
+   trial that has no posted primary p-value or no linked paper (a search for that NCT id alone, so the hit is
+   attributable: Europe PMC matches the id in abstracts, full texts and metadata); and, for at most 3 trials per batch
+   with no posted primary p-value, the open-access full text (`/{PMCID}/fullTextXML`), cut by code to at most 3
+   Results paragraphs that speak of the primary outcome. Each trial gets at most 2 papers: the registry-linked one
+   (a RESULT link that names only other NCT ids is skipped as a wrong link, rulebook v2 (l)) and the best paper from
+   its own search (naming the NCT id first, then papers indexed as clinical trials; never reviews, meta-analyses,
+   letters or protocols). Europe PMC calls get a second try. Batches of 5 trials in the full run (10 was too heavy
+   for Studio's validators once full texts were added).
 2. **Facts** (code): `facts_of(study)`, section 7.
 3. **Evidence segments** (code): the record is cut into short numbered segments: title, status, design, why stopped,
    each registered primary outcome, each posted primary result (title, each group's value, and for each analysis: the
@@ -86,6 +93,13 @@ page); the previous ruling is kept.
    - `Q_STOP_REASON`: a STOPPED_* verdict whose quote does not state that reason (futility words for FUTILITY;
      efficacy words and no futility words for EFFICACY; harm words for SAFETY);
    - `Q_CRITERION`: MET, NOT_MET or MIXED quoting a rule (significance level, sample size, power) with no result in it;
+   - rulebook v2 checks: `Q_STOP_REASON` also when a futility or efficacy stop is credited to another trial's result
+     (that is STOPPED_OTHER), when NOT_MET quotes a closure at a futility look (STOPPED_FUTILITY), when MET quotes a
+     stop or unblinding at an efficacy boundary (STOPPED_EFFICACY), and when STOPPED_OTHER quotes a data-driven reason
+     (futility words, or "interim / clinical data" with no finding, which is UNCLEAR); `Q_SECONDARY` for nominal,
+     descriptive or exploratory estimates; `Q_SAFETY_ONLY` when every registered primary is a safety outcome and no
+     margin is used; `Q_NO_THRESHOLD` for a single-arm verdict when no prespecified rate is stated anywhere in the
+     primary-outcome or paper segments. A stop reason may sit in the clause next to the quote (within 220 characters);
    - `C_REGISTRY_CONFLICT`: MET with design SUPERIORITY while every posted primary p-value is 0.05 or higher.
    The model's own verdict is kept as `model_verdict`, so every downgrade is visible.
 

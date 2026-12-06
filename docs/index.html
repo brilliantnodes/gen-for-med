@@ -12,7 +12,10 @@
 <p class="hint">1,000 trials in the frozen selection (886 cancer phase 3, 114 ALS). Trials not yet read by validators show as PENDING.</p>
 <div class="stats" id="stats"></div>
 <div id="out" class="cards"></div>
-<h2>Read by validators so far</h2>
+<h2>Example: Relyvrio (AMX0035) in ALS</h2>
+<p class="lede" style="font-size:16px">The phase 2 trial CENTAUR (137 patients) led to US approval in September 2022. The phase 3 trial PHOENIX (664 patients) did not meet its primary endpoint according to the company's March 2024 announcement and news reports, and the drug was withdrawn on 4 April 2024 (<a href="https://www.neurologylive.com/view/amylyx-pharmaceuticals-discontinues-amx0035-after-failing-primary-end-point-phase-3-phoenix-trial">NeurologyLive</a>). By 6 Dec 2026 we found no peer-reviewed PHOENIX results paper and no posted registry results, and the registry still lists its status as "unknown". Gen for Med accepts only the registry, papers and regulator pages, so its record for PHOENIX says UNCLEAR, not NOT_MET. Anyone can reopen it when results are posted.</p>
+<div id="rely" class="cards"></div>
+<h2>Verdicts so far (first 60 shown; search for any trial)</h2>
 <div id="ruled" class="cards"></div></div></main><footer><div class="wrap">Gen for Med by Brilliant Nodes, a GenLayer project. Code MIT, data CC BY 4.0. Registry data from ClinicalTrials.gov (U.S. National Library of Medicine); papers via Europe PMC. Research record, not medical advice. No money, no token, no trading.
 <a href="https://github.com/brilliantnodes/gen-for-med">Source</a></div></footer>
 <script src="assets/site.js"></script>
@@ -23,7 +26,8 @@ GFM.load().then(() => {
     [GFM.sel.size, "trials in the frozen selection"], [v.length, "read by validators"],
     [n((r) => r.state === "RULED" && r.verdict !== "UNCLEAR"), "with a verdict"],
     [GFM.meta.selection.void_count, "where the plain p<0.05 rule gives no answer"]].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
-  document.getElementById("ruled").innerHTML = v.map((r) => GFM.card(r.nct)).join("");
+  document.getElementById("rely").innerHTML = GFM.card("NCT03127514") + GFM.card("NCT05021536");
+  document.getElementById("ruled").innerHTML = v.filter((r) => !r.showcase && r.state === "RULED" && r.verdict !== "UNCLEAR").slice(0, 60).map((r) => GFM.card(r.nct)).join("");
   const show = (id) => { id = id.trim().toUpperCase(); document.getElementById("out").innerHTML = /^NCT\d{8}$/.test(id) ? GFM.card(id) : '<p class="hint">Type an NCT number: NCT followed by 8 digits.</p>'; };
   document.getElementById("f").addEventListener("submit", (e) => { e.preventDefault(); show(document.getElementById("q").value); history.replaceState(null, "", "#" + document.getElementById("q").value.trim()); });
   if (location.hash.length > 1) { document.getElementById("q").value = location.hash.slice(1); show(location.hash.slice(1)); }

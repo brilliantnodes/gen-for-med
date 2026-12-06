@@ -35,6 +35,25 @@ Project week: Mon 7 Dec 04:00 to Mon 14 Dec 03:59. Build by Tue 8 Dec; trial run
 - 21:22 Rulebook v1 and DESIGN.md. 21:26 README, SKILL.md, CLI, site skeleton. Hand-check draft regenerated so that
   no trial any validator has read is in it (12 such trials excluded; strata unchanged).
 
+- 21:36-22:06 Coverage work (coordinator's request): a second paper from each trial's own Europe PMC search,
+  open-access full-text Results paragraphs, single-arm threshold rule, per-protocol/subgroup trap, lapsed registry
+  status read after the trial's own completion month. Checkpointed runner `tools/run.py` (several contracts in
+  parallel, resumable in short chunks, every tx hash recorded in `examples/run-<tag>.json`).
+- Coverage pilot (pre-registered: first 30 trials in hash order outside the hand-check set and never read before):
+  **pilot-before** (contract as of 21:33, 3 contracts): 10 UNCLEAR of 30 (33%), 2 NO_EVIDENCE, so 12 of 30 (40%)
+  without a verdict. **pilot-after** (coverage changes, 21:48): 20 of 30 judged, 6 UNCLEAR (30%); the third batch went
+  through three leader rotations and never finished. Both are on `examples/run-pilot-*.json`.
+- 22:19 **Hand labels frozen** (commit 4b4c47b) before any comparison: two blind passes (verdict kappa 0.90; MET vs
+  not-MET kappa 0.96), adjudicated under rulebook v2. Copied to `eval/` and `docs/rulebook-v2.md`.
+- 22:21 **Contract v2**: prompt and code checks follow rulebook v2 (14 new rules), v1 archived. First v2 batches
+  (run full-v2 / full-v2s5, 22:22-22:50) showed three checks too strict (a "similar trial" stop, "low probability" of
+  success, a stop reason in the clause next to the quote): **v2.1** fixed them (22:50); v2 archived. v2 results are kept
+  in `examples/run-full-v2*.json` and marked by version; nothing from v2 is used for the numbers below.
+- 22:51 **Full run on v2.1** (`run-full-v21`): 8 contracts in parallel, 5 trials per transaction (10 with full texts
+  timed validators out). Order: the 60 hand-check trials, then pilot30, then the rest in hash order. When the
+  leader's model call fails, the contract records abstentions (S_MISSING); the runner redoes those trials in pairs on
+  a fresh contract of the same version.
+
 ## Estimate for the 1,000 (100 batches of 10)
 
 - Time per batch of 10 on Studio: 32 to 326 s over 8 runs (median about 120 s). One contract runs its transactions one at a time:
