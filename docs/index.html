@@ -34,6 +34,11 @@
 <script>
 fetch("data/accuracy.json").then((r) => r.json()).then((a) => {
   const h = a.sets.heldout, v = h.validators, p = h.plain_rule, d = a.sets.development;
+  if (h.missing_from_record.length || d.missing_from_record.length) {
+    document.getElementById("headline").innerHTML = `The final run is still going (one contract, transactions in sequence): ${h.n - h.missing_from_record.length} of ${h.n} held-out and ${d.n - d.missing_from_record.length} of ${d.n} development trials are in the record so far. The held-out trials are judged last; the accuracy table appears when they are all in.`;
+    document.querySelector("#acc tbody").innerHTML = "";
+    return;
+  }
   const e = v.met_vs_not_end_to_end, ep = p.met_vs_not_end_to_end;
   document.getElementById("headline").innerHTML = `On ${e.n} held-out trials with a clear reference answer, the validators said correctly whether the trial met its main goal for <b>${e.k}</b> (${GFM.pc(e.wilson[0])}); the simple p &lt; 0.05 rule for <b>${ep.k}</b> (${GFM.pc(ep.wilson[0])}). Saying nothing counts as wrong for both.`;
   const rows = [

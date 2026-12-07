@@ -1,63 +1,51 @@
 {
- "judged": 1000,
- "no_verdict": 335,
+ "contract": "0xEa6ACaB6d5d60d9629e4124fD1De3363809e3F2E",
+ "version": "gen-for-med v2.3 (rulebook v2, 7 Dec 2026)",
+ "judged": 243,
+ "no_verdict": 94,
  "causes": {
-  "The AI abstained: the evidence did not decide it": 211,
-  "Quote not about the primary outcome": 52,
-  "Quote not word for word on the fetched record": 26,
-  "No evidence fetched (no posted results, no paper found)": 22,
-  "A rulebook check disagreed with the AI's verdict": 20,
-  "The model call failed (no answer)": 4
+  "The AI readers said the evidence does not decide it": 62,
+  "The quote was not about the main goal": 10,
+  "The stop reason did not match the verdict": 5,
+  "The quote was too short or too long to check": 4,
+  "No posted results and no results paper found": 3,
+  "The quoted words were not found on the fetched record": 3,
+  "The quote gave one group's number, not a comparison": 2,
+  "The quote was about a secondary result, subgroup or exploratory analysis": 2,
+  "The quote stated a rule (significance level, sample size), not a result": 1,
+  "The quote called the result a trend or not significant": 1,
+  "The AI's answer was incomplete (missing or malformed fields)": 1
  },
  "codes": {
-  "M_UNCLEAR": 208,
-  "Q_NOT_PRIMARY": 35,
-  "NO_EVIDENCE": 22,
-  "Q_STOP_REASON": 17,
-  "Q_SHORT": 16,
-  "Q_NOT_ON_PAGE": 10,
-  "Q_VALUES_ONLY": 7,
-  "Q_SECONDARY": 5,
-  "Q_SAFETY_ONLY": 4,
-  "S_MISSING": 4,
-  "S_SCHEMA": 3,
-  "C_REGISTRY_CONFLICT": 2,
+  "M_UNCLEAR": 62,
+  "Q_NOT_PRIMARY": 10,
+  "Q_STOP_REASON": 5,
+  "Q_SHORT": 4,
+  "NO_EVIDENCE": 3,
+  "Q_NOT_ON_PAGE": 3,
+  "Q_VALUES_ONLY": 2,
+  "Q_SECONDARY": 2,
   "Q_CRITERION": 1,
-  "Q_HEDGE": 1
+  "Q_HEDGE": 1,
+  "S_SCHEMA": 1
  },
- "by_version": {
-  "v2.1": 778,
-  "v2.2": 222
+ "met_rests_on": {
+  "a registry p-value alone (the stored context shows the whole analysis)": 25,
+  "a registry estimate with its 95% range": 22,
+  "a sentence from the results paper": 16,
+  "other registry result text": 1
  },
- "before_v22": {
-  "judged": 1000,
-  "no_verdict": 432,
-  "causes": {
-   "The AI abstained: the evidence did not decide it": 201,
-   "Quote not about the primary outcome": 96,
-   "Quote not word for word on the fetched record": 91,
-   "No evidence fetched (no posted results, no paper found)": 22,
-   "A rulebook check disagreed with the AI's verdict": 18,
-   "The model call failed (no answer)": 4
-  },
-  "codes": {
-   "M_UNCLEAR": 199,
-   "Q_NOT_PRIMARY": 84,
-   "Q_NOT_ON_PAGE": 83,
-   "NO_EVIDENCE": 22,
-   "Q_STOP_REASON": 16,
-   "Q_SHORT": 8,
-   "Q_VALUES_ONLY": 6,
-   "S_MISSING": 4,
-   "Q_SAFETY_ONLY": 4,
-   "S_SCHEMA": 2,
-   "Q_SECONDARY": 2,
-   "C_REGISTRY_CONFLICT": 1,
-   "Q_HEDGE": 1
-  },
-  "by_version": {
-   "full-v21": 999,
-   "relyvrio6": 1
-  }
- }
+ "met_total": 64,
+ "decided_rests_on": {
+  "a registry p-value alone (the stored context shows the whole analysis)": 54,
+  "a sentence from the results paper": 41,
+  "a registry estimate with its 95% range": 38,
+  "the registry's reason for stopping": 12,
+  "other registry result text": 2,
+  "a registry estimate without its range": 1,
+  "other registry text": 1
+ },
+ "decided_total": 149,
+ "with_context": 149,
+ "direction_flagged": 0
 }

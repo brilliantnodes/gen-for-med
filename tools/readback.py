@@ -32,6 +32,10 @@ def client():
     return create_client(chain=studionet, account=create_account())
 
 
+def a_args():
+    return sys.argv[1:]
+
+
 def view(c, addr, fn, args, tries=6):
     import time
     for i in range(tries):
@@ -106,10 +110,35 @@ def run_summary(run: dict) -> tuple:
     return s, votes
 
 
+def reconcile(run: dict, path: Path):
+    """Attempts whose receipt the runner never saw (it stopped waiting: STUDIO_STALL, or a chunk ended: SENT) are looked
+    up again, so the vote table and the totals count every transaction that was sent."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import run_canonical as RC
+    import studio as S
+    c = client()
+    S.ACCTS.setdefault("reader", (c, None))
+    changed = 0
+    for b in run["batches"]:
+        for a in b["attempts"]:
+            if a.get("status") in ("STUDIO_STALL", "SENT"):
+                res = RC.receipt(c, a["tx"], 30)
+                if res.get("status") != "STUDIO_STALL":
+                    a.update({k: v for k, v in res.items() if k != "result"})
+                    a["result"] = res.get("result") if isinstance(res.get("result"), (dict, list, str)) else None
+                    a["reconciled"] = True
+                    changed += 1
+    if changed:
+        path.write_text(json.dumps(run, indent=1, default=str))
+    return changed
+
+
 def main():
     a = sys.argv[1:]
     tag = a[a.index("--run") + 1] if "--run" in a else "canonical-v23"
     run = json.loads((ROOT / "examples" / f"run-{tag}.json").read_text())
+    if "--reconcile" in a_args():
+        print("reconciled", reconcile(run, ROOT / "examples" / f"run-{tag}.json"))
     addr = a[a.index("--contract") + 1] if "--contract" in a else run["contract"]
     rows, totals, version = read_all(addr)
     code = (ROOT / "contracts" / "gen_for_med.py").read_bytes()
@@ -126,6 +155,11 @@ def main():
         w.writerows(rows)
     s, votes = run_summary(run)
     lab = Counter((r["verdict"] if r["state"] == "RULED" else r["state"]) for r in rows)
+    import datetime as _dt
+    stamps = sorted(x["at"] for b in run["batches"] for x in b["attempts"] if x.get("at"))
+    dub = lambda t: (_dt.datetime.strptime(t, "%Y-%m-%d %H:%M:%S") + _dt.timedelta(hours=4)).strftime("%d %b %Y %H:%M") if t else ""
+    s.update({"started_utc": run.get("deployed"), "finished_utc": stamps[-1] if stamps else "", "started_dubai": dub(run.get("deployed")),
+              "finished_dubai": dub(stamps[-1] if stamps else ""), "sequential_note": "One contract; Studio executes its transactions one after another."})
     s.update({"contract": addr, "version": version, "trials": len(rows), "labels": dict(lab),
               "never_written": sorted({n for b in run["batches"] for n in (b.get("no_answer_final") or [])})})
     (D / "run-summary.json").write_text(json.dumps(s, indent=1))

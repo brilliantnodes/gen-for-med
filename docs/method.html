@@ -20,7 +20,7 @@
 
 <h2>3. Agreement between validators</h2>
 <p id="cons">Loading...</p>
-<details class="tech"><summary>Technical details</summary><p>One <span class="mono">gl.vm.run_nondet_unsafe</span> per transaction. Each validator fetches ClinicalTrials.gov and Europe PMC itself, requires identical registry facts, re-checks the leader's quote and its stored context with code (no model), then reads with its own model and requires the same verdict and design for every trial the leader decided. A leader's "undecided" is accepted (it only costs coverage, and it never replaces a decided verdict). Agreement is per transaction of up to 5 trials. The vote of every transaction is in <a href="data/votes.json">data/votes.json</a>.</p></details>
+<details class="tech"><summary>Technical details</summary><p>One <span class="mono">gl.vm.run_nondet_unsafe</span> per transaction. Each validator fetches ClinicalTrials.gov and Europe PMC itself, requires identical registry facts, re-checks the leader's quote and its stored context with code (no model), then reads with its own model and requires the same verdict and design for every trial the leader decided. A leader's "undecided" is accepted (it only costs coverage, and it never replaces a decided verdict). Agreement is per transaction of up to 5 trials, not per trial. Studio draws 5 validators per round and a majority (the leader's own vote included) decides; the vote of every transaction is in <a href="data/votes.json">data/votes.json</a>. Studio's validators run different model providers, but receipts do not show which model each agreeing validator used (only idle validators expose their configuration), so "different models" is how Studio is set up, not something we checked per vote.</p></details>
 
 <h2>4. One open record</h2>
 <p>All verdicts are on <b>one</b> GenLayer contract, written by one version of the code. Anyone can add a trial without asking us; this site and the command line read only that contract. If an AI call fails, nothing is written and the trial can simply be sent again. Trials that are not finished, or not in the registry, are not written either, so sending one early blocks nobody. A recorded trial can be <b>reopened only with new evidence</b>: a page that names the trial and was not used before, or a registry record updated since the last ruling. Each account may reopen a trial at most twice, once a day, and a reopen that ends undecided is kept in the history but never replaces a verdict. GenLayer's own appeal (more validators re-judge the same transaction) is separate.</p>
@@ -52,6 +52,10 @@
 <script>
 fetch("data/accuracy.json").then((r) => r.json()).then((a) => {
   const H = a.sets.heldout, D = a.sets.development, c = (x) => `${GFM.frac(x)}<br>${GFM.range(x.wilson)}`;
+  if (H.missing_from_record.length || D.missing_from_record.length) {
+    document.querySelector("#acc tbody").innerHTML = `<tr><td colspan="5">The final run is still going: ${H.n - H.missing_from_record.length} of 60 held-out and ${D.n - D.missing_from_record.length} of 60 development trials are in the record so far. The table appears when all are in.</td></tr>`;
+    return;
+  }
   const rows = [["said correctly whether it met its main goal (no answer counts as wrong)", "met_vs_not_end_to_end"], ["gave an answer", "coverage"],
     ["correct when it answered", "met_vs_not_when_answering"], ["trials that met: called met", "ref_met_called_met"], ["trials that met: wrongly called not met", "ref_met_called_not_met"],
     ["trials that met: no answer", "ref_met_no_answer"], ["trials that did not meet it: wrongly called met", "ref_not_met_called_met"],
@@ -61,7 +65,7 @@ fetch("data/accuracy.json").then((r) => r.json()).then((a) => {
   if (s) document.getElementById("stab").innerHTML = `<b>Run to run.</b> The development trials were judged twice by different code versions with the AI models asked afresh: ${s.identical} of ${s.compared} verdicts were identical.`;
 });
 fetch("data/run-summary.json").then((r) => r.json()).then((s) => {
-  document.getElementById("cons").innerHTML = `Every verdict needed the leader and at least two other validators, each on its own AI model, to agree. In the final run, ${s.agreed_transactions} of ${s.transactions} transactions reached agreement; ${s.no_agreement} did not and were sent again. In ${s.agreed_with_a_dissent} of the ${s.agreed_transactions} that agreed, at least one validator disagreed, so a single AI's reading would often have been different.`;
+  document.getElementById("cons").innerHTML = `Every verdict needed the leader and at least two other validators, each running its own AI model setup, to agree. In the final run (${GFM.esc(s.started_dubai)} to ${GFM.esc(s.finished_dubai)} Dubai time, all on one contract; Studio runs one contract's transactions one after another, which is why it took that long), ${s.agreed_transactions} of ${s.transactions} transactions reached agreement; ${s.no_agreement} did not and were sent again. In ${s.agreed_with_a_dissent} of the ${s.agreed_transactions} that agreed, at least one validator disagreed: one AI's reading is not always shared by the others.`;
 });
 fetch("data/unclear.json").then((r) => r.json()).then((u) => {
   document.querySelector("#unc tbody").innerHTML = Object.entries(u.causes).map(([k, n]) => `<tr><td>${GFM.esc(k)}</td><td class="mono">${n}</td></tr>`).join("")

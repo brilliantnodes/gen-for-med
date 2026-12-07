@@ -66,14 +66,14 @@ subgroup"; "statistically significant in the per-protocol population"; "did not 
 ## 6. How to label (two blind passes)
 
 1. Two passes by two people (or the same person a week apart), each **without seeing the validators' verdicts, the
-   plain-rule column or the other pass**. The hand-check file hides those columns.
+   plain-rule column or the other pass**. The reference-label file hides those columns.
 2. For each trial record: verdict, design, the source (registry segment or PubMed id), a quote of at most 300
    characters, and a one-line note.
 3. Compute agreement between passes (Cohen's kappa over the 8 verdicts and over MET vs not-MET) before adjudication,
    and publish it.
 4. Adjudicate disagreements by re-reading the sources together; write the reason. The adjudicated label is the truth
    set. Every disagreement and its resolution is published.
-5. A trial that any validator has already read is never in the hand-check set (`tools/freeze_files.py` enforces it).
+5. A trial that any validator has already read is never in the development reference set (`tools/freeze_files.py` enforces it).
 
 ## 7. What is measured against the hand labels
 

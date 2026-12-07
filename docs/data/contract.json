@@ -1,6 +1,31 @@
 {
  "network": "studionet",
- "address": "0x7549D0f0B8d8DCa200c36b7b756a6A406E899CE5",
- "run": "rerun-v22",
- "code_sha256": "f77111522ae7f621da271ea35580d0129df2504276b0ed984b54d0c7fdd1c001"
+ "address": "0xEa6ACaB6d5d60d9629e4124fD1De3363809e3F2E",
+ "version": "gen-for-med v2.3 (rulebook v2, 7 Dec 2026)",
+ "deploy_tx": "0xe004a7d0d3f0f42413f20db59f8fee32af1bc491975c87b5bd075c90cbc0da90",
+ "deployed_utc": "2026-12-07 06:14:23",
+ "code_file": "contracts/gen_for_med.py",
+ "code_sha256": "aae53915185d36aa41f124a3bca28a527baf06430152daa9adbf7b5c5df22e98",
+ "run": "canonical-v23",
+ "totals": {
+  "batches": 59,
+  "forecasts": 0,
+  "rulings": 243,
+  "states": {
+   "NO_EVIDENCE": 3,
+   "RULED": 240
+  },
+  "trials": 243,
+  "verdicts": {
+   "MET": 62,
+   "MIXED": 7,
+   "NOT_MET": 63,
+   "STOPPED_EFFICACY": 2,
+   "STOPPED_FUTILITY": 6,
+   "STOPPED_OTHER": 8,
+   "STOPPED_SAFETY": 1,
+   "UNCLEAR": 91
+  }
+ },
+ "read_back_trials": 243
 }

@@ -96,18 +96,22 @@ def abstention_rates():
     acc = json.loads((ROOT / "docs" / "data" / "accuracy.json").read_text())
     out = {}
     for key in ("heldout", "development"):
-        rows = acc["sets"][key]["rows"]
+        rows = [r for r in acc["sets"][key]["rows"] if r["validators"] != "MISSING"]  # only trials already in the record
         m = [r for r in rows if r["ref"] in MET]
         n = [r for r in rows if r["ref"] in MISSED]
-        ab = lambda rs: sum(r["validators"] in UNDECIDED or r["validators"] in ("MISSING", "STOPPED_OTHER") for r in rs)
-        out[key] = {"met_no_answer": [ab(m), len(m)], "missed_no_answer": [ab(n), len(n)]}
+        ab = lambda rs: sum(r["validators"] in UNDECIDED or r["validators"] == "STOPPED_OTHER" for r in rs)
+        out[key] = {"met_no_answer": [ab(m), len(m)], "missed_no_answer": [ab(n), len(n)],
+                    "complete": len(rows) == len(acc["sets"][key]["rows"])}
     return out
+
+
+COMPLETE = [True]
 
 
 def adjusted(met, decided, a_m, a_n):
     """The met-rate the record would show if trials that met and trials that missed were left undecided equally often:
     p = p_d (1 - a_n) / (p_d (1 - a_n) + (1 - p_d)(1 - a_m)). An estimate with wide uncertainty, not a measurement."""
-    if not decided or a_m >= 1 or a_n >= 1:
+    if not decided or a_m >= 1 or a_n >= 1 or not COMPLETE[0]:
         return None
     pd = met / decided
     return round(pd * (1 - a_n) / (pd * (1 - a_n) + (1 - pd) * (1 - a_m)), 4)
@@ -160,6 +164,9 @@ def main():
     ov = tally(ver.values())
     ab = abstention_rates()
     h = ab["heldout"]
+    if not h["complete"]:
+        COMPLETE[0] = False
+        h = {"met_no_answer": [0, 0], "missed_no_answer": [0, 0]}  # no correction until the held-out trials are all in the record
     a_m = h["met_no_answer"][0] / h["met_no_answer"][1] if h["met_no_answer"][1] else 0
     a_n = h["missed_no_answer"][0] / h["missed_no_answer"][1] if h["missed_no_answer"][1] else 0
     ov["abstention"] = ab

@@ -20,6 +20,7 @@
 State: examples/run-<tag>.json (written after every step): the contract, every batch, every attempt with tx hash,
 status, result_name, decision, votes, seconds and the decoded answer. Keys stay in LIVE_KEY_DIR, never printed.
 """
+import calendar
 import csv
 import hashlib
 import json
@@ -36,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CODE = ROOT / "contracts" / "gen_for_med.py"
 LOCK = threading.Lock()
 WAIT = 1800
-SIZE = 5
+SIZE = 3  # batches of 3 from 7 Dec 11:47 UTC (see "resplit" in the run file); the first 53 batches were 5
 MAX_ATTEMPTS = 4
 MAX_GEN = 3
 
@@ -133,8 +134,8 @@ def worker(st, role, deadline, busy):
             if pending:  # a chunk ended while this was waiting: poll it, never resend blindly
                 att = pending[-1]
                 res = receipt(c, att["tx"], 300)
-                if res["status"] == "STUDIO_STALL" and time.time() - time.mktime(time.strptime(att["sent"], "%Y-%m-%d %H:%M:%S")) < 3600:
-                    continue
+                if res["status"] == "STUDIO_STALL" and time.time() - calendar.timegm(time.strptime(att["sent"], "%Y-%m-%d %H:%M:%S")) < 4 * 3600:
+                    continue  # still queued behind other transactions: keep waiting, never resend while it may still run
                 finish(st, b, att, res, None)
                 continue
             have = recorded(addr, b["ncts"])
@@ -158,7 +159,10 @@ def worker(st, role, deadline, busy):
             att = {"tx": tx, "sender": a.address, "ncts": list(b["ncts"]), "status": "SENT", "sent": utc()}
             b["attempts"].append(att)
             st.save()
-            finish(st, b, att, receipt(c, tx, WAIT), t0)
+            res = receipt(c, tx, WAIT)
+            if res["status"] == "STUDIO_STALL":
+                continue  # Studio runs this contract's transactions one at a time: the next pass keeps polling it
+            finish(st, b, att, res, t0)
         except Exception as e:  # a gateway error: log it, leave the batch for the next pass
             log(f"[{role} batch {b['i']}] error {str(e)[:160]}")
             time.sleep(20)
