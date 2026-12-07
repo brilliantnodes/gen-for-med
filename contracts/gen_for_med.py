@@ -3,15 +3,20 @@
 
 Brilliant Nodes, December 2026. Research record, not medical advice. Test GEN only; no money moves.
 
-  * submit(ncts): anyone sends 1 to 10 registry numbers (NCT...). Every node fetches the trials itself from
-    ClinicalTrials.gov (API v2, one request for the whole batch) and their results papers from Europe PMC (at most
-    two requests), then reads them with its own model. One gl.vm.run_nondet_unsafe per transaction.
+  * submit(ncts): anyone sends 1 to 10 registry numbers (NCT...). Every node fetches the trials itself: one
+    ClinicalTrials.gov request (API v2) for the whole batch; one Europe PMC request for registry-linked papers; one
+    Europe PMC search per trial that has no posted primary p-value or no linked paper; at most 3 open-access full
+    texts per batch (each Europe PMC call gets one retry). Then it reads them with its own model. One
+    gl.vm.run_nondet_unsafe per transaction. Trials that are not finished, not in the registry, or that the model gave
+    no answer for are NOT written (v2.3): they can be submitted again later by anyone.
   * Validators agree on two things per trial only: the verdict (MET, NOT_MET, MIXED, STOPPED_EFFICACY,
     STOPPED_FUTILITY, STOPPED_SAFETY, STOPPED_OTHER, UNCLEAR) and the design (SUPERIORITY, NON_INFERIORITY,
     SINGLE_ARM, OTHER). Each verdict carries a quote that code checks is inside one evidence segment of the fetched
     record AND is about the primary outcome. Phase, status, sponsor class, disease area, enrolment, dates,
     biomarker words and the plain p < 0.05 rule are computed by code from the registry record, never by a model.
-  * reopen(nct, url): new evidence for a recorded trial (a new transaction; the old ruling stays in history).
+  * reopen(nct, url): NEW evidence for a recorded trial (v2.3): a page that names the trial and was not used before,
+    or, with no url, a registry record updated since the last ruling. A reopen that ends UNCLEAR is kept in history
+    but never replaces a decided verdict. Each account may reopen a trial at most twice, once a day.
     GenLayer's own appeal (more validators re-judge the same transaction) is separate and needs no method here.
   * seal_forecast(nct, prob_bp, formula): a sealed probability for a trial with no ruling yet, scored by code once
     the trial is ruled. No skill is claimed.
@@ -27,17 +32,21 @@ import json
 import re
 import unicodedata
 
-VERSION = "gen-for-med v2.2 (rulebook v2, 7 Dec 2026)"
+VERSION = "gen-for-med v2.3 (rulebook v2, 7 Dec 2026)"
 VERDICTS = ("MET", "NOT_MET", "MIXED", "STOPPED_EFFICACY", "STOPPED_FUTILITY", "STOPPED_SAFETY", "STOPPED_OTHER", "UNCLEAR")
 DESIGNS = ("SUPERIORITY", "NON_INFERIORITY", "SINGLE_ARM", "OTHER")
-STATES = ("RULED", "NO_EVIDENCE", "NOT_FOUND", "NOT_ELIGIBLE")
+STATES = ("RULED", "NO_EVIDENCE", "NOT_FOUND", "NOT_ELIGIBLE", "NO_ANSWER")
+STORED = ("RULED", "NO_EVIDENCE")  # v2.3: NOT_FOUND, NOT_ELIGIBLE and NO_ANSWER (the model gave no answer) are never written
 STOPPED = ("STOPPED_EFFICACY", "STOPPED_FUTILITY", "STOPPED_SAFETY", "STOPPED_OTHER")
 # why a model's verdict was turned into UNCLEAR by code (or "" when it stands)
 CODES = ("", "S_SCHEMA", "S_MISSING", "M_UNCLEAR", "M_ERROR", "Q_SHORT", "Q_NOT_ON_PAGE", "Q_NOT_PRIMARY", "Q_SECONDARY",
-         "Q_HEDGE", "Q_CONTRADICTS", "Q_STOP_REASON", "Q_VALUES_ONLY", "Q_CRITERION", "Q_NO_THRESHOLD", "Q_SAFETY_ONLY", "C_REGISTRY_CONFLICT")
+         "Q_HEDGE", "Q_CONTRADICTS", "Q_STOP_REASON", "Q_VALUES_ONLY", "Q_CRITERION", "Q_NO_THRESHOLD", "Q_SAFETY_ONLY", "C_REGISTRY_CONFLICT",
+         "Q_DIRECTION")
 FINISHED = ("COMPLETED", "TERMINATED")
 MAX_BATCH = 10
 MIN_QUOTE, MAX_QUOTE = 12, 320
+ELLIPSIS_GAP = 80             # v2.3: words skipped by "..." : at most 80 characters, inside one sentence, no negation
+CONTEXT_CHARS = 600           # v2.3: the quoted sentence or the whole posted analysis is stored with each verdict
 MAX_WHY = 200
 ABSTRACT_CHARS = 3200
 SEGMENT_CHARS = 1200
@@ -246,7 +255,7 @@ def facts_of(study: dict) -> dict:
                 break
     first_p = ""
     if pres:
-        for a in (pres[0].get("analyses") or [])[:MAX_ANALYSES]:
+        for a in (pres[0].get("analyses") or []):  # v2.3: every analysis, as tools/freeze_selection.js does
             if pnum(a.get("pValue")) is not None:
                 first_p = cut(a.get("pValue"), 16)
                 break
@@ -390,10 +399,14 @@ GENERIC = {"survival", "overall", "rate", "rates", "time", "response", "patients
            "group", "groups", "arm", "arms", "randomized", "randomization", "years", "year", "days", "proportion", "until",
            "first", "date", "from", "with", "that", "this", "which", "were", "will", "after", "evaluated", "including", "using",
            "versus", "compared", "between", "death", "cause", "disease", "progression", "related"}
-ALIASES = {"SURVIVAL_OTHER": (r"\bsurvival\b", r"\bdeath\b"), "OS": (r"overall survival", r"\bos\b", r"(hazard ratio|\bhr\b)[^.;]{0,20}\bdeath\b"), "PFS": (r"progression[- ]free", r"\bpfs\b", r"time to progression"),
+ALIASES = {"SURVIVAL_OTHER": (r"(?<!free )\bsurvival\b", r"\bdeath\b"), "OS": (r"overall survival", r"\bos\b", r"(hazard ratio|\bhr\b)[^.;]{0,30}\bdeath (from|due to|of) any cause"), "PFS": (r"progression[- ]free", r"\bpfs\b", r"time to progression"),
            "EFS_DFS": (r"(disease|event|relapse|recurrence|metastasis)[- ]free", r"\b(dfs|efs|rfs|idfs|mfs)\b"),
            "PCR": (r"pathologic(al)? complete", r"\bpcr\b"), "RESPONSE": (r"response rate", r"objective response", r"\borr\b", r"complete remission", r"complete response", r"\bn?cr\b"),
            "FUNCTION": (r"alsfrs", r"functional rating", r"vital capacity", r"\bfvc\b")}
+# v2.3: these aliases (a hazard ratio "for death", a bare "survival" or "death") never count when the quote speaks of
+# progression, relapse, recurrence or an event-free endpoint: "hazard ratio for progression or death" is a PFS result
+WEAK_ALIASES = {("OS", 2), ("SURVIVAL_OTHER", 0), ("SURVIVAL_OTHER", 1)}
+NOT_OS_RE = r"progress|relaps|recurren|(event|disease|metastasis|failure)[- ]free|\b(pfs|efs|dfs|rfs|ttp)\b"
 PRIMARY_PHRASE = r"primary (end ?-?point|outcome|efficacy|objective|analysis|hypothesis)|co-?primary"
 SECONDARY_RE = r"secondary|exploratory|subgroup|post[- ]hoc|per[- ]protocol"
 HEDGE_RE = (r"\btrend|numerical|did not reach|not reach|not statistically significant|non-?significant|not significant|"
@@ -451,15 +464,40 @@ def _family(sid: str) -> str:
     return m.group(1) if m else ""
 
 
-def _pieces_in(pieces: list, text: str) -> bool:
+GAP_DENIAL_RE = (r"\b(not|no|never|neither|nor|without|cannot|didn|doesn|wasn|weren|isn|aren|non|nonsignificant|insignificant|"
+                 r"fail\w*|trend\w*|numerical\w*|secondary|exploratory|subgroup|except|but|however|although|whereas|while)\b")
+
+
+def _pieces_in(pieces: list, text: str, max_gap: int = -1) -> bool:
+    """Every piece, in order, word for word. With max_gap >= 0 (v2.3, for "..." quotes): the text skipped between two
+    pieces is at most max_gap characters and holds no negation, hedge or contrast word."""
     t = " " + " ".join(tokens(text)) + " "
-    at = 0
-    for pc in pieces:
-        k = t.find(" " + " ".join(pc) + " ", at)
-        if k < 0:
-            return False
-        at = k + 1
-    return True
+    needles = [" " + " ".join(pc) + " " for pc in pieces]
+    if max_gap < 0:
+        at = 0
+        for nd in needles:
+            k = t.find(nd, at)
+            if k < 0:
+                return False
+            at = k + 1
+        return True
+    start = t.find(needles[0])
+    while start >= 0:
+        end, ok = start + len(needles[0]) - 1, True
+        for nd in needles[1:]:
+            k = t.find(nd, end)  # the nearest next piece: a later one only skips more text
+            if k < 0 or k - end > max_gap or re.search(GAP_DENIAL_RE, t[end:k + 1]):
+                ok = False
+                break
+            end = k + len(nd) - 1
+        if ok:
+            return True
+        start = t.find(needles[0], start + 1)
+    return False
+
+
+def sentences(text: str) -> list:
+    return [x for x in re.split(r"(?<=[.;!?])\s+(?=[A-Z(\[])", clean(text)) if x]
 
 
 def locate(quote: str, sid, segs: list):
@@ -486,22 +524,61 @@ def locate(quote: str, sid, segs: list):
     pieces = [tokens(x) for x in re.split(r"\.\.\.|\u2026", quote)]
     pieces = [x for x in pieces if x]
     if len(pieces) >= 2 and all(len(x) >= 2 for x in pieces):
+        # v2.3: every piece inside ONE sentence, at most ELLIPSIS_GAP characters skipped each time, and the skipped
+        # words hold no negation or contrast (audit probes A1, A2: distant or contradicting pieces were joined)
         for c in list(segs) + cands:
-            if _pieces_in(pieces, c[2]):
+            if any(_pieces_in(pieces, snt, ELLIPSIS_GAP) for snt in sentences(c[2])):
                 return c
     return None
 
 
 def sentence_of(text: str, quote: str) -> str:
-    """The sentence (or up to three consecutive sentences) of a paper segment that holds the quote (v2.2: a quote of
-    the statistic alone may leave the endpoint's name earlier in its own sentence)."""
-    sents = re.split(r"(?<=[.;!?])\s+(?=[A-Z(\[])", clean(text))
+    """The sentence of a paper segment that holds the quote, or the two sentences a quote runs across (v2.2: a quote of
+    the statistic alone may leave the endpoint's name earlier in its own sentence; v2.3: never more than two)."""
+    sents = sentences(text)
     q = [x for x in (tokens(y) for y in re.split(r"\.\.\.|\u2026", quote)) if x]
-    for w in (1, 2, 3):
+    for w in (1, 2):
         for i in range(len(sents) - w + 1):
             if q and _pieces_in(q, " ".join(sents[i:i + w])):
                 return " ".join(sents[i:i + w])
     return ""
+
+
+def family_text(fam: str, segs: list) -> str:
+    return " ".join(sg[2] for sg in segs if _family(sg[0]) == fam).strip()
+
+
+def context_of(seg, quote: str, segs: list) -> str:
+    """v2.3: what is stored next to the quote, so a reader (and a later re-check) sees it in place: for a posted
+    registry analysis, the whole analysis (p-value, estimate with interval, method, hypothesis, comments); for a paper,
+    the sentence (or two) holding the quote; otherwise the segment itself. At most CONTEXT_CHARS characters."""
+    fam = _family(seg[0]) or (seg[0] if re.match(r"^R\.result\.\d+\.(analysis\.\d+|value)$", seg[0]) else "")
+    if fam:
+        txt = family_text(fam, segs)
+    elif seg[1] in ("PAPER", "PAPER_TITLE"):
+        txt = sentence_of(seg[2], quote)
+        if not txt:  # a "..." quote: the sentence that holds every piece
+            pieces = [x for x in (tokens(y) for y in re.split(r"\.\.\.|\u2026", quote)) if x]
+            txt = next((snt for snt in sentences(seg[2]) if pieces and _pieces_in(pieces, snt, ELLIPSIS_GAP)), "")
+        txt = txt or seg[2]
+    else:
+        txt = seg[2]
+    return clean(txt, CONTEXT_CHARS)
+
+
+def against_direction(seg, segs: list) -> bool:
+    """v2.3 (audit H7): a posted hazard ratio above 1 with its whole interval above 1, and no word saying which arm it
+    favours, may be a significant result AGAINST the experimental arm: code cannot tell, so a MET on it is UNCLEAR."""
+    fam = _family(seg[0]) or (seg[0] if re.match(r"^R\.result\.\d+\.analysis\.\d+$", seg[0]) else "")
+    if not fam.startswith("R.result.") or ".analysis." not in fam:
+        return False
+    est = next((sg[2] for sg in segs if sg[0] == fam + ".estimate"), "")
+    m = re.match(r"(?i)^hazard ratio[^0-9-]*(-?\d+(?:\.\d+)?)(?:\s*\(\d+(?:\.\d+)?% ci (-?\d+(?:\.\d+)?) to (-?\d+(?:\.\d+)?)\))?", est)
+    if not m:
+        return False
+    hr, lo = float(m.group(1)), (float(m.group(2)) if m.group(2) else None)
+    above = hr > 1 and (lo is None or lo > 1)
+    return above and not re.search(r"favou?r|in favou?r|benefit", fold(family_text(fam, segs)))
 
 
 def words(s: str) -> set:
@@ -524,8 +601,11 @@ def speaks_of_primary(kind: str, quote_f: str, facts: dict) -> bool:
     if re.search(PRIMARY_PHRASE, quote_f):
         return True
     kinds = {facts.get("endpoint_type", "")} | {endpoint_type(m) for m in facts.get("primary_outcomes") or []}
+    not_os = bool(re.search(NOT_OS_RE, quote_f))
     for k in sorted(kinds):
-        for rx in ALIASES.get(k, ()):
+        for i, rx in enumerate(ALIASES.get(k, ())):
+            if not_os and (k, i) in WEAK_ALIASES:
+                continue
             if re.search(rx, quote_f):
                 return True
     distinct = set()
@@ -537,7 +617,7 @@ def speaks_of_primary(kind: str, quote_f: str, facts: dict) -> bool:
 def check_trial(ans, segs: list, facts: dict) -> dict:
     """A model's answer for one trial -> {verdict, design, code, quote, segment, why, model_verdict}. A verdict that
     fails any check becomes UNCLEAR with the code saying why; the model's own verdict is kept for transparency."""
-    out = {"verdict": "UNCLEAR", "design": "OTHER", "code": "S_MISSING", "quote": "", "segment": "", "why": "", "model_verdict": ""}
+    out = {"verdict": "UNCLEAR", "design": "OTHER", "code": "S_MISSING", "quote": "", "segment": "", "why": "", "model_verdict": "", "context": ""}
     if not isinstance(ans, dict):
         return out
     v, dsg = ans.get("verdict"), ans.get("design")
@@ -564,6 +644,7 @@ def check_trial(ans, segs: list, facts: dict) -> dict:
         out["code"] = "Q_NOT_ON_PAGE"
         return out
     out["segment"] = seg[0]
+    out["context"] = context_of(seg, q, segs)
     kind = seg[1]
     if v == "NOT_MET" and re.search(STOP_FUTILITY_RE, qf):
         out["code"] = "Q_STOP_REASON"  # v2 (b): closed at a futility look is STOPPED_FUTILITY, not NOT_MET
@@ -630,6 +711,9 @@ def check_trial(ans, segs: list, facts: dict) -> dict:
         return out
     if v == "NOT_MET" and re.search(POSITIVE_RE, qf) and not re.search(NEGATION_RE, qf):
         out["code"] = "Q_CONTRADICTS"
+        return out
+    if v in ("MET", "STOPPED_EFFICACY") and against_direction(seg, segs):
+        out["code"] = "Q_DIRECTION"
         return out
     if v == "MET" and dsg == "SUPERIORITY" and facts.get("primary_p") and all(pnum(x) is not None and pnum(x) >= 0.05 for x in facts["primary_p"]):
         out["code"] = "C_REGISTRY_CONFLICT"
@@ -890,7 +974,8 @@ def well_formed(r) -> dict:
                 raise ValueError("verdict")
             if (t["verdict"] == "UNCLEAR") != bool(t["code"]):
                 raise ValueError("code")
-            for k, n in (("quote", MAX_QUOTE + 40), ("segment", 60), ("why", MAX_WHY), ("model_verdict", 20), ("evidence_sha256", 64)):
+            for k, n in (("quote", MAX_QUOTE + 40), ("segment", 60), ("why", MAX_WHY), ("model_verdict", 20), ("evidence_sha256", 64),
+                         ("context", CONTEXT_CHARS)):
                 if not isinstance(t.get(k), str) or len(t[k]) > n:
                     raise ValueError(k)
             pp = t.get("paper")
@@ -908,7 +993,7 @@ def well_formed(r) -> dict:
 
 
 RULED_KEYS = {"nct", "state", "facts", "verdict", "design", "code", "quote", "segment", "why", "model_verdict", "evidence_sha256", "paper",
-              "segment_ids"}
+              "segment_ids", "context"}
 
 
 def trial_key(t: dict) -> tuple:
@@ -916,8 +1001,14 @@ def trial_key(t: dict) -> tuple:
 
 
 def agree_trial(mine: dict, leader: dict) -> bool:
-    """Facts and state must match exactly. A leader's UNCLEAR is accepted by anyone (abstaining only costs coverage);
-    any other leader verdict needs the same verdict and the same design."""
+    """Facts and state must match exactly. A leader's UNCLEAR is accepted by anyone (abstaining only costs coverage;
+    v2.3: it never replaces a decided verdict); any other leader verdict needs the same verdict and the same design.
+    v2.3: a leader whose model gave no answer for a trial (NO_ANSWER: nothing is written for it) is accepted when the
+    facts match; a validator whose own model gave no answer cannot confirm a leader's decided verdict."""
+    if leader["state"] == "NO_ANSWER":
+        return mine["nct"] == leader["nct"] and canon_json(mine["facts"]) == canon_json(leader["facts"])
+    if mine["state"] == "NO_ANSWER" and leader["state"] == "RULED":
+        return leader["verdict"] == "UNCLEAR" and canon_json(mine["facts"]) == canon_json(leader["facts"])
     if trial_key(mine) != trial_key(leader):
         return False
     if leader["state"] != "RULED" or leader["verdict"] == "UNCLEAR":
@@ -932,15 +1023,16 @@ def leader_quote_holds(leader: dict, segs: list) -> bool:
         return True
     ans = {"verdict": leader["verdict"], "design": leader["design"], "quote": leader["quote"], "segment": leader["segment"], "why": ""}
     r = apply_check(ans, segs, leader["facts"])
-    return r["verdict"] == leader["verdict"] and r["design"] == leader["design"] and r["segment"] == leader["segment"]
+    return (r["verdict"] == leader["verdict"] and r["design"] == leader["design"] and r["segment"] == leader["segment"]
+            and r["context"] == leader.get("context", ""))
 
 
 # ==== gfm_core: end ====
 
 RULING_CAP = 20000
 MAX_TRIALS = 5000
-MAX_REOPENS = 5
-REOPEN_COOLDOWN_MIN = 1440
+MAX_REOPENS = 2               # v2.3: per account and trial (audit H8: a per-trial limit let one account use it up)
+REOPEN_COOLDOWN_MIN = 1440    # per account and trial
 EXTRA_HOSTS = ("clinicaltrials.gov", "www.ebi.ac.uk", "europepmc.org", "pubmed.ncbi.nlm.nih.gov", "pmc.ncbi.nlm.nih.gov",
                "www.ncbi.nlm.nih.gov", "www.fda.gov", "www.ema.europa.eu")
 EXTRA_CHARS = 6000
@@ -1095,7 +1187,9 @@ def read_batch(ncts: list, fetched: dict) -> dict:
     for n in ncts:
         x = fetched[n]
         t = {"nct": n, "state": x["state"], "facts": x["facts"]}
-        if x["state"] == "RULED":
+        if x["state"] == "RULED" and not isinstance(answers.get(n), dict):
+            t["state"] = "NO_ANSWER"  # v2.3 (audit H3): a failed model call is not a ruling; nothing is written
+        elif x["state"] == "RULED":
             t.update(apply_check(answers.get(n), x["segs"], x["facts"]))
             t["evidence_sha256"] = sha(evidence_block(n, x["segs"]))
             t["paper"] = x.get("paper")
@@ -1127,7 +1221,8 @@ def consensus(ncts: list, extra_url: str = "", today_ym: str = "") -> dict:
             return False
         for lt in leader["trials"]:
             own = fetched[lt["nct"]]
-            if (own["state"], canon_json(own["facts"])) != (lt["state"], canon_json(lt["facts"])):
+            want = "RULED" if lt["state"] == "NO_ANSWER" else lt["state"]
+            if (own["state"], canon_json(own["facts"])) != (want, canon_json(lt["facts"])):
                 return False
             if not leader_quote_holds(lt, own["segs"]):
                 return False
@@ -1182,7 +1277,7 @@ class GenForMed(gl.Contract):
         r = {"seq": seq, "nct": t["nct"], "kind": kind, "state": t["state"], "at": now, "by": self._me(), "extra_url": extra_url, "version": VERSION,
              "facts_sha256": sha(canon_json(t["facts"])), "registry_last_update": t["facts"].get("last_update", "")}
         if t["state"] == "RULED":
-            for k in ("verdict", "design", "code", "quote", "segment", "why", "model_verdict", "evidence_sha256"):
+            for k in ("verdict", "design", "code", "quote", "segment", "why", "model_verdict", "evidence_sha256", "context"):
                 r[k] = t.get(k, "")
             r["segment_ids"] = t.get("segment_ids", [])
             r["paper"] = t.get("paper")
@@ -1190,24 +1285,38 @@ class GenForMed(gl.Contract):
         return seq
 
     def _store(self, t: dict, kind: str, now: int, extra_url: str) -> dict:
-        seq = self._ruling(t, kind, now, extra_url)
+        """Write one trial's ruling. v2.3: NOT_FOUND, NOT_ELIGIBLE and NO_ANSWER are never written (recorded: false), so
+        an early or failed submission blocks nobody; a ruling that is not a decided verdict (UNCLEAR or NO_EVIDENCE)
+        is kept in history but never replaces a decided current verdict."""
         n = t["nct"]
+        if t["state"] not in STORED:
+            return {"nct": n, "state": t["state"], "recorded": False, "verdict": "", "design": "", "code": "", "quote": "", "segment": "", "ruling": -1}
+        seq = self._ruling(t, kind, now, extra_url)
         if n in self.trials:
             rec = json.loads(self.trials[n])
         else:
-            rec = {"nct": n, "first_at": now, "by": self._me(), "history": [], "reopens": 0, "last_reopen": 0}
+            rec = {"nct": n, "first_at": now, "by": self._me(), "history": [], "reopens": 0, "reopeners": {}, "urls": []}
             self.order.append(n)
-        rec["facts"], rec["state"] = t["facts"], t["state"]
-        rec["verdict"] = t.get("verdict", "") if t["state"] == "RULED" else ""
-        rec["design"] = t.get("design", "") if t["state"] == "RULED" else ""
-        rec["current"] = seq
+        decided_now = rec.get("state") == "RULED" and rec.get("verdict") not in ("", "UNCLEAR")
+        decided_new = t["state"] == "RULED" and t.get("verdict") != "UNCLEAR"
+        kept = decided_now and not decided_new
+        if not kept:
+            rec["facts"], rec["state"] = t["facts"], t["state"]
+            rec["verdict"] = t.get("verdict", "") if t["state"] == "RULED" else ""
+            rec["design"] = t.get("design", "") if t["state"] == "RULED" else ""
+            rec["current"] = seq
         rec["history"].append(seq)
         if kind == "REOPEN":
+            me = self._me()
+            cnt = rec["reopeners"].get(me, [0, 0])
+            rec["reopeners"][me] = [cnt[0] + 1, now]
             rec["reopens"] += 1
-            rec["last_reopen"] = now
+            if extra_url:
+                rec["urls"].append(extra_url)
         self.trials[n] = canon_json(rec)
-        return {"nct": n, "state": t["state"], "verdict": rec["verdict"], "design": rec["design"], "code": t.get("code", ""),
-                "quote": t.get("quote", ""), "segment": t.get("segment", ""), "ruling": seq}
+        return {"nct": n, "state": t["state"], "recorded": True, "verdict": t.get("verdict", "") if t["state"] == "RULED" else "",
+                "design": t.get("design", ""), "code": t.get("code", ""), "quote": t.get("quote", ""), "segment": t.get("segment", ""),
+                "ruling": seq, "current_kept": kept}
 
     # ---- writes
 
@@ -1228,6 +1337,9 @@ class GenForMed(gl.Contract):
 
     @gl.public.write
     def reopen(self, nct: str, extra_url: str) -> dict:
+        """New evidence only (v2.3, audit H8): either extra_url, a page on an allowed host that names the trial and was
+        not used for it before, or no url and a registry record updated since the current ruling. Each account may
+        reopen a trial at most MAX_REOPENS times, once a day."""
         now = self._tick()
         n = _parse_ncts(nct)
         if len(n) != 1 or n[0] not in self.trials:
@@ -1236,17 +1348,29 @@ class GenForMed(gl.Contract):
         if p:
             raise gl.vm.UserError(p)
         rec = json.loads(self.trials[n[0]])
-        if rec["reopens"] >= MAX_REOPENS:
-            raise gl.vm.UserError(f"a trial can be reopened at most {MAX_REOPENS} times here")
-        last = max(rec["first_at"], rec["last_reopen"])
-        if now - last < REOPEN_COOLDOWN_MIN:
-            raise gl.vm.UserError("a trial can be reopened once a day")
+        if extra_url and extra_url in rec.get("urls", []):
+            raise gl.vm.UserError("this page was already used for this trial; reopen needs new evidence")
+        cnt, last = rec.get("reopeners", {}).get(self._me(), [0, 0])
+        if cnt >= MAX_REOPENS:
+            raise gl.vm.UserError(f"an account can reopen a trial at most {MAX_REOPENS} times")
+        if cnt and now - last < REOPEN_COOLDOWN_MIN:
+            raise gl.vm.UserError("an account can reopen a trial once a day")
         if len(self.rulings) + 1 > RULING_CAP:
             raise gl.vm.UserError("this record is full: deploy your own instance")
         r = consensus(n, extra_url, ym_of(now))
         if r["batch"] == "FETCH_FAILED":
             return {"batch": "FETCH_FAILED", "trials": []}
-        return {"batch": "OK", "trials": [self._store(r["trials"][0], "REOPEN", now, extra_url)]}
+        t = r["trials"][0]
+        if t["state"] == "NO_ANSWER":
+            return {"batch": "OK", "trials": [self._store(t, "REOPEN", now, extra_url)]}
+        if extra_url:
+            if "X.extra" not in (t.get("segment_ids") or []):
+                raise gl.vm.UserError("the page did not load or does not name " + n[0] + ": no new evidence")
+        else:
+            cur = json.loads(self.rulings[rec["current"]])
+            if not str(t["facts"].get("last_update", "")) > str(cur.get("registry_last_update", "")):
+                raise gl.vm.UserError("the registry record has not changed since the last ruling: give a url with new evidence")
+        return {"batch": "OK", "trials": [self._store(t, "REOPEN", now, extra_url)]}
 
     @gl.public.write
     def seal_forecast(self, nct: str, prob_bp: int, formula: str) -> dict:
@@ -1362,4 +1486,6 @@ class GenForMed(gl.Contract):
             raise gl.vm.UserError("study_json, paper_json and answer_json must be JSON")
         f = facts_of(study)
         segs = segments_of(study, paper)
-        return {"facts": f, "eligibility": eligibility(f) or "OK", "check": apply_check(ans, segs, f), "segments": [s[0] for s in segs]}
+        # v2.3 (audit L6): the same month rule as submit (a lapsed registry status is read after its completion month)
+        return {"facts": f, "eligibility": eligibility(f, ym_of(int(self.clock))) or "OK", "check": apply_check(ans, segs, f),
+                "segments": [s[0] for s in segs]}

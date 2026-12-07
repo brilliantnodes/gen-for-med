@@ -57,12 +57,17 @@ def test_resubmit_rejected(env):
 def test_not_found(env):
     r = submit(env, [study(1)], model(ans(1)), ncts=f"{nct(1)},{nct(77)}")
     assert [t["state"] for t in r["trials"]] == ["RULED", "NOT_FOUND"]
-    assert env.c.get_trial(nct(77))["facts"] == {"nct": nct(77)}
+    assert r["trials"][1]["recorded"] is False  # v2.3: nothing is written for a trial the registry does not know
+    with pytest.raises(Exception, match="not recorded"):
+        env.c.get_trial(nct(77))
 
 
 def test_not_eligible_needs_no_model(env):
     r = submit(env, [study(1, status="RECRUITING")])
     assert r["trials"][0]["state"] == "NOT_ELIGIBLE" and r["trials"][0]["verdict"] == ""
+    assert r["trials"][0]["recorded"] is False and env.c.totals()["trials"] == 0
+    # v2.3 (audit H8/A7): an early submission blocks nobody; once finished, the trial can be submitted
+    assert submit(env, [study(1)], model(ans(1)))["trials"][0]["verdict"] == "MET"
 
 
 def test_no_evidence_needs_no_model(env):
@@ -109,12 +114,14 @@ def test_europe_pmc_down_still_reads_the_registry(env):
 def test_model_omits_a_trial(env):
     r = submit(env, [study(1), study(2)], model(ans(1)))
     t2 = r["trials"][1]
-    assert (t2["verdict"], t2["code"]) == ("UNCLEAR", "S_MISSING")
+    # v2.3 (audit H3): no answer is not a ruling: nothing is written and the trial can be sent again
+    assert (t2["state"], t2["recorded"]) == ("NO_ANSWER", False) and env.c.totals()["trials"] == 1
+    assert submit(env, [study(2)], model(ans(2)))["trials"][0]["verdict"] == "MET"
 
 
 def test_model_garbage(env):
     r = submit(env, [study(1), study(2)], "I cannot help with that")
-    assert [t["code"] for t in r["trials"]] == ["S_MISSING", "S_MISSING"]
+    assert [t["state"] for t in r["trials"]] == ["NO_ANSWER", "NO_ANSWER"] and env.c.totals()["trials"] == 0
 
 
 def test_invented_quote_is_stored_as_unclear(env):
@@ -187,8 +194,10 @@ def test_check_preview(env):
 
 def test_reopen_needs_a_day(env):
     submit(env, [study(1, has_results=False)])
+    serve(env, [study(1, has_results=False, last_update="2022-01-10")])
+    env.c.reopen(nct(1), "")
     with pytest.raises(Exception, match="once a day"):
-        serve(env, [study(1)], answer=model(ans(1)))
+        serve(env, [study(1, last_update="2022-02-10")], answer=model(ans(1)))
         env.c.reopen(nct(1), "")
 
 
@@ -220,8 +229,9 @@ def test_extra_page_that_does_not_name_the_trial_is_ignored(env):
     warp(env, 86400)
     serve(env, [s], answer=model(ans(1, segment="X.extra", quote="the primary endpoint was met")),
           extra="<p>Some other trial: the primary endpoint was met.</p>")
-    r = env.c.reopen(nct(1), "https://pubmed.ncbi.nlm.nih.gov/31000009/")
-    assert r["trials"][0]["state"] == "NO_EVIDENCE"
+    with pytest.raises(Exception, match="does not name"):  # v2.3: no new evidence, nothing written
+        env.c.reopen(nct(1), "https://pubmed.ncbi.nlm.nih.gov/31000009/")
+    assert len(env.c.get_trial(nct(1))["history"]) == 1
 
 
 @pytest.mark.parametrize("url,msg", [("http://pubmed.ncbi.nlm.nih.gov/1", "https"), ("https://evil.example.com/x", "host"),
@@ -240,14 +250,15 @@ def test_reopen_unknown_trial(env):
 
 def test_reopen_limit(env):
     submit(env, [study(1)], model(ans(1)))
-    for _ in range(5):
+    for k in range(2):
         warp(env, 86400)
-        serve(env, [study(1)], answer=model(ans(1)))
+        serve(env, [study(1, last_update=f"2022-0{k + 1}-10")], answer=model(ans(1)))
         env.c.reopen(nct(1), "")
     warp(env, 86400)
-    with pytest.raises(Exception, match="at most 5"):
+    serve(env, [study(1, last_update="2022-05-10")], answer=model(ans(1)))
+    with pytest.raises(Exception, match="at most 2"):
         env.c.reopen(nct(1), "")
-    assert len(env.c.get_trial(nct(1))["history"]) == 6
+    assert len(env.c.get_trial(nct(1))["history"]) == 3
 
 
 def test_reopen_can_change_the_verdict_and_keeps_history(env):
@@ -355,5 +366,5 @@ def test_lapsed_registry_status_with_no_text_is_no_evidence(env):
 
 def test_rulings_record_the_contract_version(env):
     submit(env, [study(1)], model(ans(1)))
-    assert env.c.get_trial(nct(1))["rulings"][0]["version"].startswith("gen-for-med v2.2")
-    assert env.c.version().startswith("gen-for-med v2.2")
+    assert env.c.get_trial(nct(1))["rulings"][0]["version"].startswith("gen-for-med v2.3")
+    assert env.c.version().startswith("gen-for-med v2.3")

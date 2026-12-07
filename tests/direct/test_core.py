@@ -532,7 +532,8 @@ def test_groups_for_prompt(C):
 
 def good(C, **kw):
     t = {"nct": nct(1), "state": "RULED", "facts": {"nct": nct(1)}, "verdict": "MET", "design": "SUPERIORITY", "code": "", "quote": "p-value 0.003",
-         "segment": "R.result.1.analysis.1", "why": "", "model_verdict": "MET", "evidence_sha256": "0" * 64, "paper": None}
+         "segment": "R.result.1.analysis.1", "why": "", "model_verdict": "MET", "evidence_sha256": "0" * 64, "paper": None,
+         "context": "p-value 0.003 Hazard Ratio (HR) 0.71 (95% CI 0.58 to 0.86)"}
     t.update(kw)
     return {"batch": "OK", "trials": [t]}
 
@@ -621,7 +622,7 @@ def stop(C, why, verdict, **kw):
 
 
 def test_v2_version_constant(C):
-    assert C.VERSION.startswith("gen-for-med v2.2") and "rulebook v2" in C.build_prompt(["x"])
+    assert C.VERSION.startswith("gen-for-med v2.3") and "rulebook v2" in C.build_prompt(["x"])
 
 
 @pytest.mark.parametrize("why,verdict,code", [
@@ -745,10 +746,12 @@ def test_v22_quote_across_two_analyses_is_not_verbatim(C):
 
 
 def test_v22_ellipsis_pieces_in_order(C):
-    p = paper(abstract="The primary end point was disease-free survival. After a median of 5 years, disease-free survival was longer with exampletinib (hazard ratio 0.70; P=0.002).")
-    ok = "The primary end point was disease-free survival ... disease-free survival was longer with exampletinib"
+    p = paper(abstract="The primary end point was disease-free survival. After a median of 5 years, disease-free survival, the primary end point, was longer with exampletinib (hazard ratio 0.70; P=0.002).")
+    ok = "disease-free survival ... was longer with exampletinib"
     assert chk(C, ans(segment="P31000001.abstract", quote=ok), paper_rec=p, primaries=(("Disease-free survival", ""),))["verdict"] == "MET"
-    swapped = "disease-free survival was longer with exampletinib ... The primary end point was disease-free survival"
+    across = "The primary end point was disease-free survival ... disease-free survival, the primary end point, was longer"
+    assert chk(C, ans(segment="P31000001.abstract", quote=across), paper_rec=p, primaries=(("Disease-free survival", ""),))["code"] == "Q_NOT_ON_PAGE"
+    swapped = "was longer with exampletinib ... After a median of 5 years"
     assert chk(C, ans(segment="P31000001.abstract", quote=swapped), paper_rec=p, primaries=(("Disease-free survival", ""),))["code"] == "Q_NOT_ON_PAGE"
     invented = "The primary end point was disease-free survival ... overall survival was longer"
     assert chk(C, ans(segment="P31000001.abstract", quote=invented), paper_rec=p)["code"] == "Q_NOT_ON_PAGE"
