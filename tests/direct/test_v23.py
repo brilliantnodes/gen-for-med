@@ -268,3 +268,8 @@ def test_M6_plain_rule_reads_every_analysis_of_the_first_primary(C):
     a = [analysis(p=None, value="0.9"), analysis(p=None, value="0.8"), analysis(p=None, value="0.7"), analysis(p="0.01")]
     f = C.facts_of(study(results=[result(analyses=a)]))
     assert (f["naive"], f["naive_p"]) == ("MET", "0.01")
+
+
+def test_recorded_view_never_raises(env):
+    submit(env, [study(1)], model(ans(1)))
+    assert env.c.recorded(f"{nct(1)},{nct(2)}") == [nct(1)]

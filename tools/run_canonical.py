@@ -101,22 +101,15 @@ def counts(res) -> bool:
 
 
 def recorded(addr, ncts) -> set:
-    """Which of these trials the contract already holds (read back, one view per trial)."""
+    """Which of these trials the contract already holds (read back with the contract's own `recorded` view)."""
     c, _a = next(iter(S.ACCTS.values()))
-    out = set()
-    for n in ncts:
-        for i in range(6):
-            try:
-                c.read_contract(address=addr, function_name="get_trial", args=[n])
-                out.add(n)
-                break
-            except Exception as e:
-                if "not recorded" in str(e):
-                    break
-                if i == 5:
-                    raise
-                time.sleep(10)
-    return out
+    for i in range(6):
+        try:
+            return set(c.read_contract(address=addr, function_name="recorded", args=[",".join(ncts)]))
+        except Exception:
+            if i == 5:
+                raise
+            time.sleep(10)
 
 
 def next_batch(st, busy):

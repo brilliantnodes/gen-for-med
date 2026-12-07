@@ -1409,6 +1409,11 @@ class GenForMed(gl.Contract):
         return rec
 
     @gl.public.view
+    def recorded(self, ncts: str) -> list:
+        """Which of these registry numbers (a comma list, 1 to 10) the record holds; never raises for a missing one."""
+        return [n for n in _parse_ncts(ncts) if n in self.trials]
+
+    @gl.public.view
     def list_trials(self, start: int, count: int) -> list:
         if start < 0 or not 1 <= count <= 100:
             raise gl.vm.UserError("start >= 0 and count 1 to 100")
