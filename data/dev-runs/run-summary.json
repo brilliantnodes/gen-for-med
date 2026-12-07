@@ -1,0 +1,24 @@
+{
+ "judged": 1000,
+ "labels": {
+  "UNCLEAR": 410,
+  "MET": 244,
+  "STOPPED_OTHER": 45,
+  "NOT_MET": 207,
+  "MIXED": 29,
+  "NO_EVIDENCE": 22,
+  "STOPPED_FUTILITY": 33,
+  "STOPPED_EFFICACY": 3,
+  "STOPPED_SAFETY": 7
+ },
+ "unclear": 410,
+ "unclear_pct": 41.0,
+ "no_verdict": 432,
+ "no_verdict_pct": 43.2,
+ "unclear_outside_handcheck_pct": 40.9,
+ "pilot_unclear": "10/30",
+ "met_rate_decided": "247/523",
+ "transactions": 322,
+ "deploys": 57,
+ "gen_test": 37.9
+}

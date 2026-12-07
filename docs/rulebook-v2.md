@@ -1,4 +1,7 @@
-# Gen for Med rulebook (v2) for hand labels
+# Gen for Med rulebook (v2) for reference labels
+
+> Note added 7 Dec 2026: in this project the labellers were **AI agents** (separate Claude agents), not people, and no clinician has checked the labels. "Hand labels" below means these AI-made reference labels.
+
 
 Version 2, written 6 Dec 2026 by the adjudicator after both blind passes (pass 1, pass 2) under v1 and before
 adjudication. v1 (`docs/rulebook.md`) is unchanged and stays in force; v2 adds section 8 below, which

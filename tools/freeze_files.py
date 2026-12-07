@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Turn the browser export (data/selection/selection-v1.jsonl, made by tools/freeze_selection.js) into the frozen
-selection files: a CSV, a manifest with hashes and counts, and the draft hand-check list (50-60 trials, chosen by a
+selection files: a CSV, a manifest with hashes and counts, and the draft development (reference) list (50-60 trials, chosen by a
 fixed rule that over-samples hard cases and never looks at outcomes beyond the registry fields named below).
 
     python3 tools/freeze_files.py
@@ -38,7 +38,7 @@ def multi(r) -> bool:
     return r["n_primary_registered"] >= 2 or r["n_primary_results"] >= 2
 
 
-# Hand-check strata, in this order; a trial joins the first stratum it fits. Within a stratum: hash order
+# Development-set strata (the held-out set reuses them, tools/heldout.py), in this order; a trial joins the first stratum it fits. Within a stratum: hash order
 # (the same sha256 order as the selection). Quotas sum to 60. Only registry fields are used, never a verdict, and a
 # trial a validator has already read (any examples/live-*.json) is skipped, so the labels stay blind.
 STRATA = [

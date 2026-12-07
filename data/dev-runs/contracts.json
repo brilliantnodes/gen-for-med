@@ -1,0 +1,365 @@
+{
+ "about": "Development runs (contract v1 to v2.2) and withdrawn deployments. None of their verdicts is used on the site, the CLI or in the numbers; the record is the one canonical contract in docs/data/contract.json.",
+ "contracts": [
+  {
+   "contract": "0xA6298297Bef587A3A045Ddfe63ADeE068ab6ED70",
+   "run": "full-v2",
+   "file": "examples/run-full-v2.json"
+  },
+  {
+   "contract": "0xCdc9cE70df7E4E4714A94329e791C73110727C62",
+   "run": "full-v2",
+   "file": "examples/run-full-v2.json"
+  },
+  {
+   "contract": "0x99D89228F77efb4F04064675FB3889D6eEdD73Ea",
+   "run": "full-v2",
+   "file": "examples/run-full-v2.json"
+  },
+  {
+   "contract": "0xcE7f5f63F0F2a987BFD2E593a63E2Fb7b88BCF63",
+   "run": "full-v2",
+   "file": "examples/run-full-v2.json"
+  },
+  {
+   "contract": "0x78156ac75f7A00088A3A01DCe67B572EFe92EE23",
+   "run": "full-v2",
+   "file": "examples/run-full-v2.json"
+  },
+  {
+   "contract": "0x349075751D97392DEC6Fc2b721E2C36653E079Bc",
+   "run": "full-v2",
+   "file": "examples/run-full-v2.json"
+  },
+  {
+   "contract": "0x34fec9DD421D9879924e2C156817C119B341a4c0",
+   "run": "full-v2",
+   "file": "examples/run-full-v2.json"
+  },
+  {
+   "contract": "0x0f190e1C5646269c47b3B4B8302D4c0404Cd8009",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0xDCdd20aA0Ee215421de699a7410cC8c4d9E58ec1",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0x8d1b170816A517789708bfEE284B2147718ea4a5",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0x1aebAA1e6FB862044D14eab1A49991556D72dd49",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0x9C4d43c23dd18b5e35B17B4aAd8Dedb7eBa35E59",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0x6D655F5ca6205e37e8026C67B43124BC08981aFc",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0x4C8A462c2A9d11E50BA2B091330F4176bfcEabA2",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0x75c44FeB9D293b1648Ff65A46949b88cD2877a84",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0x06a1B9d55848FF49f610658855C9BB65842848c9",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0x206cf9bDab1704b014615aEE2346916beDF5A884",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0x1D0F913dD0C9cbA73311D906f3B3faac2f41C1b6",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0xB6E471B344eEcEB6bE9B6067022dFa2dED19333D",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0x278E4Fa5CA4a60bE627E9be5dc119408B5218e1C",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0x71B2de706F3c252cBA3Ae4f8b85A278F336eB0e4",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0x327d127084D6C057C8e9F8189c764d4e93dA6a85",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0xe1eb0f10A38c4C77e05690Dd00a9A27Cf92085Df",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0x6A9Dd1c829A4B11518546E107C1888BE8355dC56",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0x3298eee35b2C7c74bA832D95726A4505D878ecB6",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0x883122C5A8f19D8B38a9889fA8359aF1989a93E8",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0x43907C957f579A73Fe0dcE8AAbCBD81DC0191416",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0x218b805fAb5192366701322c3336054DD5Ee5F86",
+   "run": "full-v21",
+   "file": "examples/run-full-v21.json"
+  },
+  {
+   "contract": "0xb704dFeF055062D32DAAb3b85Cf8460b70DF4a34",
+   "run": "full-v2s5",
+   "file": "examples/run-full-v2s5.json"
+  },
+  {
+   "contract": "0xd7F5107fAB34afA5E87597fdb43196F4c2d67dd2",
+   "run": "full-v2s5",
+   "file": "examples/run-full-v2s5.json"
+  },
+  {
+   "contract": "0x377982F3A77958DAB6E1c96eD814e8Fb0f53c210",
+   "run": "full-v2s5",
+   "file": "examples/run-full-v2s5.json"
+  },
+  {
+   "contract": "0x4BBD5cDcb99bc6612a41f6812dC3E70a5c4EA73d",
+   "run": "full-v2s5",
+   "file": "examples/run-full-v2s5.json"
+  },
+  {
+   "contract": "0x5cDF8C569AdfE31153108E8537d2b5A1Ecb64CBA",
+   "run": "full-v2s5",
+   "file": "examples/run-full-v2s5.json"
+  },
+  {
+   "contract": "0x7E19B285DE38fd23ff5DE4340907B2b4b75cd1D1",
+   "run": "full-v2s5",
+   "file": "examples/run-full-v2s5.json"
+  },
+  {
+   "contract": "0x1854D77102434f0110e3dAe95Fcb0E199BE759ef",
+   "run": "full-v2s5",
+   "file": "examples/run-full-v2s5.json"
+  },
+  {
+   "contract": "0xa03873B98F63D33f86E488AE641f2F72591E0c92",
+   "run": "full-v2s5",
+   "file": "examples/run-full-v2s5.json"
+  },
+  {
+   "contract": "0xEC6Ccb57F4E135539471b4eef63b82a4903DD71B",
+   "run": "pilot-after",
+   "file": "examples/run-pilot-after.json"
+  },
+  {
+   "contract": "0x158d17026b2c56d7A71Da444A3438342D3c604DB",
+   "run": "pilot-after",
+   "file": "examples/run-pilot-after.json"
+  },
+  {
+   "contract": "0x25f5aa7AB246F35D09515b875D190340F8f96284",
+   "run": "pilot-after",
+   "file": "examples/run-pilot-after.json"
+  },
+  {
+   "contract": "0x97332cC08623E3722A61125Fee4A99f4671091f7",
+   "run": "pilot-after",
+   "file": "examples/run-pilot-after.json"
+  },
+  {
+   "contract": "0xfa3292056f3255a80e9883064C1383CeD6A65f8a",
+   "run": "pilot-before",
+   "file": "examples/run-pilot-before.json"
+  },
+  {
+   "contract": "0xC9C1bF962a476350d4e4f21FC831Baea9706F0C6",
+   "run": "pilot-before",
+   "file": "examples/run-pilot-before.json"
+  },
+  {
+   "contract": "0x415F5E2fb68a78276BB4826c2056E398E90Dab33",
+   "run": "pilot-before",
+   "file": "examples/run-pilot-before.json"
+  },
+  {
+   "contract": "0xb3400c3EF8AB426046cB456CCBdfd67aDecaA586",
+   "run": "rerun-v22",
+   "file": "examples/run-rerun-v22.json"
+  },
+  {
+   "contract": "0x71E116F58b389E00f9aCC349b523dFC4C6D421c3",
+   "run": "rerun-v22",
+   "file": "examples/run-rerun-v22.json"
+  },
+  {
+   "contract": "0x78Fdd3fd23978e6588D649c9F6BdE9f24492Db95",
+   "run": "rerun-v22",
+   "file": "examples/run-rerun-v22.json"
+  },
+  {
+   "contract": "0x9bfe18b761F16eB2a2690FD59bd2BA8B4561C13D",
+   "run": "rerun-v22",
+   "file": "examples/run-rerun-v22.json"
+  },
+  {
+   "contract": "0xfC39BaAfE566A5a72b69d225D43F8a9C358931a7",
+   "run": "rerun-v22",
+   "file": "examples/run-rerun-v22.json"
+  },
+  {
+   "contract": "0x7AF90E47fE84Bc47A8E2d02C4B34c2a18Eeee7e5",
+   "run": "rerun-v22",
+   "file": "examples/run-rerun-v22.json"
+  },
+  {
+   "contract": "0x3e0F50C59f77544d1f4996Ed67De11d89E31620b",
+   "run": "rerun-v22",
+   "file": "examples/run-rerun-v22.json"
+  },
+  {
+   "contract": "0xb9E2f595E3639a0FCADdb2B1E19D73ce1e8a25ef",
+   "run": "rerun-v22",
+   "file": "examples/run-rerun-v22.json"
+  },
+  {
+   "contract": "0x6022EC33BE6056F9944df65A4ae8BF34a9ef47e3",
+   "run": "rerun-v22",
+   "file": "examples/run-rerun-v22.json"
+  },
+  {
+   "contract": "0x09FAb8e4AF66582C80F60d3b71412958Fba43Fb3",
+   "run": "rerun-v22",
+   "file": "examples/run-rerun-v22.json"
+  },
+  {
+   "contract": "0x4C04520d5fb9Be6c0D59fD7C657B5dc962F4D67f",
+   "run": "rerun-v22",
+   "file": "examples/run-rerun-v22.json"
+  },
+  {
+   "contract": "0x8DedE333782F2104e8fD4Ffc15f9135211451D0E",
+   "run": "rerun-v22",
+   "file": "examples/run-rerun-v22.json"
+  },
+  {
+   "contract": "0x7549D0f0B8d8DCa200c36b7b756a6A406E899CE5",
+   "run": "rerun-v22",
+   "file": "examples/run-rerun-v22.json"
+  },
+  {
+   "contract": "0xcCA0B60688BcB2560C82f3d06D90F002f23f95Cd",
+   "run": "live-l1",
+   "file": "examples/live-l1.json"
+  },
+  {
+   "contract": "0x6F46d88d80F777e9a7442949c5B72A8812Ed437f",
+   "run": "live-l1b",
+   "file": "examples/live-l1b.json"
+  },
+  {
+   "contract": "0xd8c6b06af2e118002f22f8F3d5c3C11F0D93Df10",
+   "run": "live-l1c",
+   "file": "examples/live-l1c.json"
+  },
+  {
+   "contract": "0x85F02885DD3d26Ef78c721c2DfceE94b23A4EC53",
+   "run": "live-l1d",
+   "file": "examples/live-l1d.json"
+  },
+  {
+   "contract": "0x8a023cA31787918fBA7229d1e5Eafe5969f2Dc45",
+   "run": "live-l1e",
+   "file": "examples/live-l1e.json"
+  },
+  {
+   "contract": "0xE0b5681188Aa1B3079508527edEa2433ECB0e654",
+   "run": "live-l1f",
+   "file": "examples/live-l1f.json"
+  },
+  {
+   "contract": "0x7db5a24af22efa58D5a00897cB211115FC792a63",
+   "run": "live-l1g",
+   "file": "examples/live-l1g.json"
+  },
+  {
+   "contract": "0x8E9f07236365B4a4D6D15FEaF605AC4468523883",
+   "run": "live-relyvrio",
+   "file": "examples/live-relyvrio.json"
+  },
+  {
+   "contract": "0xE737fCe34Da53A273fDb59aC5C3547080d2eDeFf",
+   "run": "live-relyvrio2",
+   "file": "examples/live-relyvrio2.json"
+  },
+  {
+   "contract": "0x36911074f3498bFe27123C56492B4B86D17891A4",
+   "run": "live-relyvrio3",
+   "file": "examples/live-relyvrio3.json"
+  },
+  {
+   "contract": "0xfCEe14c766938aF12A607D85D100a73A96526872",
+   "run": "live-relyvrio4",
+   "file": "examples/live-relyvrio4.json"
+  },
+  {
+   "contract": "0x6f09f408b49a74eBc64a01B69491B004d3362811",
+   "run": "live-relyvrio5",
+   "file": "examples/live-relyvrio5.json"
+  },
+  {
+   "contract": "0x4cE846197580169a3f571A4fe7C6D2c7cB7de1Ae",
+   "run": "live-relyvrio6",
+   "file": "examples/live-relyvrio6.json"
+  },
+  {
+   "contract": "0xecab5a116aa70E58d77c30bB86dDc7eCCAB6C62E",
+   "run": "live-s1",
+   "file": "examples/live-s1.json"
+  },
+  {
+   "contract": "0x61F9010a7b3ccCAAF0134Bfd91475b21BD6dd3f0",
+   "run": "forecast board v1 (withdrawn)",
+   "file": "data/forecast/board-v1.json"
+  },
+  {
+   "contract": "0x8aa3f56FB56a229eb653057604657a1A8062eB1f",
+   "run": "canonical-v23 first deploy (0 trials, redeployed)",
+   "file": "examples/run-canonical-v23.json"
+  }
+ ]
+}

@@ -5,7 +5,9 @@
     python tools/gfm.py tally endpoint_type [--contract 0x...]
     python tools/gfm.py rates area [--contract 0x...]              # counts -> met-rates with Wilson 95% intervals
     python tools/gfm.py export [--contract 0x...] [--out docs/data] # verdicts.json and verdicts.csv (CC BY 4.0)
-    python tools/gfm.py submit NCT...,NCT... --contract 0x...       # uses a throwaway Studio account (test GEN only)
+    python tools/gfm.py submit NCT...,NCT...                        # uses a throwaway Studio account (test GEN only)
+
+Every command uses the one canonical record (docs/data/contract.json) unless --contract is given.
 
 Needs genlayer-py 0.19 (requirements-live.txt). Reads need no key. `submit` creates a throwaway Studio account,
 funds it from Studio's faucet and keeps its key in LIVE_KEY_DIR (never printed). Research record, not medical advice.
@@ -17,6 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
 DEFAULT = ROOT / "docs" / "data" / "contract.json"   # {"network": "studionet", "address": "0x..."}
 MET_LIKE = ("MET", "STOPPED_EFFICACY")
 DECIDED = ("MET", "NOT_MET", "MIXED", "STOPPED_EFFICACY", "STOPPED_FUTILITY", "STOPPED_SAFETY")
@@ -62,25 +65,11 @@ def view(addr, fn, fargs):
 
 
 def export(addr, out: Path):
+    """The same export the site uses (tools/readback.py): every trial with its CURRENT ruling, read back from the contract."""
+    import readback
+    rows, totals, version = readback.read_all(addr)
     out.mkdir(parents=True, exist_ok=True)
-    rows, start = [], 0
-    while True:
-        page = view(addr, "list_trials", [start, 100])
-        if not page:
-            break
-        for r in page:
-            t = view(addr, "get_trial", [r["nct"]])
-            cur = t["rulings"][-1]
-            f = t["facts"]
-            rows.append({"nct": t["nct"], "state": t["state"], "verdict": t.get("verdict", ""), "design": t.get("design", ""),
-                         "code": cur.get("code", ""), "model_verdict": cur.get("model_verdict", ""), "quote": cur.get("quote", ""),
-                         "segment": cur.get("segment", ""), "why": cur.get("why", ""), "paper_pmid": (cur.get("paper") or {}).get("pmid", ""),
-                         "ruling": cur["seq"], "rulings": len(t["rulings"]), "registry_last_update": cur.get("registry_last_update", ""),
-                         "phase": f.get("phase", ""), "area": f.get("area", ""), "endpoint_type": f.get("endpoint_type", ""),
-                         "sponsor_class": f.get("sponsor_class", ""), "naive": f.get("naive", ""), "naive_p": f.get("naive_p", ""),
-                         "title": f.get("title", "")})
-        start += len(page)
-    (out / "verdicts.json").write_text(json.dumps({"contract": addr, "licence": "CC BY 4.0", "rows": rows}, indent=1))
+    (out / "verdicts.json").write_text(json.dumps({"contract": addr, "version": version, "licence": "CC BY 4.0", "rows": rows}, indent=1))
     with open(out / "verdicts.csv", "w", newline="") as fh:
         if rows:
             w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
@@ -96,7 +85,11 @@ def main():
         return
     cmd = a[0]
     if cmd == "lookup":
-        print(json.dumps(view(address(a), "get_trial", [a[1].upper()]), indent=1))
+        n = a[1].upper()
+        if not view(address(a), "recorded", [n]):
+            print(f"{n} is not in the record yet. Anyone can add it: python tools/gfm.py submit {n}")
+            return
+        print(json.dumps(view(address(a), "get_trial", [n]), indent=1))
     elif cmd == "tally":
         print(json.dumps(view(address(a), "tally", [a[1]]), indent=1))
     elif cmd == "rates":

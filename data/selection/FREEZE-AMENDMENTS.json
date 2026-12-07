@@ -1,0 +1,14 @@
+{
+ "about": "Changes made after the selection freeze (6 Dec 2026 16:40 UTC). FREEZE.json is restored to its frozen form (commit 2607a1d); the selection files themselves (selection-v1.jsonl, selection-v1.csv, ncts-v1.txt) never changed and still match its hashes.",
+ "amendments": [
+  {"commit": "31afa87", "at_dubai": "2026-12-06 21:26",
+   "what": "The draft development (hand-check) list was regenerated so that no trial any validator had already read in a live test run is in it; 12 such trials were excluded and the strata stayed the same.",
+   "handcheck_sha256_before": "787b03d6a1cc2ea5867b1e54066d51fd11a6aca45c972d5575f1003527e36060",
+   "handcheck_sha256_after": "19b79e14a278cd37281f78433f75936154b6692edcf09168e4461d86fd9009df",
+   "handcheck_excluded_already_read_live": ["NCT00064077", "NCT00601900", "NCT01231906", "NCT01345175", "NCT01404260", "NCT01806259",
+                                            "NCT01931150", "NCT02429427", "NCT03093207", "NCT03127514", "NCT05021536", "NCT06509880"]},
+  {"commit": "5a49985", "at_dubai": "2026-12-07 10:00",
+   "what": "A held-out reference set of 60 was drawn from the frozen selection by tools/heldout.py (same strata, new hash salt 'gen-for-med|heldout|v1|'), excluding the development 60, the live-test trials and the coverage pilot.",
+   "heldout_list_sha256": "d09b14845c5d235fc95cb1472637f35a5d9d8850d08d8a9413c72161518042ff"}
+ ]
+}

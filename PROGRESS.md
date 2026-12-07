@@ -35,7 +35,7 @@ Project week: Mon 7 Dec 04:00 to Mon 14 Dec 03:59. Build by Tue 8 Dec; trial run
 - 21:22 Rulebook v1 and DESIGN.md. 21:26 README, SKILL.md, CLI, site skeleton. Hand-check draft regenerated so that
   no trial any validator has read is in it (12 such trials excluded; strata unchanged).
 
-- 21:36-22:06 Coverage work (coordinator's request): a second paper from each trial's own Europe PMC search,
+- 21:36-22:06 Coverage work (project owner's request): a second paper from each trial's own Europe PMC search,
   open-access full-text Results paragraphs, single-arm threshold rule, per-protocol/subgroup trap, lapsed registry
   status read after the trial's own completion month. Checkpointed runner `tools/run.py` (several contracts in
   parallel, resumable in short chunks, every tx hash recorded in `examples/run-<tag>.json`).
@@ -60,7 +60,7 @@ Project week: Mon 7 Dec 04:00 to Mon 14 Dec 03:59. Build by Tue 8 Dec; trial run
   (41%), NO_EVIDENCE 22. Met-rate among decided verdicts: 247/523. 10 trials accepted on 0x4C8A462c were missing from
   that contract's state when read back and were re-judged on fresh v2.1 contracts (noted in the run file).
 - Coverage pilot on v2.1: 10/30 UNCLEAR (33%), the same as before the coverage work (10/30), under the stricter
-  rulebook v2. The coordinator's target (35% or less) is met on the pilot but not across the 1,000 (41%). Main UNCLEAR
+  rulebook v2. The project target (35% or less) is met on the pilot but not across the 1,000 (41%). Main UNCLEAR
   reasons: the models abstain (M_UNCLEAR, about half), quotes not word for word on the page, quotes not about the
   primary outcome.
 - Accuracy on the 60 hand-checked trials (eval/ACCURACY.md): validators right overall 42/60 (70%), plain rule 18/60 (30%).
@@ -81,11 +81,11 @@ Project week: Mon 7 Dec 04:00 to Mon 14 Dec 03:59. Build by Tue 8 Dec; trial run
   about 4 hours serial (2 to 9), or about 1 to 2.5 hours on 4 contracts in parallel, plus about 20% resends.
 - GEN: Studio charges the fee estimate, 0.1 test GEN per transaction (faucet-funded, free): about 10 to 12 GEN for 100
   batches plus resends. Bradbury was not used: no funded Bradbury key is on disk. A Bradbury showcase needs a funded
-  testnet account set up by Petros (key kept off chat).
+  testnet account set up by the project owner (key kept off chat).
 
 ## Next
 
 1. Freeze the prompt and contract (v1) and deploy one production contract per 25 batches; run the 1,000.
 2. Blind labelling of the 60 hand-check trials (two passes, kappa), then the accuracy tables.
 3. Forecast board: 15-20 ongoing trials that finished enrolling, with met-rate base rates (Del Paggio).
-4. Enable GitHub Pages on `docs/` (Petros), Medium article, X post, video and thumbnail.
+4. Enable GitHub Pages on `docs/` (project owner), Medium article, X post, video and thumbnail.

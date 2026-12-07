@@ -1,20 +1,22 @@
 ---
 name: gen-for-med
-description: Look up or submit whether a finished clinical trial met its primary endpoint, using the Gen for Med GenLayer contract (a consensus-checked research record with a quote per verdict). Use for questions like "did NCT02429427 meet its primary endpoint?", "add these trials to the record", or "what share of PFS-primary phase 3 trials met their goal?". Research record, not medical advice.
+description: Look up or add whether a finished clinical trial met its main goal (primary endpoint), using the Gen for Med GenLayer contract (one open research record, checked by several AI validators, with the number or sentence each verdict rests on). Use for questions like "did NCT02429427 meet its primary endpoint?", "add these trials to the record", or "what share of PFS-primary phase 3 trials met their goal?". Research record, not medical advice.
 ---
 
 # Gen for Med skill
 
 Gen for Med is an Intelligent Contract on GenLayer. For each finished trial (by ClinicalTrials.gov number) several
-validators running different AI models agree on a verdict and a design type, each with a quote that code checked is
-on the fetched record and about the primary outcome. Registry facts (phase, status, sponsor class, area, enrolment,
-dates, the plain p < 0.05 rule) are computed by code.
+validators, each running its own AI model, must agree on a verdict and a design type. Each verdict stores the quote it
+rests on and that quote in place (the whole posted analysis or the paper sentence); code checked the quote is on the
+fetched record and about the main goal. Registry facts (phase, status, sponsor class, area, enrolment, dates, the
+plain p < 0.05 rule) are computed by code. Not medical advice.
 
 ## Where
 
-- Network: GenLayer Studio (studionet), RPC `https://studio.genlayer.com/api`.
-- Contract address: `docs/data/contract.json` in https://github.com/brilliantnodes/gen-for-med (field `address`).
-- Dataset: `docs/data/verdicts.csv` and `verdicts.json` (CC BY 4.0); the frozen selection in `data/selection/`.
+- Network: GenLayer Studio (studionet, a test network), RPC `https://studio.genlayer.com/api`.
+- The one record: `docs/data/contract.json` in https://github.com/brilliantnodes/gen-for-med (field `address`). All
+  1,000 frozen trials, the held-out check and the forecast board are on that one contract, written by one code version.
+- Dataset: `docs/data/verdicts.csv` and `verdicts.json` (CC BY 4.0), read back from that contract only.
 
 ## Read (no key needed)
 
@@ -24,28 +26,33 @@ With genlayer-py 0.19 (`pip install genlayer-py==0.19.2`):
 from genlayer_py import create_account, create_client
 from genlayer_py.chains import studionet
 c = create_client(chain=studionet, account=create_account())
-t = c.read_contract(address=ADDR, function_name="get_trial", args=["NCT02429427"])
-# t["state"]: RULED | NO_EVIDENCE | NOT_ELIGIBLE | NOT_FOUND
+if c.read_contract(address=ADDR, function_name="recorded", args=["NCT02429427"]):   # never raises
+    t = c.read_contract(address=ADDR, function_name="get_trial", args=["NCT02429427"])
+    cur = next(r for r in t["rulings"] if r["seq"] == t["current"])                    # the current ruling
+# t["state"]: RULED | NO_EVIDENCE
 # t["verdict"]: MET | NOT_MET | MIXED | STOPPED_EFFICACY | STOPPED_FUTILITY | STOPPED_SAFETY | STOPPED_OTHER | UNCLEAR
-# t["rulings"][-1]["quote"], ["segment"] (R.* = registry, P<pmid>.* = paper), ["why"], ["code"] (why code made it UNCLEAR)
+# cur["quote"], cur["context"] (the quote in place), cur["segment"] (R.* registry, P<pmid>.* paper), cur["why"], cur["code"]
 ```
 
 Or the CLI: `python tools/gfm.py lookup NCT02429427`, `python tools/gfm.py rates endpoint_type`.
 
 Other views: `list_trials(start, count)`, `totals()`, `tally(dimension)` with dimension one of area, phase,
 endpoint_type, modality, sponsor_class, biomarker_words, ni_words, design, status, has_results, enrollment_band,
-primary_completion_year; `forecast_board()`; `check_preview(study_json, paper_json, answer_json)`.
+primary_completion_year; `forecast_board()`; `check_preview(study_json, paper_json, answer_json)`; `get_ruling(seq)`.
 
-## Write
+## Write (anyone, no permission needed)
 
-- `submit("NCT...,NCT...")`: 1-10 finished trials not yet recorded. One transaction; takes 1-6 minutes on Studio.
-- `reopen("NCT...", "https://pubmed.ncbi.nlm.nih.gov/...")`: new evidence for a recorded trial (once a day, at most 5
-  times; allow-listed hosts only; the page must name the NCT id). The old ruling is kept.
-- `seal_forecast("NCT...", prob_bp, "formula in words")`: before the trial is ruled; scored by code later.
+- `submit("NCT...,NCT...")`: 1-10 trials not yet recorded. One transaction; 2-8 minutes on Studio. Trials that are not
+  finished or not on the registry, and trials the AI gave no answer for, are not written and can be sent again.
+- `reopen("NCT...", url)`: only with new evidence. Either `url` is a page on an allow-listed host that names the NCT
+  number and was not used for this trial before, or `url` is "" and the registry record changed since the last ruling.
+  At most 2 reopens per account per trial, once a day. An undecided result never replaces a decided verdict; every
+  ruling stays in the history.
+- `seal_forecast("NCT...", prob_bp, "formula in words")`: before the trial is judged; scored by code later.
 
 ## How to answer people
 
-- Say "met its primary endpoint" / "did not meet its primary endpoint". Never "the drug works" or "failed drug".
-- Always give the quote and its source, and say UNCLEAR plainly when that is the record.
-- For rates, give the interval and say "linked to, not caused by; small numbers".
+- Say "met its main goal (primary endpoint)" / "did not meet its primary endpoint". Never "the drug works" or "failed drug".
+- Give the quote with its context and source, and say "undecided" plainly when that is the record.
+- For rates, give the 95% range and the number undecided, and say "linked to, not caused by".
 - Add: "Research record, not medical advice."

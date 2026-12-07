@@ -1,6 +1,9 @@
-# Gen for Med rulebook (v1) for hand labels
+# Gen for Med rulebook (v1) for reference labels
 
-Version 1, written 6 Dec 2026, **before any hand label**. It tells a human labeller how to decide, for one finished
+> Note added 7 Dec 2026: in this project the labellers were **AI agents** (separate Claude agents), not people, and no clinician has checked the labels. "Hand labels" below means these AI-made reference labels.
+
+
+Version 1, written 6 Dec 2026, **before any hand label**. It tells a labeller how to decide, for one finished
 trial, whether it met its primary endpoint. The validators' prompt states the same rules in short form. If the
 rulebook and the prompt ever disagree, the rulebook wins and the prompt is fixed in a new contract version.
 

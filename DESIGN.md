@@ -9,7 +9,8 @@ advice. Test GEN only; no money, no token, no trading.
 submit("NCT02429427,NCT01806259,...")      ->  per trial: state, verdict, design, quote, segment, ruling number
 get_trial("NCT02429427")                   ->  registry facts (code) + every ruling with its quote and evidence hash
 tally("endpoint_type")                     ->  {"PFS": {"MET": 61, "NOT_MET": 40, ...}, "OS": {...}}
-reopen("NCT01404260", "https://pubmed.ncbi.nlm.nih.gov/.../")   ->  a new ruling; the old one stays in history
+reopen("NCT01404260", "https://pubmed.ncbi.nlm.nih.gov/.../")   ->  only with new evidence; the old ruling stays in history
+recorded("NCT02429427,NCT05021536")        ->  which of these the record holds (never raises)
 seal_forecast("NCT0XXXXXXX", 5800, "Del Paggio PFS base rate ...")   ->  sealed now, scored by code later
 ```
 
@@ -17,6 +18,10 @@ seal_forecast("NCT0XXXXXXX", 5800, "Del Paggio PFS base rate ...")   ->  sealed 
 rates (BIO/Informa/QLS) come from paid databases and count whether a drug moved to the next phase, not whether a trial
 met its endpoint. Open machine-learning labels are weak (CTO: automated, partly trained to match TOP) or licensed for
 non-commercial use only (TOP). Press releases blur misses into wins (spin in 47% of press releases, Yavchitz 2012).
+
+**One record (v2.3, audit C1).** Every verdict on the site, the CLI and the dataset is read back from ONE contract
+(`docs/data/contract.json`), written by one code version (v2.3). The earlier development runs (v1 to v2.2, 57
+throwaway contracts) are listed in `data/dev-runs/` and are not used.
 
 **Solution.** Anyone submits finished trials by registry number. Each GenLayer validator, running its own model,
 fetches the record itself (ClinicalTrials.gov API v2; the results paper from Europe PMC) and must agree a verdict and
@@ -28,7 +33,7 @@ biomarker words, the plain p < 0.05 rule) is computed by code from the registry 
 
 | verdicts (validators) | designs (validators) | states (code, no model) |
 |---|---|---|
-| MET, NOT_MET, MIXED, STOPPED_EFFICACY, STOPPED_FUTILITY, STOPPED_SAFETY, STOPPED_OTHER, UNCLEAR | SUPERIORITY, NON_INFERIORITY (equivalence too), SINGLE_ARM, OTHER | RULED (read by validators), NO_EVIDENCE (no posted results, no paper, no stop reason), NOT_ELIGIBLE (not interventional; or not completed/terminated, except a registry status that lapsed to "unknown" or "active, not recruiting" after the trial's own primary completion month), NOT_FOUND |
+| MET, NOT_MET, MIXED, STOPPED_EFFICACY, STOPPED_FUTILITY, STOPPED_SAFETY, STOPPED_OTHER, UNCLEAR | SUPERIORITY, NON_INFERIORITY (equivalence too), SINGLE_ARM, OTHER | RULED (read by validators), NO_EVIDENCE (no posted results, no paper, no stop reason). Never written (v2.3): NOT_ELIGIBLE (not interventional; or not completed/terminated, except a registry status that lapsed to "unknown" or "active, not recruiting" after the trial's own primary completion month), NOT_FOUND, NO_ANSWER (the model call failed or gave no answer for the trial) |
 
 Definitions are in `docs/rulebook.md` (v1) and `docs/rulebook-v2.md` (v2 adds 14 rules written after the two blind
 labelling passes); the prompt of contract v2 and later carries a short form of v2. Every ruling stores the contract
@@ -39,18 +44,22 @@ version (`version` view). Earlier versions are in `contracts/archive/`.
 Writes:
 - `submit(ncts)`: a comma list of 1-10 registry numbers (NCT + 8 digits, distinct, not yet recorded). One
   `gl.vm.run_nondet_unsafe` per transaction. A registry failure writes nothing (`FETCH_FAILED`), so the trials stay open.
-- `reopen(nct, extra_url)`: a recorded trial, at most 5 times, at most once a day. Optional `extra_url` on an
-  allow-list (clinicaltrials.gov, www.ebi.ac.uk, europepmc.org, pubmed / pmc / www.ncbi.nlm.nih.gov, www.fda.gov,
-  www.ema.europa.eu); its text is used only if it names the trial's NCT id. The new ruling becomes current; the old
-  ruling stays in the history.
+- `reopen(nct, extra_url)` (v2.3, audit H8): a recorded trial, **only with new evidence**: either `extra_url`, a page
+  on an allow-list (clinicaltrials.gov, www.ebi.ac.uk, europepmc.org, pubmed / pmc / www.ncbi.nlm.nih.gov,
+  www.fda.gov, www.ema.europa.eu) that names the trial's NCT id and was not used for this trial before; or no url and a
+  registry `last_update` newer than the current ruling's. Otherwise the transaction is refused and nothing is
+  written. At most 2 reopens per account per trial, at most once a day per account (a per-trial limit let one account
+  use it up). A new decided verdict becomes current; a new UNCLEAR or NO_EVIDENCE is kept in the history but never
+  replaces a decided verdict.
 - `seal_forecast(nct, prob_bp, formula)`: deterministic. A probability (basis points) that the trial will be MET, with
   the formula in words, only before the trial is ruled; one per account per trial.
 
-Views: `get_trial`, `get_ruling`, `list_trials(start, count)`, `totals`, `tally(dimension)` (integer counts per
+Views: `recorded(ncts)`, `get_trial`, `get_ruling`, `list_trials(start, count)`, `totals`, `tally(dimension)` (integer counts per
 group: area, phase, endpoint_type, modality, sponsor_class, biomarker_words, ni_words, design, status, has_results,
 enrollment_band, primary_completion_year), `forecast_board` (Brier score in units of 1e-8 once ruled; MET and
 STOPPED_EFFICACY score 1; NOT_MET, MIXED, STOPPED_FUTILITY, STOPPED_SAFETY score 0; STOPPED_OTHER and UNCLEAR stay
-unscored), `check_preview(study_json, paper_json, answer_json)` (the code checks with no model or fetch).
+unscored), `check_preview(study_json, paper_json, answer_json)` (the code checks with no model or fetch; v2.3 applies the same
+month rule for lapsed registry statuses as `submit`).
 
 **Appeals are two different things.** (1) GenLayer's native appeal: during the finality window anyone can appeal a
 `submit` or `reopen` transaction through the consensus layer; more validators re-judge the *same* input. No contract
@@ -78,13 +87,20 @@ page); the previous ruling is kept.
    between two lines carrying a tag hashed from the evidence; the prompt says text inside the fence is data. Page text
    is NFKC-normalised, with zero-width and bidi characters removed.
 5. **Code checks** (`check_trial`). A verdict becomes UNCLEAR, with a code, if:
-   - `S_SCHEMA` / `S_MISSING`: not a valid verdict and design, or no answer for the trial;
+   - `S_SCHEMA`: not a valid verdict and design (v2.3: a trial with NO answer is NO_ANSWER and is not written);
    - `Q_SHORT`: the quote is under 12 or over 320 characters;
    - `Q_NOT_ON_PAGE`: the quote's words are not, in order, inside one segment (the segment id is a hint: if the words
-     are inside another segment, that segment is used);
+     are inside another segment, that segment is used; v2.2: or across one rendered posted analysis). A quote with
+     "..." (v2.3, audit H2) is accepted only if every piece has at least 2 words, all pieces lie in ONE sentence in
+     order, at most 80 characters are skipped each time, and the skipped text holds no negation, hedge or contrast
+     word (not, no, never, without, fail..., trend..., non..., secondary, exploratory, subgroup, but, however,
+     although, whereas, while, except);
    - `Q_NOT_PRIMARY`: the quote is not about a primary outcome (it must come from a primary-outcome segment, say
      "primary endpoint/outcome", use the name of a primary endpoint type such as "progression-free", or share a
-     distinctive word with a registered primary outcome);
+     distinctive word with a registered primary outcome). For a paper quote, the quote's own sentence (at most two
+     sentences, v2.3) may name the endpoint. v2.3: "hazard ratio ... death" counts as overall survival only as "death
+     from any cause", and the weak aliases (that one, a bare "survival", a bare "death") never count when the quote
+     mentions progression, relapse, recurrence or an event-free endpoint;
    - `Q_SECONDARY`: the quote speaks of a secondary, exploratory, subgroup, post-hoc or per-protocol result;
    - `Q_VALUES_ONLY`: MET, NOT_MET or MIXED resting only on one group's number (single-arm designs excepted);
    - `Q_HEDGE`: MET (or STOPPED_EFFICACY) quoting "trend", "numerically", "did not reach", "not statistically
@@ -100,21 +116,33 @@ page); the previous ruling is kept.
      descriptive or exploratory estimates; `Q_SAFETY_ONLY` when every registered primary is a safety outcome and no
      margin is used; `Q_NO_THRESHOLD` for a single-arm verdict when no prespecified rate is stated anywhere in the
      primary-outcome or paper segments. A stop reason may sit in the clause next to the quote (within 220 characters);
-   - `C_REGISTRY_CONFLICT`: MET with design SUPERIORITY while every posted primary p-value is 0.05 or higher.
-   The model's own verdict is kept as `model_verdict`, so every downgrade is visible.
+   - `C_REGISTRY_CONFLICT`: MET with design SUPERIORITY while every posted primary p-value is 0.05 or higher;
+   - `Q_DIRECTION` (v2.3, audit H7): MET or STOPPED_EFFICACY resting on a posted analysis whose hazard ratio is above 1
+     with its whole interval above 1, when nothing in the analysis says which group it favours (it may be a
+     significant result against the drug).
+   The model's own verdict is kept as `model_verdict`, so every downgrade is visible. v2.3 (audit L7) also stores the
+   quote **in place** (`context`, at most 600 characters): the whole posted analysis (p-value, estimate with interval,
+   method, hypothesis, comments) for a registry quote, or the sentence(s) holding a paper quote.
 
 ## 5. Consensus
 
 `gl.vm.run_nondet_unsafe(leader_fn, validator_fn)`. The validator:
 1. checks the leader's result shape (`well_formed`: known states, verdicts, designs and codes; bounded strings; no
    extra keys; the trial list exactly the submitted list in order);
-2. accepts a leader `FETCH_FAILED` (nothing is written);
+2. accepts a leader `FETCH_FAILED` (nothing is written), and a leader's NO_ANSWER for a trial when the facts match
+   (nothing is written for that trial; v2.3, audit H3);
 3. fetches the batch itself; its registry **facts and state** for each trial must equal the leader's exactly;
 4. checks each leader quote on its own copy of the evidence, with no model: the code must give the leader's verdict,
-   design and segment (a leader cannot store a quote that is not on the page or not about the primary outcome);
+   design, segment and stored context (a leader cannot store a quote that is not on the page or not about the primary
+   outcome, nor a forged context);
 5. reads with its own model, applies the same checks, and requires, for every trial the leader did not mark UNCLEAR,
-   the **same verdict and the same design**. A leader's UNCLEAR is accepted by anyone: abstaining only costs coverage
-   and the trial can be reopened.
+   the **same verdict and the same design**. A leader's UNCLEAR is accepted by anyone: abstaining only costs coverage,
+   and it never replaces a decided verdict. A validator whose own model gave no answer cannot confirm a decided
+   leader verdict (it votes no).
+
+The runner (`tools/run_canonical.py`) counts a transaction only when Studio reports `result_name` MAJORITY_AGREE (the
+v2.2 runner counted any FINALIZED status, which let three batches without agreement through: audit H3). The published
+data are read back from the contract, never taken from receipts. Agreement is per transaction (up to 5 trials).
 
 Consensus is narrowed to {verdict, design} on purpose (review point 7): exact agreement on many model fields fails
 too often, and everything else is code.
@@ -134,7 +162,11 @@ The plan was 850 + 150; only 114 ALS trials exist under the rule, so the gap wen
 
 ## 7. Registry-derived features (code)
 
-`facts_of` (contract) and `tools/freeze_selection.js` (selection) apply the same keyword rules:
+`facts_of` (contract) and `tools/freeze_selection.js` (selection) apply the same keyword rules, with two known
+differences (audit M6): (a) a cancer trial whose conditions and title match no area word is OTHER_ONCOLOGY in the
+selection (which knows the cohort) but OTHER on chain; (b) up to v2.2 the contract's plain rule looked at only the first
+3 posted analyses (2 trials differed); v2.3 reads all of them, as the selection does. The dashboard groups trials by
+the facts stored on chain, so the contract's own `tally` gives the same counts.
 - endpoint type of the first primary outcome: OS, PFS (incl. time to progression), EFS_DFS, PCR, RESPONSE, FUNCTION
   (ALSFRS-R, vital capacity, strength), SURVIVAL_OTHER, SAFETY, SYMPTOM_SUPPORTIVE, PK, OTHER;
 - area from conditions and title: ALS, BREAST, LUNG, COLORECTAL, PROSTATE, HEMATOLOGIC, GI_OTHER, GENITOURINARY,
@@ -150,15 +182,23 @@ These are grouping labels, not clinical judgements.
 
 ## 8. Evaluation (the headline science)
 
-The headline is **how often the plain p < 0.05 rule disagrees with the validators on hard cases**, measured against a
-hand-checked set, not "what works".
-- Hand-check set: 60 trials drawn by a fixed rule from the frozen selection that over-samples hard cases
+The headline is **how often the validators and the plain p < 0.05 rule agree with an independent AI-made reference
+on hard cases**, on a held-out set.
+- Development set (60): drawn by a fixed rule from the frozen selection that over-samples hard cases
   (non-inferiority/equivalence 10, stopped early 13, co-primary or several primaries 10, primaries that disagree in the
-  registry 4, posted results without a p-value 6, paper only 5, ALS 6, controls 6), skipping any trial a validator has
-  already read (`eval/handcheck-draft-v1.csv`, `tools/freeze_files.py`). Labelled later with the rulebook, two blind
-  passes, agreement (kappa) reported before adjudication.
-- Report: coverage and accuracy of the plain rule and of the validators; confusion matrix; MET sensitivity and
-  specificity separately; validator disagreement from transaction votes.
+  registry 4, posted results without a p-value 6, paper only 5, ALS 6, controls 6) (`eval/handcheck-draft-v1.csv`,
+  `tools/freeze_files.py`). Labelled by two blind AI labelling agents and an AI adjudicator. Rulebook v2 and contract
+  v2 to v2.2 were then tuned on it, so it is shown for comparison only.
+- Held-out set (60, audit H1): the same strata, a new hash salt, excluding the development set, the live tests and
+  the coverage pilot (`tools/heldout.py`); labelled by two blind AI agents and an AI adjudicator (all claude-opus-5-5,
+  instructions in `eval/heldout/LABELLER-INSTRUCTIONS.md`), committed and pushed before the final contract read any
+  of the 60. No rule was written from it. Honest limit: all 1,000 trials, these included, had been read by validators
+  in the v2.1/v2.2 development runs, and the v2.2 matcher fixes came from counting reason codes over those runs.
+- Report (`tools/accuracy.py`): the headline is met vs not met end to end (abstaining counts wrong) on the trials whose
+  reference label is decided, because the plain rule can only answer met or not met; both error types (reference-MET
+  trials called not met or left undecided; reference not-met trials called met); abstention by reference label;
+  exact 8-class scores as secondary; run-to-run stability on the development set; validator dissent from the vote
+  table (`docs/data/votes.json`).
 - Benchmarks: Del Paggio et al. 2021 (298 phase 3 RCTs in breast, colorectal and lung cancer; 58% met; PFS-primary
   73% vs OS-primary 42%) for rates; CTO labels (MIT licence) for agreement only, never as truth. TOP/HINT labels are not
   used (non-commercial licence). FDA approval notices: offline sensitivity check only (they contain positives only).
@@ -176,12 +216,16 @@ hand-checked set, not "what works".
 
 ## 10. Limits and risks
 
-- A true quote can still sit beside a wrong verdict; the checks narrow this, the hand-check set measures it.
+- A true quote can still sit beside a wrong verdict; the checks narrow this, the reference sets measure it.
+- The reference labels are AI-made (not clinicians), and AI labellers and AI validators may share blind spots.
 - Models know famous outcomes and may "agree from memory"; the quote must still be on the fetched page.
 - Coverage: registry results often have no analysis and many papers do not carry the NCT id; such trials end UNCLEAR.
   In live batches L1e and L1g (different leader models), the same 3 of 10 academic trials got a verdict (all NOT_MET, all with paper quotes). Europe PMC sometimes answers nothing (L1b, L1f); it gets one retry.
 - Registry status lags reality: PHOENIX (Relyvrio's phase 3, NCT05021536) still shows status UNKNOWN and no posted
-  results, so the code records it NOT_ELIGIBLE until the registry changes or a reopen brings the paper.
+  results. Since v2.1 a lapsed status is read once the trial's own primary completion month has passed, so PHOENIX is
+  read; with no results paper or posted results it cannot get a NOT_MET verdict from the record until evidence appears.
+- The record lives on GenLayer Studio, a development network that can be reset; no funded Bradbury testnet key was
+  available for this build.
 - Europe PMC and ClinicalTrials.gov rate limits; Studio runs one contract's transactions one at a time.
 - Neutral wording only ("did not meet its primary endpoint", never "failed drug"); sponsor names stay in the data,
   not in headlines.

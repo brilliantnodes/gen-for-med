@@ -3,7 +3,7 @@
 Written and frozen on 6 Dec 2026 at 20:40 Dubai time (16:40 UTC), **before any validator run**. The list, the query,
 the registry timestamp and the hashes are in `FREEZE.json`. The script that made the list is `tools/freeze_selection.js`
 (run it in a browser console on clinicaltrials.gov to repeat it); `tools/freeze_files.py` writes the CSV, the manifest
-and the hand-check draft from its output. No model was used anywhere in the selection or the features.
+and the draft development (reference) list from its output. No model was used anywhere in the selection or the features.
 
 ## The rule in plain words
 
@@ -26,7 +26,7 @@ The ALS cohort takes up to 150 trials in that order; the cancer cohort fills the
 
 ## What changed from the plan, and why (said openly)
 
-- The plan agreed with Petros was about 850 cancer + 150 ALS. **Only 114 ALS trials exist under any rule close to
+- The plan agreed with the project owner was about 850 cancer + 150 ALS. **Only 114 ALS trials exist under any rule close to
   this one** (121 match the search; 114 test a drug or supplement). Only 66 of them have posted results or a linked
   results paper. So the ALS cohort keeps **all 114**, with no evidence filter, and the cancer cohort fills the
   remainder: **886 cancer + 114 ALS = 1,000**. ALS trials with nothing to read will be recorded by code as

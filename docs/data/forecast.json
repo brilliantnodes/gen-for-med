@@ -1,6 +1,7 @@
 {
- "version": "forecast board v1",
- "built_from": "docs/data/verdicts.json (open record, contract v2.1/v2.2)",
+ "version": "forecast board v2",
+ "built_from": "the canonical record None (contract v2.3)",
+ "contract": null,
  "rates": {
   "OS": [
    47,
@@ -23,387 +24,172 @@
    44
   ]
  },
- "rule": "condition 'neoplasms'; interventional, randomized, phase 3, primary purpose treatment; status ACTIVE_NOT_RECRUITING with ACTUAL enrollment (enrolment finished); primary completion 2026-12-07 to 2027-12-31; no posted results; lead sponsor class OTHER/NETWORK/FED/OTHER_GOV/NIH whose name is not a company; enrollment >= 100; at least one DRUG or BIOLOGICAL intervention; ordered by sha256('gen-for-med|forecast|v1|' + NCT); first 18 (113 matched the query, 29 passed the filters before the company-name rule)",
+ "rule": "1. no RESULT or DERIVED paper linked on the registry (even when the linked paper looks like another study);\n  2. no published or presented main result found (checker said \"no\");\n  3. started in 2015 or later;\n  4. an anticancer efficacy main goal (survival, progression, recurrence or disease-free, response);\n  5. not run by a company in substance (a company-named sponsor is excluded even if the registry class says OTHER).",
+ "candidates": "data/forecast/candidates-v2.json (checked 7 Dec 2026 by an AI agent with a browser; conservative: any sign of a result = excluded)",
+ "replaces": "board v1 (18 trials, 0x61F9010a7b3ccCAAF0134Bfd91475b21BD6dd3f0) is withdrawn: at least three of its trials (ATLAS NCT02659293, ALTERNATE NCT01953588, PCS IV NCT00223171) had published their main result years earlier. data/forecast/board-v1.json is kept for the record.",
+ "small_board_note": "The fixed rule leaves only a few trials. We did not loosen it.",
  "board": [
   {
-   "nct": "NCT03729804",
-   "acronym": "COBRA",
-   "title": "Carfilzomib, Lenalidomide, and Dexamethasone Versus Bortezomib, Lenalidomide and Dexamethasone (KRd vs. VRd)",
-   "primary_completion": "2026-12-28",
-   "enrollment": 250,
-   "sponsor": "University of Chicago",
-   "primary_outcome": "Number of Participants with progression free survival with the group taking KRd versus VRd after randomization",
+   "nct": "NCT05869227",
+   "acronym": "",
+   "title": "Maintenance Therapy With Toripalimab Combined With Capecitabine/Placebo for Recurrent and Metastatic Nasopharyngeal Carcinoma",
+   "start": "2023-04-28",
+   "primary_completion": "2027-12-20",
+   "enrollment": 166,
+   "sponsor": "XIANG YANQUN",
+   "primary_outcome": "Progression free survival",
    "endpoint_group": "PFS",
+   "endpoint_words": "time before the cancer grew",
    "base_met": 115,
    "base_decided": 192,
    "prob_bp": 5979,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a PFS primary endpoint met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed.",
-   "seal_tx": "0x2460e6a3926a2f9d9bab8df660ff357851a42357a9ef03729e3c71eb8aa98efb",
-   "seal_status": "ACCEPTED",
-   "sealed": {
-    "nct": "NCT03729804",
-    "prob_bp": 5979,
-    "sealed_at": 29943256
-   }
+   "note": "",
+   "formula": "Gen for Med v2.3 base rate: decided cancer phase 3 trials in the record with a PFS main goal met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed."
   },
   {
-   "nct": "NCT04722848",
-   "acronym": "",
-   "title": "Sequential Treatment With Ponatinib and Blinatumomab vs Chemotherapy and Imatinib in Newly Diagnosed Adult Ph+ ALL",
-   "primary_completion": "2027-09",
-   "enrollment": 236,
-   "sponsor": "Gruppo Italiano Malattie EMatologiche dell'Adulto",
-   "primary_outcome": "Number of patients who are event-free",
-   "endpoint_group": "EFS_DFS",
-   "base_met": 17,
-   "base_decided": 59,
-   "prob_bp": 2951,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a EFS_DFS primary endpoint met 17/59; p=(k+1)/(d+2). No adjustment, no skill claimed.",
-   "seal_tx": "0xbeefb572fffb537f82ce67660a1e1817c1906b7f6f0523b1cd52bee7c4988523",
-   "seal_status": "ACCEPTED",
-   "sealed": {
-    "nct": "NCT04722848",
-    "prob_bp": 2951,
-    "sealed_at": 29943256
-   }
-  },
-  {
-   "nct": "NCT05474846",
-   "acronym": "",
-   "title": "Combination Therapy for Treatment of Sleep Disturbance in Patients With Advanced Cancer",
-   "primary_completion": "2027-02-28",
-   "enrollment": 169,
-   "sponsor": "M.D. Anderson Cancer Center",
-   "primary_outcome": "Pittsburgh Sleep Quality Index (PSQI) questionnaires",
-   "endpoint_group": "OTHER",
-   "base_met": 78,
-   "base_decided": 131,
-   "prob_bp": 5940,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed.",
-   "seal_tx": "0x12226508fd54643c7f0e4e7db2f76e060b9ac65afd93b47fcdf8b78edb9894b7",
-   "seal_status": "ACCEPTED",
-   "sealed": {
-    "nct": "NCT05474846",
-    "prob_bp": 5940,
-    "sealed_at": 29943256
-   }
-  },
-  {
-   "nct": "NCT02659293",
-   "acronym": "",
-   "title": "Trial of Carfilzomib, Lenalidomide, Dexamethasone Versus Lenalidomide Alone After Stem-cell Transplant for Multiple Myeloma",
-   "primary_completion": "2027-11",
-   "enrollment": 180,
-   "sponsor": "University of Chicago",
-   "primary_outcome": "Progression free survival rates in participants receiving drug combination",
-   "endpoint_group": "PFS",
-   "base_met": 115,
-   "base_decided": 192,
-   "prob_bp": 5979,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a PFS primary endpoint met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed.",
-   "seal_tx": "0xfa5902fceaa58aa59145ff74e4a14bcc0b24b1c4595856f26772493165efd1ad",
-   "seal_status": "ACCEPTED",
-   "sealed": {
-    "nct": "NCT02659293",
-    "prob_bp": 5979,
-    "sealed_at": 29943256
-   }
-  },
-  {
-   "nct": "NCT00223171",
-   "acronym": "PCS IV",
-   "title": "Duration of Androgen Blockade Combined With Pelvic Irradiation in Prostate Cancers",
-   "primary_completion": "2026-12-31",
-   "enrollment": 630,
-   "sponsor": "Universite de Sherbrooke",
-   "primary_outcome": "Specific survival | Overall survival",
-   "endpoint_group": "OTHER",
-   "base_met": 78,
-   "base_decided": 131,
-   "prob_bp": 5940,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed.",
-   "seal_tx": "0xbda3c148dceac5fbff397b3fe27f87f099d81e113e8aaf19cf9d8fde4e466384",
-   "seal_status": "ACCEPTED",
-   "sealed": {
-    "nct": "NCT00223171",
-    "prob_bp": 5940,
-    "sealed_at": 29943257
-   }
-  },
-  {
-   "nct": "NCT04540692",
-   "acronym": "NEOSAMBA",
-   "title": "Evaluation of Sequencing of Anthracyclines and Taxanes for Locally Advanced HER2-negative Breast Cancer",
-   "primary_completion": "2027-04",
-   "enrollment": 446,
-   "sponsor": "Latin American Cooperative Oncology Group",
-   "primary_outcome": "Invasive disease-free survival (IDFS)",
-   "endpoint_group": "EFS_DFS",
-   "base_met": 17,
-   "base_decided": 59,
-   "prob_bp": 2951,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a EFS_DFS primary endpoint met 17/59; p=(k+1)/(d+2). No adjustment, no skill claimed.",
-   "seal_tx": "0x204c03f475313e8211c81991ccfb99d8b98cd5dfe67566964bdf59741a41b3f0",
-   "seal_status": "ACCEPTED",
-   "sealed": {
-    "nct": "NCT04540692",
-    "prob_bp": 2951,
-    "sealed_at": 29943257
-   }
-  },
-  {
-   "nct": "NCT04263025",
-   "acronym": "",
-   "title": "AMNIOX CORD Study - Radical Prostatectomy With and Without Cryopreserved Umbilical Cord Allograft",
-   "primary_completion": "2027-04-01",
-   "enrollment": 100,
-   "sponsor": "Hackensack Meridian Health",
-   "primary_outcome": "Erectile function | Erectile function",
-   "endpoint_group": "OTHER",
-   "base_met": 78,
-   "base_decided": 131,
-   "prob_bp": 5940,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed.",
-   "seal_tx": "0xcd31c60ea48f3eefec7cc547e447dc795152035d448441d020dd85bd265bdf4a",
-   "seal_status": "ACCEPTED",
-   "sealed": {
-    "nct": "NCT04263025",
-    "prob_bp": 5940,
-    "sealed_at": 29943257
-   }
-  },
-  {
-   "nct": "NCT02685397",
-   "acronym": "PCS IX",
-   "title": "Management of Castration-Resistant Prostate Cancer with Oligometastases",
-   "primary_completion": "2027-04",
-   "enrollment": 102,
-   "sponsor": "Sir Mortimer B. Davis - Jewish General Hospital",
-   "primary_outcome": "Radiographic Progression-free Survival",
-   "endpoint_group": "PFS",
-   "base_met": 115,
-   "base_decided": 192,
-   "prob_bp": 5979,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a PFS primary endpoint met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed.",
-   "seal_tx": "0x86aa098e93fc36846d0948e9249d0b4c07da355087aecf9ac2d72def7ce16ca8",
-   "seal_status": "ACCEPTED",
-   "sealed": {
-    "nct": "NCT02685397",
-    "prob_bp": 5979,
-    "sealed_at": 29943257
-   }
-  },
-  {
-   "nct": "NCT02455141",
-   "acronym": "TCTN",
-   "title": "Adjuvant Treatment of EC Followed by Taxane +/- Carboplatin in Triple-Negative Breast Cancer",
-   "primary_completion": "2027-03",
-   "enrollment": 786,
-   "sponsor": "Shanghai Jiao Tong University School of Medicine",
-   "primary_outcome": "Disease-free survival",
-   "endpoint_group": "EFS_DFS",
-   "base_met": 17,
-   "base_decided": 59,
-   "prob_bp": 2951,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a EFS_DFS primary endpoint met 17/59; p=(k+1)/(d+2). No adjustment, no skill claimed.",
-   "seal_tx": "0xaa19a88e9dbf0ceaf7499fbdb1502ac6cab34634d513ded5355646622c253438",
-   "seal_status": "ACCEPTED",
-   "sealed": {
-    "nct": "NCT02455141",
-    "prob_bp": 2951,
-    "sealed_at": 29943257
-   }
-  },
-  {
-   "nct": "NCT01953588",
-   "acronym": "",
-   "title": "Fulvestrant and/or Anastrozole in Treating Postmenopausal Patients With Stage II-III Breast Cancer Undergoing Surgery",
-   "primary_completion": "2027-04-01",
-   "enrollment": 1473,
-   "sponsor": "Alliance for Clinical Trials in Oncology",
-   "primary_outcome": "Rate of endocrine resistant disease-(First Phase) | Recurrence-free survival (RFS)-(Second Phase)",
-   "endpoint_group": "OTHER",
-   "base_met": 78,
-   "base_decided": 131,
-   "prob_bp": 5940,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed.",
-   "seal_tx": "0xeeda2bf2215d43cc22c2b81fee1c3933839746c9d164662038e34218d9551065",
-   "seal_status": "ACCEPTED",
-   "sealed": {
-    "nct": "NCT01953588",
-    "prob_bp": 5940,
-    "sealed_at": 29943257
-   }
-  },
-  {
-   "nct": "NCT03391869",
-   "acronym": "",
-   "title": "Nivolumab and Ipilimumab With or Without Local Consolidation Therapy in Stage IV Non-Small Cell Lung Cancer",
-   "primary_completion": "2027-03-31",
-   "enrollment": 339,
-   "sponsor": "M.D. Anderson Cancer Center",
-   "primary_outcome": "Overall survival (OS) in overall population | OS in oligometastatic subgroup",
+   "nct": "NCT02301286",
+   "acronym": "ASPIRIN",
+   "title": "A Trial of Aspirin on Recurrence and Survival in Colon Cancer Patients",
+   "start": "2015-01",
+   "primary_completion": "2027-12",
+   "enrollment": 770,
+   "sponsor": "Leiden University",
+   "primary_outcome": "5 year overall survival",
    "endpoint_group": "OS",
+   "endpoint_words": "how long patients lived",
    "base_met": 47,
    "base_decided": 156,
    "prob_bp": 3038,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OS primary endpoint met 47/156; p=(k+1)/(d+2). No adjustment, no skill claimed.",
-   "seal_tx": "0x30f5ae2c2087b42f75a61112c79ae88d5023727edde5f9d104101fd172821ca6",
-   "seal_status": "ACCEPTED",
-   "sealed": {
-    "nct": "NCT03391869",
-    "prob_bp": 3038,
-    "sealed_at": 29943257
-   }
-  },
-  {
-   "nct": "NCT00978458",
-   "acronym": "",
-   "title": "Radiation Therapy With or Without Temozolomide in Treating Patients With Low-Grade Glioma",
-   "primary_completion": "2026-12-31",
-   "enrollment": 540,
-   "sponsor": "Eastern Cooperative Oncology Group",
-   "primary_outcome": "Progression-free survival (PFS) | Overall survival (OS)",
-   "endpoint_group": "PFS",
-   "base_met": 115,
-   "base_decided": 192,
-   "prob_bp": 5979,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a PFS primary endpoint met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed.",
-   "seal_tx": "0x0fad9a7ead9614f185f52b13e809654c055c77cd80f9e150233f0afd65973dce",
-   "seal_status": "ACCEPTED",
-   "sealed": {
-    "nct": "NCT00978458",
-    "prob_bp": 5979,
-    "sealed_at": 29943257
-   }
-  },
-  {
-   "nct": "NCT02999087",
-   "acronym": "REACH",
-   "title": "Randomized Trial of Avelumab-cetuximab-radiotherapy Versus SOCs in LA SCCHN",
-   "primary_completion": "2027-12",
-   "enrollment": 707,
-   "sponsor": "Groupe Oncologie Radiotherapie Tete et Cou",
-   "primary_outcome": "Progression free survival",
-   "endpoint_group": "PFS",
-   "base_met": 115,
-   "base_decided": 192,
-   "prob_bp": 5979,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a PFS primary endpoint met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed.",
-   "seal_tx": "0x510a2eff5432a930e1813bad9dde2b4a38c0c6258b15e724df47d1cb812bd412",
-   "seal_status": "ACCEPTED",
-   "sealed": {
-    "nct": "NCT02999087",
-    "prob_bp": 5979,
-    "sealed_at": 29943257
-   }
-  },
-  {
-   "nct": "NCT00223145",
-   "acronym": "PCS III",
-   "title": "Study on the Role of Hormonal Treatment for Two Dosage Levels of Prostate Radiation Therapy Versus Prostate Radiation Therapy Alone",
-   "primary_completion": "2026-12-31",
-   "enrollment": 600,
-   "sponsor": "Abdenour Nabid",
-   "primary_outcome": "Interval before biochemical failure",
-   "endpoint_group": "OTHER",
-   "base_met": 78,
-   "base_decided": 131,
-   "prob_bp": 5940,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed.",
-   "seal_tx": "0x7523dbc6ab45d2c2ff36659f315bb0bbdc5b31366ed168fdcfd40ab465ed71aa",
-   "seal_status": "ACCEPTED",
-   "sealed": {
-    "nct": "NCT00223145",
-    "prob_bp": 5940,
-    "sealed_at": 29943258
-   }
-  },
-  {
-   "nct": "NCT03654053",
-   "acronym": "SACRED",
-   "title": "Multi-Center Study of the Effects of Simvastatin on Hepatic Decompensation and Death",
-   "primary_completion": "2026-12-31",
-   "enrollment": 142,
-   "sponsor": "VA Office of Research and Development",
-   "primary_outcome": "Survival free from hepatic decompensation",
-   "endpoint_group": "OTHER",
-   "base_met": 78,
-   "base_decided": 131,
-   "prob_bp": 5940,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed.",
-   "seal_tx": "0x9f0839fccecf4bd221764139574d110f25c6f82b517ff4bc1e86d5bccc3d1630",
-   "seal_status": "ACCEPTED",
-   "sealed": {
-    "nct": "NCT03654053",
-    "prob_bp": 5940,
-    "sealed_at": 29943258
-   }
-  },
-  {
-   "nct": "NCT01407263",
-   "acronym": "",
-   "title": "Trial of Modifications to Radical Prostatectomy",
-   "primary_completion": "2027-07",
-   "enrollment": 3204,
-   "sponsor": "Memorial Sloan Kettering Cancer Center",
-   "primary_outcome": "Patient-reported hernia",
-   "endpoint_group": "OTHER",
-   "base_met": 78,
-   "base_decided": 131,
-   "prob_bp": 5940,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OTHER primary endpoint met 78/131; p=(k+1)/(d+2). No adjustment, no skill claimed.",
-   "seal_tx": "0xa847812d0809b27ade56e03166aaf7134472ce8828bd2159800062300bc0ccb4",
-   "seal_status": "ACCEPTED",
-   "sealed": {
-    "nct": "NCT01407263",
-    "prob_bp": 5940,
-    "sealed_at": 29943258
-   }
-  },
-  {
-   "nct": "NCT00734877",
-   "acronym": "TT4B",
-   "title": "UARK 2013-13, Total Therapy 4B - A Phase III Trial for Low Risk Myeloma",
-   "primary_completion": "2027-09",
-   "enrollment": 382,
-   "sponsor": "University of Arkansas",
-   "primary_outcome": "Progression-free survival rate",
-   "endpoint_group": "PFS",
-   "base_met": 115,
-   "base_decided": 192,
-   "prob_bp": 5979,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a PFS primary endpoint met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed.",
-   "seal_tx": "0x445d795eff3f6fda681ff312bf76b2dcaf6e9f1c069fcd68ff8c6c5d2be3ced5",
-   "seal_status": "ACCEPTED",
-   "sealed": {
-    "nct": "NCT00734877",
-    "prob_bp": 5979,
-    "sealed_at": 29943258
-   }
+   "note": "",
+   "formula": "Gen for Med v2.3 base rate: decided cancer phase 3 trials in the record with a OS main goal met 47/156; p=(k+1)/(d+2). No adjustment, no skill claimed."
   },
   {
    "nct": "NCT03464305",
    "acronym": "ASPIRIN",
    "title": "ASPIRIN Trial Belgium",
+   "start": "2018-02-22",
    "primary_completion": "2027-12-31",
    "enrollment": 148,
    "sponsor": "University Hospital, Antwerp",
    "primary_outcome": "5 year overall survival",
    "endpoint_group": "OS",
+   "endpoint_words": "how long patients lived",
    "base_met": 47,
    "base_decided": 156,
    "prob_bp": 3038,
-   "formula": "Gen for Med v1 base rate: decided cancer phase 3 trials with a OS primary endpoint met 47/156; p=(k+1)/(d+2). No adjustment, no skill claimed.",
-   "seal_tx": "0x4ec535b8bdf68d386c799df5d1fa117c1433e37c99f5098ec4d56a6e4ae2f8e6",
-   "seal_status": "ACCEPTED",
-   "sealed": {
-    "nct": "NCT03464305",
-    "prob_bp": 3038,
-    "sealed_at": 29943258
-   }
+   "note": "",
+   "formula": "Gen for Med v2.3 base rate: decided cancer phase 3 trials in the record with a OS main goal met 47/156; p=(k+1)/(d+2). No adjustment, no skill claimed."
+  },
+  {
+   "nct": "NCT04540692",
+   "acronym": "NEOSAMBA",
+   "title": "Evaluation of Sequencing of Anthracyclines and Taxanes for Locally Advanced HER2-negative Breast Cancer",
+   "start": "2021-01-12",
+   "primary_completion": "2027-04",
+   "enrollment": 446,
+   "sponsor": "Latin American Cooperative Oncology Group",
+   "primary_outcome": "Invasive disease-free survival (IDFS)",
+   "endpoint_group": "EFS_DFS",
+   "endpoint_words": "time free of the disease coming back",
+   "base_met": 17,
+   "base_decided": 59,
+   "prob_bp": 2951,
+   "note": "NEOSAMBA: kept; the published results the checker found are from an earlier phase 2 study, not this trial",
+   "formula": "Gen for Med v2.3 base rate: decided cancer phase 3 trials in the record with a EFS_DFS main goal met 17/59; p=(k+1)/(d+2). No adjustment, no skill claimed."
+  },
+  {
+   "nct": "NCT03574571",
+   "acronym": "",
+   "title": "A Study to Test Radium-223 With Docetaxel in Patients With Prostate Cancer",
+   "start": "2018-06-19",
+   "primary_completion": "2027-04-01",
+   "enrollment": 732,
+   "sponsor": "Memorial Sloan Kettering Cancer Center",
+   "primary_outcome": "Overall survival",
+   "endpoint_group": "OS",
+   "endpoint_words": "how long patients lived",
+   "base_met": 47,
+   "base_decided": 156,
+   "prob_bp": 3038,
+   "note": "kept, with a warning: its overall-survival readout is expected around the end of 2026, so this may resolve soon",
+   "formula": "Gen for Med v2.3 base rate: decided cancer phase 3 trials in the record with a OS main goal met 47/156; p=(k+1)/(d+2). No adjustment, no skill claimed."
   }
  ],
- "contract": "0x61F9010a7b3ccCAAF0134Bfd91475b21BD6dd3f0",
- "deploy_tx": "0xe4f56c1d8dd6bfebaff4b0ba18c84bd8591dc9bc168a0d94659c666e4664fa4b"
+ "excluded": [
+  {
+   "nct": "NCT03391869",
+   "acronym": "",
+   "reason": "the registry links a results paper (RESULT/DERIVED)"
+  },
+  {
+   "nct": "NCT02685397",
+   "acronym": "PCS IX",
+   "reason": "the registry links a results paper (RESULT/DERIVED)"
+  },
+  {
+   "nct": "NCT02659293",
+   "acronym": "",
+   "reason": "the registry links a results paper (RESULT/DERIVED)"
+  },
+  {
+   "nct": "NCT04263025",
+   "acronym": "",
+   "reason": "the main goal is not an anticancer efficacy goal (erectile function after prostatectomy (not a drug-efficacy goal), out of scope)"
+  },
+  {
+   "nct": "NCT05183035",
+   "acronym": "",
+   "reason": "the registry links a results paper (RESULT/DERIVED) (its DERIVED registry link seems to be a different (phase 1) study, but the fixed rule excludes any RESULT/DERIVED link)"
+  },
+  {
+   "nct": "NCT03729804",
+   "acronym": "(COBRA)",
+   "reason": "a main result has already been published or presented"
+  },
+  {
+   "nct": "NCT02455141",
+   "acronym": "TCTN",
+   "reason": "the registry links a results paper (RESULT/DERIVED)"
+  },
+  {
+   "nct": "NCT04722848",
+   "acronym": "",
+   "reason": "the registry links a results paper (RESULT/DERIVED)"
+  },
+  {
+   "nct": "NCT05180734",
+   "acronym": "",
+   "reason": "run by a company in substance (sponsor is a company (Shanghai Junshi Bioscience) although the registry class is OTHER)"
+  },
+  {
+   "nct": "NCT02999087",
+   "acronym": "REACH",
+   "reason": "the registry links a results paper (RESULT/DERIVED)"
+  },
+  {
+   "nct": "NCT03859128",
+   "acronym": "JUPITER 04",
+   "reason": "run by a company in substance (JUPITER-04: sponsor is a company (Shanghai Junshi Bioscience) although the registry class is OTHER)"
+  },
+  {
+   "nct": "NCT05474846",
+   "acronym": "",
+   "reason": "the main goal is not an anticancer efficacy goal (sleep quality in advanced cancer (supportive care), out of scope)"
+  },
+  {
+   "nct": "NCT04055493",
+   "acronym": "ADAPTcycle",
+   "reason": "the registry links a results paper (RESULT/DERIVED) (ADAPTcycle: only a secondary result has been presented, but the fixed rule excludes any RESULT/DERIVED link)"
+  },
+  {
+   "nct": "NCT03654053",
+   "acronym": "SACRED",
+   "reason": "the main goal is not an anticancer efficacy goal (SACRED: a cirrhosis trial (main goal: survival free from liver decompensation), out of scope for an anticancer board)"
+  },
+  {
+   "nct": "NCT03576417",
+   "acronym": "NIVOPOSTOP",
+   "reason": "the registry links a results paper (RESULT/DERIVED)"
+  }
+ ]
 }

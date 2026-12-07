@@ -1,27 +1,36 @@
 #!/usr/bin/env python3
-"""Accuracy against the frozen hand labels (eval/handcheck-final-v1.csv): the validators (contract v2, run full-v2)
-and the plain p < 0.05 rule (registry column `naive` of the frozen selection), on the same 60 trials.
+"""How often the validators agree with an independent AI reference, on two sets, from the ONE canonical contract.
 
-    python3 tools/accuracy.py [run-tags]       # default full-v2,full-v2s5; writes eval/ACCURACY.md and docs/data/accuracy.json
+    python3 tools/accuracy.py        # reads docs/data/verdicts.json (tools/readback.py); writes docs/data/accuracy.json and eval/ACCURACY.md
 
-Definitions (DESIGN.md section 8):
-- coverage: share of the 60 where the method gives a verdict (validators: RULED and not UNCLEAR; plain rule: not VOID);
-- exact: the method's verdict equals the hand verdict, over the trials it covers;
-- MET vs not-MET: MET and STOPPED_EFFICACY are "met"; NOT_MET, MIXED and the other STOPPED_* are "not met"; computed
-  where both the method and the hand label give a verdict (hand UNCLEAR is left out);
-- end to end: over all 60, an abstention counts as wrong unless the hand label is UNCLEAR too.
-Wilson 95% intervals throughout. We are not clinicians.
+Reference sets (labels by AI agents, not clinicians; see eval/AGREEMENT.md and eval/heldout/AGREEMENT-heldout-v1.md):
+- HELD-OUT (the headline): 60 trials drawn by tools/heldout.py with the development set's strata; labels frozen and
+  pushed (commit 55756a5, 7 Dec 06:28:49 UTC) before the final contract read any of them; no rule was written from them.
+- DEVELOPMENT: the first 60 trials (eval/handcheck-final-v1.csv); rulebook v2 and contract v2 to v2.2 were tuned on
+  them, so their numbers flatter the validators. Shown for comparison only.
+
+Measures (DESIGN.md section 8; Wilson 95% intervals):
+- headline, MET vs not-MET end to end: over the trials whose reference label is decided (not UNCLEAR), is the method's
+  met / not-met call right? An abstention (validators: UNCLEAR or no evidence; plain rule: no p-value) counts as wrong.
+  met = MET or STOPPED_EFFICACY; not met = NOT_MET, MIXED, STOPPED_FUTILITY, STOPPED_SAFETY, STOPPED_OTHER.
+- both error types: reference-MET trials the method calls met (found) or not met; reference not-met trials it calls met.
+- "missed its goal" = NOT_MET, MIXED, STOPPED_FUTILITY or STOPPED_SAFETY (STOPPED_OTHER says nothing about efficacy).
+- abstention by reference label (how often the validators say nothing on MET vs not-met trials).
+- exact 8-class verdict (secondary: the plain rule can only say MET or NOT_MET, so it cannot win this one).
 """
 import csv
 import json
 import math
-import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MET_LIKE = {"MET", "STOPPED_EFFICACY"}
-DESIGN = {"superiority": "SUPERIORITY", "non-inferiority": "NON_INFERIORITY", "single-arm": "SINGLE_ARM", "other": "OTHER"}
+MET = {"MET", "STOPPED_EFFICACY"}
+NOT = {"NOT_MET", "MIXED", "STOPPED_FUTILITY", "STOPPED_SAFETY", "STOPPED_OTHER"}
+MISSED = {"NOT_MET", "MIXED", "STOPPED_FUTILITY", "STOPPED_SAFETY"}
+ABSTAIN = {"UNCLEAR", "NO_EVIDENCE", "VOID", "MISSING", "NOT_ELIGIBLE", "NOT_FOUND"}
+SETS = {"heldout": ("eval/heldout/handcheck-heldout-v1.csv", "Held-out set (60, never used to tune the rules)"),
+        "development": ("eval/handcheck-final-v1.csv", "Development set (60, used to tune the rules)")}
 
 
 def wilson(k, n, z=1.959963984540054):
@@ -34,121 +43,116 @@ def wilson(k, n, z=1.959963984540054):
     return [round(p, 3), round(max(0, c - h), 3), round(min(1, c + h), 3)]
 
 
-def ratio(k, n):
+def R(k, n):
     return {"k": k, "n": n, "wilson": wilson(k, n)}
 
 
-def binary(v):
-    if v in MET_LIKE:
-        return "met"
-    if v in ("NOT_MET", "MIXED", "STOPPED_FUTILITY", "STOPPED_SAFETY", "STOPPED_OTHER"):
-        return "not_met"
-    return None
+def b(v):
+    return "met" if v in MET else ("not" if v in NOT else None)
 
 
-def validators(tags):
-    """Verdicts read back from every contract of the named runs (docs/data/verdicts.json, built by tools/site_data.py
-    from the contracts themselves, so a slow transaction that finished after its chunk ended still counts). Only rows
-    judged by the current contract code are used."""
-    code_sha = json.loads((ROOT / "examples" / f"run-{tags[0]}.json").read_text())["code_sha256"]
-    out = {}
-    for r in json.loads((ROOT / "docs" / "data" / "verdicts.json").read_text())["rows"]:
-        if r.get("run") in tags and r.get("code_sha256") == code_sha:
-            out[r["nct"]] = {"verdict": r["verdict"] if r["state"] == "RULED" else r["state"], "design": r.get("design", ""),
-                             "code": r.get("code", ""), "tx": "", "contract": r.get("contract", "")}
-    return out, code_sha
+def score(rows, get):
+    dec = [r for r in rows if b(r["ref"])]
+    e2e = sum(b(get(r)) == b(r["ref"]) for r in dec)
+    ref_met = [r for r in rows if r["ref"] in MET]
+    ref_not = [r for r in rows if r["ref"] in NOT]
+    ref_missed = [r for r in rows if r["ref"] in MISSED]
+    answered = [r for r in rows if get(r) not in ABSTAIN]
+    ans_dec = [r for r in answered if b(get(r)) and b(r["ref"])]
+    return {
+        "met_vs_not_end_to_end": R(e2e, len(dec)),
+        "met_vs_not_when_answering": R(sum(b(get(r)) == b(r["ref"]) for r in ans_dec), len(ans_dec)),
+        "coverage": R(len(answered), len(rows)),
+        "ref_met_called_met": R(sum(b(get(r)) == "met" for r in ref_met), len(ref_met)),
+        "ref_met_called_not_met": R(sum(b(get(r)) == "not" for r in ref_met), len(ref_met)),
+        "ref_met_no_answer": R(sum(get(r) in ABSTAIN for r in ref_met), len(ref_met)),
+        "ref_not_met_called_met": R(sum(b(get(r)) == "met" for r in ref_not), len(ref_not)),
+        "ref_not_met_called_not_met": R(sum(b(get(r)) == "not" for r in ref_not), len(ref_not)),
+        "ref_not_met_no_answer": R(sum(get(r) in ABSTAIN for r in ref_not), len(ref_not)),
+        "missed_goal_called_met": R(sum(b(get(r)) == "met" for r in ref_missed), len(ref_missed)),
+        "missed_goal_answered": sum(get(r) not in ABSTAIN for r in ref_missed),
+        "exact_8_class_end_to_end": R(sum(get(r) == r["ref"] or (get(r) in ABSTAIN and r["ref"] == "UNCLEAR") for r in rows), len(rows)),
+        "exact_when_answering": R(sum(get(r) == r["ref"] for r in answered), len(answered)),
+    }
 
 
-def score(name, rows, get):
-    cov = [r for r in rows if get(r) not in (None, "UNCLEAR", "VOID", "NO_EVIDENCE", "NOT_ELIGIBLE", "NOT_FOUND", "MISSING")]
-    exact = sum(get(r) == r["hand"] for r in cov)
-    bin_rows = [r for r in cov if binary(get(r)) and binary(r["hand"])]
-    bok = sum(binary(get(r)) == binary(r["hand"]) for r in bin_rows)
-    e2e = sum((get(r) == r["hand"]) or (get(r) in ("UNCLEAR", "VOID", "NO_EVIDENCE") and r["hand"] == "UNCLEAR") for r in rows)
-    tp = sum(binary(get(r)) == "met" and binary(r["hand"]) == "met" for r in bin_rows)
-    fn = sum(binary(get(r)) == "not_met" and binary(r["hand"]) == "met" for r in bin_rows)
-    tn = sum(binary(get(r)) == "not_met" and binary(r["hand"]) == "not_met" for r in bin_rows)
-    fp = sum(binary(get(r)) == "met" and binary(r["hand"]) == "not_met" for r in bin_rows)
-    hand_met = sum(binary(r["hand"]) == "met" for r in rows)
-    hand_not = sum(binary(r["hand"]) == "not_met" for r in rows)
-    return {"method": name, "coverage": ratio(len(cov), len(rows)), "exact_when_answering": ratio(exact, len(cov)),
-            "met_vs_not_when_answering": ratio(bok, len(bin_rows)), "end_to_end_exact": ratio(e2e, len(rows)),
-            "met_sensitivity_when_answering": ratio(tp, tp + fn), "met_specificity_when_answering": ratio(tn, tn + fp),
-            "hand_met_found": ratio(tp, hand_met), "hand_not_met_found": ratio(tn, hand_not)}
-
-
-def main():
-    tags = (sys.argv[1] if len(sys.argv) > 1 else "full-v21").split(",")
-    tag = ",".join(tags)
-    hand = list(csv.DictReader(open(ROOT / "eval" / "handcheck-final-v1.csv")))
-    strata = {r["nct"]: r["stratum"] for r in csv.DictReader(open(ROOT / "eval" / "handcheck-draft-v1.csv"))}
-    sel = {json.loads(x)["nct"]: json.loads(x) for x in (ROOT / "data" / "selection" / "selection-v1.jsonl").read_text().splitlines() if x.strip()}
-    val, code_sha = validators(tags)
+def one_set(key, ver, sel):
+    path, title = SETS[key]
+    ref = list(csv.DictReader(open(ROOT / path)))
     rows = []
-    for h in hand:
+    for h in ref:
         n = h["nct"]
-        v = val.get(n, {"verdict": "MISSING"})
-        rows.append({"nct": n, "stratum": strata.get(n, "?"), "hand": h["verdict"], "hand_design": DESIGN.get(h["design"].lower(), h["design"]),
-                     "validators": v["verdict"], "validators_design": v.get("design", ""), "code": v.get("code", ""), "tx": v.get("tx", ""),
-                     "naive": sel[n]["naive"], "naive_p": sel[n]["p"]})
+        v = ver.get(n)
+        val = "MISSING" if v is None else (v["verdict"] if v["state"] == "RULED" else v["state"])
+        rows.append({"nct": n, "ref": h["verdict"].strip().upper(), "ref_design": h["design"].strip().upper().replace("-", "_"),
+                     "validators": val, "validators_design": (v or {}).get("design", ""), "code": (v or {}).get("code", ""),
+                     "plain": sel[n]["naive"], "plain_p": sel[n]["p"], "chain_plain": (v or {}).get("naive", "")})
     missing = [r["nct"] for r in rows if r["validators"] == "MISSING"]
-    res = {"run": tag, "contract_code_sha256": code_sha, "n": len(rows), "missing_from_run": missing,
-           "validators": score("validators (contract v2.1)", [r for r in rows if r["validators"] != "MISSING"], lambda r: r["validators"]),
-           "plain_rule": score("plain p<0.05 rule", rows, lambda r: r["naive"]),
-           "plain_rule_same_trials": score("plain p<0.05 rule", [r for r in rows if r["validators"] != "MISSING"], lambda r: r["naive"]),
-           "design_agreement": ratio(sum(r["validators_design"] == r["hand_design"] for r in rows if r["validators"] not in ("MISSING", "UNCLEAR", "NO_EVIDENCE", "NOT_ELIGIBLE")),
-                                     sum(1 for r in rows if r["validators"] not in ("MISSING", "UNCLEAR", "NO_EVIDENCE", "NOT_ELIGIBLE"))),
-           "confusion_validators": {f"{h}->{v}": c for (h, v), c in sorted(Counter((r["hand"], r["validators"]) for r in rows).items())},
-           "confusion_plain_rule": {f"{h}->{v}": c for (h, v), c in sorted(Counter((r["hand"], r["naive"]) for r in rows).items())},
-           "unclear_codes": dict(Counter(r["code"] for r in rows if r["validators"] == "UNCLEAR")), "per_stratum": {}, "rows": rows}
-    by = defaultdict(list)
-    for r in rows:
-        by[r["stratum"]].append(r)
-    for s, rs in by.items():
-        ok = [r for r in rs if r["validators"] != "MISSING"]
-        res["per_stratum"][s] = {"n": len(rs), "validators": score("validators", ok, lambda r: r["validators"]) if ok else None,
-                                 "plain_rule": score("plain rule", rs, lambda r: r["naive"])}
-    (ROOT / "docs" / "data" / "accuracy.json").write_text(json.dumps(res, indent=1))
-    write_md(res)
-    v, p = res["validators"], res["plain_rule_same_trials"]
-    print(json.dumps({"n": len(rows) - len(missing), "validators": {k: v[k]["wilson"] for k in ("coverage", "exact_when_answering", "met_vs_not_when_answering", "end_to_end_exact")},
-                      "plain": {k: p[k]["wilson"] for k in ("coverage", "exact_when_answering", "met_vs_not_when_answering", "end_to_end_exact")}}))
+    dec_val = [r for r in rows if r["validators"] not in ABSTAIN]
+    return {"title": title, "reference_file": path, "n": len(rows), "missing_from_record": missing,
+            "reference_labels": dict(Counter(r["ref"] for r in rows)),
+            "validators": score(rows, lambda r: r["validators"]), "plain_rule": score(rows, lambda r: r["plain"]),
+            "design_agreement_when_answering": R(sum(r["validators_design"] == r["ref_design"] for r in dec_val), len(dec_val)),
+            "plain_rule_differs_on_chain": [r["nct"] for r in rows if r["chain_plain"] and r["chain_plain"] != r["plain"]],
+            "unclear_codes": dict(Counter(r["code"] for r in rows if r["validators"] == "UNCLEAR")),
+            "rows": rows}
+
+
+def stability(ver):
+    """Run-to-run: the development 60 as judged by v2.2 (commit cd93cc9, docs/data/verdicts.json then) vs v2.3 now."""
+    old_path = ROOT / "eval" / "verdicts-dev60-v22.json"
+    if not old_path.exists():
+        return None
+    old = json.loads(old_path.read_text())
+    same = [n for n, lab in old.items() if n in ver and (ver[n]["verdict"] if ver[n]["state"] == "RULED" else ver[n]["state"]) == lab]
+    return {"compared": len(old), "identical": len(same), "changed": sorted(set(old) - set(same)), "note": "v2.2 (models asked again) vs v2.3"}
 
 
 def pct(x):
-    if not x or x["n"] == 0:
+    if not x or not x["n"]:
         return "n/a"
     w = x["wilson"]
-    return f"{x['k']}/{x['n']} = {100 * w[0]:.0f}% (95% CI {100 * w[1]:.0f}-{100 * w[2]:.0f})"
+    return f"{x['k']}/{x['n']} = {100 * w[0]:.0f}% ({100 * w[1]:.0f}-{100 * w[2]:.0f})"
 
 
-def write_md(res):
-    v, p = res["validators"], res["plain_rule_same_trials"]
-    L = ["# Accuracy against the hand-checked set (v1)", "",
-         f"Run `{res['run']}`, contract code sha256 `{res['contract_code_sha256'][:16]}` (version v2.1, rulebook v2). Hand labels frozen in commit "
-         "4b4c47b before this comparison. 60 trials drawn to over-sample hard cases, so these numbers are for hard cases, not for an average trial. "
-         "We are not clinicians.", ""]
-    if res["missing_from_run"]:
-        L += [f"Not yet judged in the run: {len(res['missing_from_run'])} trials ({', '.join(res['missing_from_run'])}); numbers below use the judged ones.", ""]
-    L += ["| measure | validators | plain p<0.05 rule (same trials) |", "|---|---|---|"]
-    for k, lab in (("coverage", "coverage (gives a verdict)"), ("exact_when_answering", "exact verdict, when it answers"),
-                   ("met_vs_not_when_answering", "MET vs not-MET, when it answers"), ("end_to_end_exact", "exact over all (abstaining counts wrong unless hand says UNCLEAR)"),
-                   ("met_sensitivity_when_answering", "MET sensitivity, when it answers"), ("met_specificity_when_answering", "MET specificity, when it answers"),
-                   ("hand_met_found", "hand-MET trials it calls met"), ("hand_not_met_found", "hand not-MET trials it calls not met")):
-        L.append(f"| {lab} | {pct(v[k])} | {pct(p[k])} |")
-    L += ["", f"Design agreement (validators, when answering): {pct(res['design_agreement'])}.", "",
-          "The plain rule can only say MET or NOT_MET, so its exact score is capped on trials whose true verdict is MIXED, STOPPED_* or UNCLEAR.", "",
-          "## Per stratum", "", "| stratum | n | validators coverage | validators exact | plain coverage | plain exact |", "|---|---|---|---|---|---|"]
-    for s, x in res["per_stratum"].items():
-        vv = x["validators"]
-        L.append(f"| {s} | {x['n']} | {pct(vv['coverage']) if vv else 'n/a'} | {pct(vv['exact_when_answering']) if vv else 'n/a'} | "
-                 f"{pct(x['plain_rule']['coverage'])} | {pct(x['plain_rule']['exact_when_answering'])} |")
-    L += ["", "## Every trial", "", "| nct | stratum | hand | validators | code | plain rule (p) |", "|---|---|---|---|---|---|"]
-    for r in res["rows"]:
-        L.append(f"| {r['nct']} | {r['stratum']} | {r['hand']} | {r['validators']} | {r['code']} | {r['naive']} ({r['naive_p']}) |")
-    L += ["", "Confusion (hand -> validators): " + ", ".join(f"{k}: {c}" for k, c in res["confusion_validators"].items()), "",
-          "Confusion (hand -> plain rule): " + ", ".join(f"{k}: {c}" for k, c in res["confusion_plain_rule"].items()), ""]
+def main():
+    sel = {json.loads(x)["nct"]: json.loads(x) for x in (ROOT / "data" / "selection" / "selection-v1.jsonl").read_text().splitlines() if x.strip()}
+    vj = json.loads((ROOT / "docs" / "data" / "verdicts.json").read_text())
+    ver = {r["nct"]: r for r in vj["rows"]}
+    out = {"contract": vj.get("contract"), "version": vj.get("version"), "sets": {k: one_set(k, ver, sel) for k in SETS}, "stability": stability(ver)}
+    (ROOT / "docs" / "data" / "accuracy.json").write_text(json.dumps(out, indent=1))
+    L = ["# How often the validators agree with an independent AI reference", "",
+         f"One contract, one version for every trial: `{out['contract']}` ({out['version']}). Reference labels were made by AI agents "
+         "(two blind passes and an adjudicator per set), not by clinicians; on the held-out set both passes and the adjudicator were "
+         "the same model (claude-opus-5-5), so their agreement may be higher than two independent people would reach. Built by "
+         "`tools/accuracy.py`. Wilson 95% intervals in brackets.", ""]
+    for k, s in out["sets"].items():
+        v, p = s["validators"], s["plain_rule"]
+        L += [f"## {s['title']}", "", f"Reference labels: {s['reference_labels']}. Not in the record: {s['missing_from_record'] or 'none'}.", "",
+              "| measure | validators | plain p < 0.05 rule |", "|---|---|---|",
+              f"| **met vs not met, end to end** (decided reference labels; no answer counts as wrong) | **{pct(v['met_vs_not_end_to_end'])}** | **{pct(p['met_vs_not_end_to_end'])}** |",
+              f"| met vs not met, when it answers | {pct(v['met_vs_not_when_answering'])} | {pct(p['met_vs_not_when_answering'])} |",
+              f"| gives an answer at all | {pct(v['coverage'])} | {pct(p['coverage'])} |",
+              f"| reference-MET trials called met (found) | {pct(v['ref_met_called_met'])} | {pct(p['ref_met_called_met'])} |",
+              f"| reference-MET trials called not met (wrong) | {pct(v['ref_met_called_not_met'])} | {pct(p['ref_met_called_not_met'])} |",
+              f"| reference-MET trials with no answer | {pct(v['ref_met_no_answer'])} | {pct(p['ref_met_no_answer'])} |",
+              f"| reference not-met trials called met (wrong) | {pct(v['ref_not_met_called_met'])} | {pct(p['ref_not_met_called_met'])} |",
+              f"| reference not-met trials with no answer | {pct(v['ref_not_met_no_answer'])} | {pct(p['ref_not_met_no_answer'])} |",
+              f"| trials that missed their goal called met (of those it answered: validators {v['missed_goal_answered']}, plain {p['missed_goal_answered']}) | {pct(v['missed_goal_called_met'])} | {pct(p['missed_goal_called_met'])} |",
+              f"| exact verdict (8 kinds), end to end | {pct(v['exact_8_class_end_to_end'])} | {pct(p['exact_8_class_end_to_end'])} |",
+              f"| exact verdict, when it answers | {pct(v['exact_when_answering'])} | {pct(p['exact_when_answering'])} |", "",
+              f"Design agreement (validators, when answering): {pct(s['design_agreement_when_answering'])}. "
+              f"Why the validators said nothing: {s['unclear_codes']}.", "",
+              "| nct | reference | validators | reason code | plain rule (p) |", "|---|---|---|---|---|"]
+        L += [f"| {r['nct']} | {r['ref']} | {r['validators']} | {r['code']} | {r['plain']} ({r['plain_p']}) |" for r in s["rows"]]
+        L.append("")
+    st = out["stability"]
+    if st:
+        L += ["## Run-to-run stability (development 60)", "", f"v2.2 vs v2.3: {st['identical']} of {st['compared']} identical; changed: {', '.join(st['changed'])}.", ""]
     (ROOT / "eval" / "ACCURACY.md").write_text("\n".join(L))
+    for k, s in out["sets"].items():
+        print(k, "validators", pct(s["validators"]["met_vs_not_end_to_end"]), "plain", pct(s["plain_rule"]["met_vs_not_end_to_end"]),
+              "| abstain MET", pct(s["validators"]["ref_met_no_answer"]), "not-met", pct(s["validators"]["ref_not_met_no_answer"]))
 
 
 if __name__ == "__main__":

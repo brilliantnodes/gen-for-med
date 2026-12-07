@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Mutation testing for the contract: apply one textual change at a time to a copy of contracts/gen_for_med.py and run
+the direct-mode suite against it (tests/direct/common.py reads GFM_CONTRACT). A mutation is KILLED when at least one
+test fails. M1 to M15 are the independent auditor's 15 mutations of 7 Dec 2026 (rewritten for v2.3 where the code
+moved); M16 onwards pin the v2.3 fixes.
+
+    /home/claude/settlement-calendar/.venv/bin/python tools/mutate.py            # all
+    /home/claude/settlement-calendar/.venv/bin/python tools/mutate.py M1 M13     # some
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = (ROOT / "contracts" / "gen_for_med.py").read_text()
+PY = os.environ.get("GFM_PY", sys.executable)
+
+MUTS = [
+    ("M1 ellipsis pieces may be 1 word", "all(len(x) >= 2 for x in pieces)", "all(len(x) >= 1 for x in pieces)"),
+    ("M2 ellipsis pieces in any order", "            k = t.find(nd, end)  # the nearest next piece", "            k = t.find(nd, 0)  # the nearest next piece"),
+    ("M2b sentence finder ignores piece order", "        at = 0\n        for nd in needles:\n            k = t.find(nd, at)\n            if k < 0:\n                return False\n            at = k + 1",
+     "        at = 0\n        for nd in needles:\n            k = t.find(nd, 0)\n            if k < 0:\n                return False\n            at = 0"),
+    ("M3 quote words as a bag, not a sequence", "    return (\" \" + \" \".join(q) + \" \") in (\" \" + \" \".join(t) + \" \")", "    return set(q) <= set(t)"),
+    ("M4 drop Q_HEDGE on the quote's sentence", "if v in (\"MET\", \"STOPPED_EFFICACY\") and ctx != qf and re.search(HEDGE_RE, ctx):", "if False:"),
+    ("M5 drop C_REGISTRY_CONFLICT", "if v == \"MET\" and dsg == \"SUPERIORITY\" and facts.get(\"primary_p\")", "if False and facts.get(\"primary_p\")"),
+    ("M6 drop Q_SECONDARY", "and re.search(SECONDARY_RE, ctx) and not re.search(PRIMARY_PHRASE, ctx):", "and False:"),
+    ("M7 validators accept any verdict with the same design", "return mine.get(\"verdict\") == leader[\"verdict\"] and mine.get(\"design\") == leader[\"design\"]",
+     "return mine.get(\"design\") == leader[\"design\"]"),
+    ("M8 leader quote never re-checked", "    ans = {\"verdict\": leader[\"verdict\"], \"design\": leader[\"design\"], \"quote\": leader[\"quote\"]",
+     "    return True\n    ans = {\"verdict\": leader[\"verdict\"], \"design\": leader[\"design\"], \"quote\": leader[\"quote\"]"),
+    ("M9 family joins all analyses of a result", "m = re.match(r\"^(R\\.result\\.\\d+\\.analysis\\.\\d+)(\\.(estimate|method|comment))?$\", sid)",
+     "m = re.match(r\"^(R\\.result\\.\\d+)\\.analysis\\.\\d+(\\.(estimate|method|comment))?$\", sid)"),
+    ("M10 sentence window 6 sentences", "    for w in (1, 2):", "    for w in (1, 2, 3, 4, 5, 6):"),
+    ("M10b sentence window 3 sentences", "    for w in (1, 2):", "    for w in (1, 2, 3):"),
+    ("M11 drop Q_VALUES_ONLY", "if kind == \"PRIMARY_VALUE\" and v in (\"MET\", \"NOT_MET\", \"MIXED\") and dsg != \"SINGLE_ARM\":", "if False:"),
+    ("M12 minimum quote length 1", "MIN_QUOTE, MAX_QUOTE = 12, 320", "MIN_QUOTE, MAX_QUOTE = 1, 320"),
+    ("M13 OS alias back to any 'hazard ratio ... death'", "r\"(hazard ratio|\\bhr\\b)[^.;]{0,30}\\bdeath (from|due to|of) any cause\"",
+     "r\"(hazard ratio|\\bhr\\b)[^.;]{0,20}\\bdeath\\b\""),
+    ("M14 any paper sentence counts as primary", "    if re.search(PRIMARY_PHRASE, quote_f):\n        return True",
+     "    if kind in (\"PAPER\", \"PAPER_TITLE\") or re.search(PRIMARY_PHRASE, quote_f):\n        return True"),
+    ("M15 validators reject a leader FETCH_FAILED", "            return True  # nothing is written; the trials stay open", "            return False"),
+    # ---- v2.3
+    ("M16 ellipsis gap unlimited", "ELLIPSIS_GAP = 80", "ELLIPSIS_GAP = 100000"),
+    ("M17 ellipsis gap may hold a negation", "            if k < 0 or k - end > max_gap or re.search(GAP_DENIAL_RE, t[end:k + 1]):",
+     "            if k < 0 or k - end > max_gap:"),
+    ("M18 ellipsis pieces across sentences", "            if any(_pieces_in(pieces, snt, ELLIPSIS_GAP) for snt in sentences(c[2])):",
+     "            if _pieces_in(pieces, c[2], ELLIPSIS_GAP):"),
+    ("M19 progression words do not block the weak survival aliases", "            if not_os and (k, i) in WEAK_ALIASES:", "            if False:"),
+    ("M20 a failed model call is written as UNCLEAR again", "        if x[\"state\"] == \"RULED\" and not isinstance(answers.get(n), dict):",
+     "        if False:"),
+    ("M21 NOT_ELIGIBLE / NOT_FOUND / NO_ANSWER written", "        if t[\"state\"] not in STORED:", "        if False:"),
+    ("M22 an UNCLEAR reopen replaces a decided verdict", "        kept = decided_now and not decided_new", "        kept = False"),
+    ("M23 reopen needs no new registry update", "            if not str(t[\"facts\"].get(\"last_update\", \"\")) > str(cur.get(\"registry_last_update\", \"\")):",
+     "            if False:"),
+    ("M24 reopen page need not name the trial", "            if \"X.extra\" not in (t.get(\"segment_ids\") or []):", "            if False:"),
+    ("M25 reopen limit per trial, not per account", "        cnt, last = rec.get(\"reopeners\", {}).get(self._me(), [0, 0])",
+     "        cnt, last = rec.get(\"reopens\", 0), 0"),
+    ("M26 the same page may be used twice", "        if extra_url and extra_url in rec.get(\"urls\", []):", "        if False:"),
+    ("M27 drop the hazard-ratio direction check", "    if v in (\"MET\", \"STOPPED_EFFICACY\") and against_direction(seg, segs):", "    if False:"),
+    ("M28 validators ignore the stored context", "            and r[\"context\"] == leader.get(\"context\", \"\"))", "            and True)"),
+    ("M29 a validator without an answer confirms anything", "        return leader[\"verdict\"] == \"UNCLEAR\" and canon_json(mine[\"facts\"]) == canon_json(leader[\"facts\"])",
+     "        return True"),
+    ("M30 check_preview ignores the month", "\"eligibility\": eligibility(f, ym_of(int(self.clock))) or \"OK\"", "\"eligibility\": eligibility(f) or \"OK\""),
+    ("M31 plain rule reads only 3 analyses", "        for a in (pres[0].get(\"analyses\") or []):  # v2.3", "        for a in (pres[0].get(\"analyses\") or [])[:3]:  # v2.3"),
+]
+
+
+def main():
+    only = sys.argv[1:]
+    rows = []
+    tmp = Path(tempfile.mkdtemp(prefix="gfm-mut-"))
+    for name, old, new in MUTS:
+        tag = name.split()[0]
+        if only and tag not in only:
+            continue
+        n = SRC.count(old)
+        if n != 1:
+            rows.append({"mutation": name, "result": f"SKIP (pattern found {n} times)"})
+            print(rows[-1], flush=True)
+            continue
+        p = tmp / f"{tag}.py"
+        p.write_text(SRC.replace(old, new))
+        env = dict(os.environ, GFM_CONTRACT=str(p))
+        r = subprocess.run([PY, "-m", "pytest", "tests/direct", "-q", "-x", "--no-header"], cwd=ROOT, env=env, capture_output=True, text=True)
+        failed = [line.split(" ")[1] for line in r.stdout.splitlines() if line.startswith("FAILED")]
+        rows.append({"mutation": name, "result": "KILLED" if r.returncode else "SURVIVED", "killed_by": failed[0] if failed else ""})
+        print(rows[-1], flush=True)
+    out = ROOT / "eval" / "mutation-v2.3.json"
+    if not only:
+        out.write_text(json.dumps({"contract_sha256": __import__("hashlib").sha256(SRC.encode()).hexdigest(), "rows": rows,
+                                   "killed": sum(r["result"] == "KILLED" for r in rows), "total": len(rows)}, indent=1))
+    print(sum(r["result"] == "KILLED" for r in rows), "of", len(rows), "killed")
+
+
+if __name__ == "__main__":
+    main()

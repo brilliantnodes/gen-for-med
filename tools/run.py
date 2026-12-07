@@ -11,8 +11,8 @@ skips batches already ACCEPTED and resends the rest (NOT_TAKEN: UNDETERMINED, ti
 
 Sets (pre-registered in PROGRESS.md):
   pilot30  the first 30 trials of the frozen selection in hash order that are neither in eval/handcheck-draft-v1.csv nor
-           already read by any validator (data/selection/FREEZE.json handcheck_excluded_already_read_live)
-  all      the whole frozen selection: the 60 hand-checked trials first, then pilot30, then the rest in hash order
+           already read by any validator (data/selection/FREEZE-AMENDMENTS.json)
+  all      the whole frozen selection: the 60 development trials first, then pilot30, then the rest in hash order
 """
 import calendar
 import csv
@@ -44,7 +44,7 @@ def handcheck() -> list:
 
 
 def all_ordered() -> list:
-    """The whole frozen selection: the 60 hand-checked trials first (file order), then the pilot30, then the rest in
+    """The whole frozen selection: the 60 development trials first (file order), then the pilot30, then the rest in
     hash order, so accuracy and the coverage pilot come from the same contract version as everything else."""
     first = handcheck() + [n for n in pilot30() if n not in set(handcheck())]
     seen = set(first)
@@ -53,7 +53,7 @@ def all_ordered() -> list:
 
 def pilot30() -> list:
     hc = {r["nct"] for r in csv.DictReader(open(ROOT / "eval" / "handcheck-draft-v1.csv"))}
-    live = set(json.loads((ROOT / "data" / "selection" / "FREEZE.json").read_text())["handcheck_excluded_already_read_live"])
+    live = set(json.loads((ROOT / "data" / "selection" / "FREEZE-AMENDMENTS.json").read_text())["amendments"][0]["handcheck_excluded_already_read_live"])
     return [r["nct"] for r in selection() if r["nct"] not in hc and r["nct"] not in live][:30]
 
 

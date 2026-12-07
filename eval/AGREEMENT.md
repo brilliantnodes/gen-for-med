@@ -1,9 +1,13 @@
-# Hand-check agreement and adjudication (set v1, 60 trials)
+# Development set: agreement and adjudication (60 trials, AI labellers)
 
-Two blind passes under rulebook v1 (pass 1: `gfm-labels/pass1.csv`; pass 2: `gfm-labels-2/pass2.csv`). Adjudicated
-under rulebook v2 (`adjudication/rulebook-v2.md`, new file; v1 unchanged). Final set: `adjudication/handcheck-final-v1.csv`.
-Adjudicator stayed blind to validator outputs. Sources were re-read from the ClinicalTrials.gov API v2 and Europe PMC on
-6 Dec 2026. We are not clinicians.
+Two blind passes by two separate AI labelling agents under rulebook v1 (pass 1: `eval/blind-pass1.csv`; pass 2:
+`eval/blind-pass2.csv`). Adjudicated by an AI adjudicator under rulebook v2 (`docs/rulebook-v2.md`; v1 unchanged).
+Final set: `eval/handcheck-final-v1.csv`. The labellers and the adjudicator were AI agents, not clinicians; their
+model names were not recorded at the time (the held-out set records them). This set was later used to tune the
+rulebook and the contract checks, so it is the **development** set; the headline uses the held-out set
+(`eval/heldout/`).
+The AI adjudicator stayed blind to validator outputs. Sources were re-read from the ClinicalTrials.gov API v2 and Europe PMC on
+6 Dec 2026. We are not clinicians. In the binary kappa, UNCLEAR counts as not-MET.
 
 ## Agreement before adjudication (recomputed from the two files)
 

@@ -1,6 +1,9 @@
-# Accuracy against the hand-checked set (v1)
+# Development run v2.1: agreement with the AI-labelled development set (archived)
 
-Run `full-v21`, contract code sha256 `a8004fcdc16b5ddb` (version v2.1, rulebook v2). Hand labels frozen in commit 4b4c47b before this comparison. 60 trials drawn to over-sample hard cases, so these numbers are for hard cases, not for an average trial. We are not clinicians.
+> Archived development result (contract v2.1, spread over many throwaway contracts). Not used on the site. The development set was used to tune the rules, so this flatters the validators. Current numbers: eval/ACCURACY.md.
+
+
+Run `full-v21`, contract code sha256 `a8004fcdc16b5ddb` (version v2.1, rulebook v2). Reference labels (AI agents, not clinicians) frozen in commit 4b4c47b before this comparison. 60 trials drawn to over-sample hard cases, so these numbers are for hard cases, not for an average trial. We are not clinicians.
 
 | measure | validators | plain p<0.05 rule (same trials) |
 |---|---|---|

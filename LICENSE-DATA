@@ -1,0 +1,12 @@
+Gen for Med data: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Everything under data/, docs/data/ and eval/ (the trial selection, registry-derived features, verdicts read back
+from the GenLayer record, the quotes and contexts stored with them, the reference labels and the rulebooks) is
+licensed under CC BY 4.0. Credit: "Gen for Med, Brilliant Nodes (2026)".
+
+The underlying registry records come from ClinicalTrials.gov (U.S. National Library of Medicine). Paper abstracts
+belong to their publishers and are not redistributed here: only short quotes with their sentence, identifiers and
+hashes. The code is under the MIT License (LICENSE).
+
+Gen for Med is a scientific research record, not medical advice.

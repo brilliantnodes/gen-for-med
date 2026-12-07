@@ -1,46 +1,66 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gen for Med: did this trial meet its main goal?</title><meta name="description" content="Gen for Med: an open, consensus-checked record of whether finished drug trials met their primary endpoint. Research record, not medical advice.">
-<link rel="stylesheet" href="assets/site.css"></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="index.html">Gen <b>for</b> Med</a><nav>
-<a href="index.html" aria-current="page">Trials</a><a href="rates.html">What works</a><a href="method.html">Method</a><a href="forecast.html">Forecasts</a><a href="data.html">Data</a></nav></div></header>
-<div class="notice"><div class="wrap">Research record, not medical advice. It reports what trials reported about their own primary goal; it does not say whether a treatment helps anyone.</div></div>
+<title>Gen for Med: did this finished trial meet its main goal?</title><meta name="description" content="Gen for Med: an open record, checked by several AIs on GenLayer, of whether finished drug trials met their main goal. Research record, not medical advice.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Gen <b>for</b> Med</a><nav><a href="index.html" aria-current="page">Trials</a><a href="rates.html">How often goals were met</a><a href="method.html">Method</a><a href="forecast.html">Forecasts</a><a href="data.html">Data</a></nav></div></header>
+<div class="notice"><div class="wrap"><b>Not medical advice.</b> Scientific research record: it reports what trials reported about their own main goal. It does not say whether a treatment helps anyone. Talk to a doctor about any treatment.</div></div>
 <main><div class="wrap">
-<h1>Did this finished trial meet its main goal?</h1>
-<p><b>The problem.</b> There is no free, checkable list of which finished drug trials met their main goal. The well-known success rates are paid and count drugs that moved to the next phase, not trials that worked; press releases blur misses into wins.<br>
-<b>The solution.</b> GenLayer validators, each running a different AI model, read each trial's public record and must agree on one verdict, with a quote that code checks is really on the record and about the main goal. When the record does not decide it, they say so.</p>
-<h2>How often is it right?</h2>
-<table id="acc"><thead><tr><th>on 60 hard, hand-checked trials</th><th>Gen for Med validators</th><th>simple rule: first main result p &lt; 0.05</th></tr></thead><tbody></tbody></table>
-<p class="hint">Labels by two blind AI labelling agents and an adjudicator under a written rulebook, not clinicians. Details on the <a href="method.html">method page</a>. See <a href="rates.html">what works</a> for success rates by cancer type, endpoint and drug type.</p>
-<form class="search" id="f"><input id="q" placeholder="NCT number, e.g. NCT02429427" aria-label="NCT number" autocomplete="off"><button>Look up</button></form>
-<p class="hint">1,000 trials in the frozen selection (886 cancer phase 3, 114 ALS). Trials not yet read by validators show as PENDING.</p>
+<h1>Did this finished drug trial meet its main goal?</h1>
+<p><b>The problem.</b> There is no free, checkable list of which finished drug trials met their main goal. The well-known success rates are paid and count drugs that moved on to the next phase, not trials that worked. Press releases can make a miss sound like a win. A simple rule ("the first main result has p &lt; 0.05") gives no answer for almost half of finished trials.<br>
+<b>The solution.</b> Several GenLayer validators, each with its own AI model, read each trial's public record themselves and must agree on one verdict. Each verdict comes with the number or sentence it rests on, and code checks that those words are really on the record and about the main goal. When the record does not decide it, they say so instead of guessing. All verdicts live in one public record on GenLayer that anyone can add to.</p>
+
+<h2>How often does it agree with an independent check?</h2>
+<p class="headline" id="headline">Loading the numbers...</p>
+<div class="scroll"><table id="acc"><thead><tr><th>60 held-out trials (never used to tune the rules)</th><th>Gen for Med validators</th><th>simple rule: first main result p &lt; 0.05</th></tr></thead><tbody></tbody></table></div>
+<p class="caveat"><b>Who made the reference answers:</b> AI agents, not doctors. Two AI labellers worked blind to each other and to Gen for Med, then an AI adjudicator settled disagreements, following a written rulebook. On this held-out set all three were the same AI model, so they may share blind spots with each other and with the validators. The trials over-sample hard cases (stopped early, several main goals, "not worse than" designs, ALS), so these numbers describe hard cases, not an average trial. More on the <a href="method.html">method page</a>.</p>
+<p class="fine" id="devnote"></p>
+
+<form class="search" id="f"><input id="q" placeholder="Registry number, e.g. NCT02429427" aria-label="Registry number (NCT)" autocomplete="off"><button>Look up</button></form>
+<p class="hint">1,000 trials in the frozen selection (886 cancer phase 3, 114 ALS), all judged in the one record below.</p>
 <div class="stats" id="stats"></div>
 <div id="out" class="cards"></div>
+
 <h2>Example: Relyvrio (AMX0035) in ALS</h2>
-<p class="lede" style="font-size:16px">The phase 2 trial CENTAUR (137 patients) led to US approval in September 2022. The phase 3 trial PHOENIX (664 patients) did not meet its primary endpoint according to the company's March 2024 announcement and news reports, and the drug was withdrawn on 4 April 2024 (<a href="https://www.neurologylive.com/view/amylyx-pharmaceuticals-discontinues-amx0035-after-failing-primary-end-point-phase-3-phoenix-trial">NeurologyLive</a>). By 6 Dec 2026 we found no peer-reviewed PHOENIX results paper and no posted registry results, and the registry still lists its status as "unknown". Gen for Med accepts only the registry, papers and regulator pages, so its record for PHOENIX says UNCLEAR, not NOT_MET. Anyone can reopen it when results are posted.</p>
+<p class="lede" style="font-size:16px">The phase 2 trial CENTAUR (137 patients) led to US approval in September 2022. The phase 3 trial PHOENIX (664 patients) did not meet its primary endpoint according to the company's March 2024 announcement, and on 4 April 2024 the company announced that it would withdraw the drug (<a href="https://www.neurologylive.com/view/amylyx-pharmaceuticals-discontinues-amx0035-after-failing-primary-end-point-phase-3-phoenix-trial">NeurologyLive</a>). By 6 Dec 2026 we found no peer-reviewed PHOENIX results paper and no posted registry results, and the registry still lists its status as "unknown". Gen for Med reads only the registry, results papers and regulator pages, so its verdict for PHOENIX is shown below as the record holds it. Anyone can reopen it with new evidence.</p>
 <div id="rely" class="cards"></div>
-<h2>Verdicts so far (first 60 shown; search for any trial)</h2>
-<div id="ruled" class="cards"></div></div></main><footer><div class="wrap"><b>Built by Brilliant Nodes on GenLayer.</b> Code MIT, data CC BY 4.0. Registry data from ClinicalTrials.gov (U.S. National Library of Medicine); papers via Europe PMC. Research record, not medical advice. No money, no token, no trading.
-<a href="https://github.com/brilliantnodes/gen-for-med">Source</a></div></footer>
+
+<h2>Verdicts in the record (a sample; search for any trial)</h2>
+<div id="ruled" class="cards"></div>
+</div></main><footer><div class="wrap"><b>Built by Brilliant Nodes on GenLayer.</b> Not medical advice. Code MIT, data CC BY 4.0. Registry data from ClinicalTrials.gov (U.S. National Library of Medicine); papers via Europe PMC. No money, no token, no trading.
+<a href="https://github.com/brilliantnodes/gen-for-med">Source</a>
+<div class="record">The record: one GenLayer contract (address in data/contract.json).</div></div></footer>
 <script src="assets/site.js"></script>
+
 <script>
 fetch("data/accuracy.json").then((r) => r.json()).then((a) => {
-  const f = (x) => `${x.k}/${x.n} = ${Math.round(100 * x.wilson[0])}%`;
-  const v = a.validators, p = a.plain_rule_same_trials;
-  document.querySelector("#acc tbody").innerHTML = [["right overall (a refusal counts wrong unless the label is UNCLEAR)", "end_to_end_exact"], ["gives a verdict", "coverage"],
-    ["exact verdict when it gives one", "exact_when_answering"], ["missed-goal trials it called met", null]].map(([l, k]) => `<tr><td>${l}</td><td class="mono">${k ? f(v[k]) : (v.met_specificity_when_answering.n - v.met_specificity_when_answering.k) + " of " + v.met_specificity_when_answering.n}</td>
-    <td class="mono">${k ? f(p[k]) : (p.met_specificity_when_answering.n - p.met_specificity_when_answering.k) + " of " + p.met_specificity_when_answering.n}</td></tr>`).join("");
+  const h = a.sets.heldout, v = h.validators, p = h.plain_rule, d = a.sets.development;
+  const e = v.met_vs_not_end_to_end, ep = p.met_vs_not_end_to_end;
+  document.getElementById("headline").innerHTML = `On ${e.n} held-out trials with a clear reference answer, the validators said correctly whether the trial met its main goal for <b>${e.k}</b> (${GFM.pc(e.wilson[0])}); the simple p &lt; 0.05 rule for <b>${ep.k}</b> (${GFM.pc(ep.wilson[0])}). Saying nothing counts as wrong for both.`;
+  const rows = [
+    ["Said correctly whether it met its main goal (no answer counts as wrong)", "met_vs_not_end_to_end"],
+    ["Gave an answer at all", "coverage"],
+    ["Correct, when it gave an answer", "met_vs_not_when_answering"],
+    ["Trials that met their goal: called met", "ref_met_called_met"],
+    ["Trials that met their goal: wrongly called not met", "ref_met_called_not_met"],
+    ["Trials that met their goal: no answer", "ref_met_no_answer"],
+    ["Trials that did not meet it: wrongly called met", "ref_not_met_called_met"],
+    ["Trials that did not meet it: no answer", "ref_not_met_no_answer"]];
+  document.querySelector("#acc tbody").innerHTML = rows.map(([l, k]) => `<tr><td>${l}</td><td class="mono">${GFM.frac(v[k])}<br>${GFM.range(v[k].wilson)}</td><td class="mono">${GFM.frac(p[k])}<br>${GFM.range(p[k].wilson)}</td></tr>`).join("");
+  const dv = d.validators.met_vs_not_end_to_end, dp = d.plain_rule.met_vs_not_end_to_end;
+  document.getElementById("devnote").innerHTML = `For comparison, on the 60 development trials that the rules were tuned on (so this flatters the validators): validators ${dv.k} of ${dv.n} (${GFM.pc(dv.wilson[0])}), simple rule ${dp.k} of ${dp.n} (${GFM.pc(dp.wilson[0])}). Both sets, every trial: <a href="https://github.com/brilliantnodes/gen-for-med/blob/main/eval/ACCURACY.md">eval/ACCURACY.md</a>.`;
 });
 GFM.load().then(() => {
   const v = [...GFM.ver.values()].filter((r) => GFM.sel.has(r.nct)), n = (f) => v.filter(f).length;
   document.getElementById("stats").innerHTML = [
-    [GFM.sel.size, "trials in the frozen selection"], [v.length, "read by validators"],
+    [GFM.sel.size, "trials in the frozen selection"], [v.length, "in the one record"],
     [n((r) => r.state === "RULED" && r.verdict !== "UNCLEAR"), "with a verdict"],
-    [GFM.meta.selection.void_count, "where the plain p<0.05 rule gives no answer"]].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+    [GFM.meta.selection.void_count, "where the simple p < 0.05 rule gives no answer"]].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${GFM.esc(s)}</span></div>`).join("");
   document.getElementById("rely").innerHTML = GFM.card("NCT03127514") + GFM.card("NCT05021536");
-  document.getElementById("ruled").innerHTML = v.filter((r) => !r.showcase && r.state === "RULED" && r.verdict !== "UNCLEAR").slice(0, 60).map((r) => GFM.card(r.nct)).join("");
-  const show = (id) => { id = id.trim().toUpperCase(); document.getElementById("out").innerHTML = /^NCT\d{8}$/.test(id) ? GFM.card(id) : '<p class="hint">Type an NCT number: NCT followed by 8 digits.</p>'; };
+  const pick = v.filter((r) => r.state === "RULED" && r.verdict !== "UNCLEAR");
+  document.getElementById("ruled").innerHTML = pick.filter((_, i) => i % Math.max(1, Math.floor(pick.length / 30)) === 0).slice(0, 30).map((r) => GFM.card(r.nct)).join("");
+  const show = (id) => { id = id.trim().toUpperCase(); document.getElementById("out").innerHTML = /^NCT\d{8}$/.test(id) ? GFM.card(id) : '<p class="hint">Type a registry number: NCT followed by 8 digits.</p>'; };
   document.getElementById("f").addEventListener("submit", (e) => { e.preventDefault(); show(document.getElementById("q").value); history.replaceState(null, "", "#" + document.getElementById("q").value.trim()); });
   if (location.hash.length > 1) { document.getElementById("q").value = location.hash.slice(1); show(location.hash.slice(1)); }
 });
-</script></body></html>
+</script>
+</body></html>

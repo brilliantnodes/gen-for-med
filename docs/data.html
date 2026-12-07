@@ -1,22 +1,32 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gen for Med: data</title><meta name="description" content="Gen for Med: an open, consensus-checked record of whether finished drug trials met their primary endpoint. Research record, not medical advice.">
-<link rel="stylesheet" href="assets/site.css"></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="index.html">Gen <b>for</b> Med</a><nav>
-<a href="index.html">Trials</a><a href="rates.html">What works</a><a href="method.html">Method</a><a href="forecast.html">Forecasts</a><a href="data.html" aria-current="page">Data</a></nav></div></header>
-<div class="notice"><div class="wrap">Research record, not medical advice. It reports what trials reported about their own primary goal; it does not say whether a treatment helps anyone.</div></div>
+<title>Gen for Med: data</title><meta name="description" content="Gen for Med: an open record, checked by several AIs on GenLayer, of whether finished drug trials met their main goal. Research record, not medical advice.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Gen <b>for</b> Med</a><nav><a href="index.html">Trials</a><a href="rates.html">How often goals were met</a><a href="method.html">Method</a><a href="forecast.html">Forecasts</a><a href="data.html" aria-current="page">Data</a></nav></div></header>
+<div class="notice"><div class="wrap"><b>Not medical advice.</b> Scientific research record: it reports what trials reported about their own main goal. It does not say whether a treatment helps anyone. Talk to a doctor about any treatment.</div></div>
 <main><div class="wrap">
 <h1>Data</h1>
-<p class="lede">Everything is open under CC BY 4.0 (credit: Gen for Med, Brilliant Nodes 2026). Code is MIT.</p>
-<table><tr><th>file</th><th>what</th></tr>
+<p class="lede">Everything is open under CC BY 4.0 (credit: Gen for Med, Brilliant Nodes 2026). Code is MIT. Every verdict file is read back from the one GenLayer record and from nothing else.</p>
+<div class="scroll"><table><tr><th>file</th><th>what</th></tr>
+<tr><td><a href="data/contract.json">data/contract.json</a></td><td>the one record: contract address, network, code version and hash</td></tr>
+<tr><td><a href="data/verdicts.json">data/verdicts.json</a>, <a href="data/verdicts.csv">verdicts.csv</a></td><td>every trial in the record: verdict, design, the quote and the context it sits in, the source, the reason code, the record entry number and the registry facts code computed</td></tr>
 <tr><td><a href="data/selection.json">data/selection.json</a></td><td>the frozen 1,000 with registry-derived features (code, not AI)</td></tr>
-<tr><td><a href="data/verdicts.json">data/verdicts.json</a>, <a href="data/verdicts.csv">verdicts.csv</a></td><td>every verdict read from the contract: verdict, design, quote, source, code check, ruling number</td></tr>
-<tr><td><a href="https://github.com/brilliantnodes/gen-for-med/tree/main/data/selection">data/selection/</a></td><td>the query, date, hashes and the selection rule</td></tr>
-<tr><td><a href="https://github.com/brilliantnodes/gen-for-med/blob/main/SKILL.md">SKILL.md</a></td><td>how an app or agent looks up and submits trials</td></tr></table>
+<tr><td><a href="data/accuracy.json">data/accuracy.json</a></td><td>held-out and development reference checks, every trial</td></tr>
+<tr><td><a href="data/dashboard.json">data/dashboard.json</a></td><td>met-rates by group, undecided counts, bounds and the Del Paggio comparison</td></tr>
+<tr><td><a href="data/votes.json">data/votes.json</a>, <a href="data/run-summary.json">run-summary.json</a></td><td>the vote of every transaction in the final run, and the totals</td></tr>
+<tr><td><a href="data/forecast.json">data/forecast.json</a></td><td>the sealed forecast board and its seal transactions</td></tr>
+<tr><td><a href="https://github.com/brilliantnodes/gen-for-med/tree/main/eval">eval/</a></td><td>the reference labels (two AI passes and the adjudication for each set) and the labeller instructions</td></tr>
+<tr><td><a href="https://github.com/brilliantnodes/gen-for-med/tree/main/data/selection">data/selection/</a></td><td>the searches, date, hashes and the selection rule</td></tr>
+<tr><td><a href="https://github.com/brilliantnodes/gen-for-med/blob/main/SKILL.md">SKILL.md</a></td><td>how an app or agent looks up and adds trials</td></tr></table></div>
 <h2>Command line</h2>
-<pre class="mono">python tools/gfm.py lookup NCT02429427
+<p>Reads need no key and use the one record by default.</p>
+<pre class="mono" style="white-space:pre-wrap">python tools/gfm.py lookup NCT02429427
 python tools/gfm.py rates endpoint_type
-python tools/gfm.py submit NCT...,NCT... --contract 0x...</pre>
-<p class="hint">Paper abstracts belong to their publishers and are not copied here; only short quotes, PubMed ids and hashes.</p></div></main><footer><div class="wrap"><b>Built by Brilliant Nodes on GenLayer.</b> Code MIT, data CC BY 4.0. Registry data from ClinicalTrials.gov (U.S. National Library of Medicine); papers via Europe PMC. Research record, not medical advice. No money, no token, no trading.
-<a href="https://github.com/brilliantnodes/gen-for-med">Source</a></div></footer>
-<script src="assets/site.js"></script></body></html>
+python tools/gfm.py submit NCT...,NCT...</pre>
+<p class="hint">Paper abstracts belong to their publishers and are not copied here; only short quotes with their sentence, PubMed ids and hashes.</p>
+</div></main><footer><div class="wrap"><b>Built by Brilliant Nodes on GenLayer.</b> Not medical advice. Code MIT, data CC BY 4.0. Registry data from ClinicalTrials.gov (U.S. National Library of Medicine); papers via Europe PMC. No money, no token, no trading.
+<a href="https://github.com/brilliantnodes/gen-for-med">Source</a>
+<div class="record">The record: one GenLayer contract (address in data/contract.json).</div></div></footer>
+<script src="assets/site.js"></script>
+
+</body></html>

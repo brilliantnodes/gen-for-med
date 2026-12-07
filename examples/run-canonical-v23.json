@@ -463,7 +463,21 @@
    "parent": null,
    "done": false,
    "gave_up": false,
-   "attempts": []
+   "attempts": [
+    {
+     "tx": "0xb77907a414d2de6b70de680ae8d28887ad05d27d377a2ffe86a6ebb164013de7",
+     "sender": "0xCC19E1103C7cAA07F50B1EA6245bDAAAE053E268",
+     "ncts": [
+      "NCT03414983",
+      "NCT00824265",
+      "NCT00601900",
+      "NCT01419197",
+      "NCT03520959"
+     ],
+     "status": "SENT",
+     "sent": "2026-12-07 06:25:46"
+    }
+   ]
   },
   {
    "i": 5,
@@ -477,9 +491,104 @@
    "gen": 0,
    "why": "selection",
    "parent": null,
-   "done": false,
+   "done": true,
    "gave_up": false,
-   "attempts": []
+   "attempts": [
+    {
+     "tx": "0xb42cc265d00392bcc005598850103b59f45e3a4320fb7d5d43b720dc40ed7397",
+     "sender": "0xf553C1eA8ef2aB1522Cf9Cb3Ebe7f44B280f11B6",
+     "ncts": [
+      "NCT02752035",
+      "NCT00064077",
+      "NCT01231906",
+      "NCT02383966",
+      "NCT01806259"
+     ],
+     "status": "ACCEPTED",
+     "sent": "2026-12-07 06:25:45",
+     "execution": "SUCCESS",
+     "votes": {
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+      "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle",
+      "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+     },
+     "result_name": "MAJORITY_AGREE",
+     "decision": "ACCEPTED",
+     "rounds": "0",
+     "rotations": 0,
+     "leader": "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+     "leader_model": "policy:prd-grok-4.3",
+     "result": {
+      "batch": "OK",
+      "trials": [
+       {
+        "code": "Q_NOT_ON_PAGE",
+        "current_kept": false,
+        "design": "SUPERIORITY",
+        "nct": "NCT02752035",
+        "quote": "The study was closed based on the protocol-specified boundary for futility. Median OS was 9.82 (GIL + AZA) and 8.87 (AZA) months (hazard ratio, 0.916; 95% CI, 0.529-1.585; P = .753).",
+        "recorded": true,
+        "ruling": 20,
+        "segment": "P35917453.abstract",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "M_UNCLEAR",
+        "current_kept": false,
+        "design": "SUPERIORITY",
+        "nct": "NCT00064077",
+        "quote": "Arm I (Paclitaxel, Cisplatin): 12.87 (10.02 to 16.76) months",
+        "recorded": true,
+        "ruling": 21,
+        "segment": "R.result.1",
+        "state": "RULED",
+        "verdict": "UNCLEAR"
+       },
+       {
+        "code": "",
+        "current_kept": false,
+        "design": "SUPERIORITY",
+        "nct": "NCT01231906",
+        "quote": "There was no difference in survival outcomes between randomized groups (5-year EFS regimen A v regimen B, 78% v 79%; P = .192;",
+        "recorded": true,
+        "ruling": 22,
+        "segment": "P34652968.abstract",
+        "state": "RULED",
+        "verdict": "NOT_MET"
+       },
+       {
+        "code": "",
+        "current_kept": false,
+        "design": "SUPERIORITY",
+        "nct": "NCT02383966",
+        "quote": "The hazard ratios for PFS by IRC and overall survival (OS) were 0.57 (95% CI: 0.40-0.80; median: 5.5 versus 4.2 months)",
+        "recorded": true,
+        "ruling": 23,
+        "segment": "P34418665.abstract",
+        "state": "RULED",
+        "verdict": "MET"
+       },
+       {
+        "code": "",
+        "current_kept": false,
+        "design": "SUPERIORITY",
+        "nct": "NCT01806259",
+        "quote": "At two years, 83.1% of the patients were alive and disease free in the ketorolac vs. 89.7% in the placebo arm (HR: 1.23; 95%CI: 0.65-2.31)",
+        "recorded": true,
+        "ruling": 24,
+        "segment": "P31800611.abstract",
+        "state": "RULED",
+        "verdict": "NOT_MET"
+       }
+      ]
+     },
+     "seconds": 372,
+     "at": "2026-12-07 06:31:56"
+    }
+   ]
   },
   {
    "i": 6,
@@ -495,7 +604,21 @@
    "parent": null,
    "done": false,
    "gave_up": false,
-   "attempts": []
+   "attempts": [
+    {
+     "tx": "0xa5404192406f069b1534d6274b207530149e4cbb93e73b9a4e06836b8b3393b7",
+     "sender": "0x92c611b76E9Dd772a06a4e5bb9f57F1Fb677378F",
+     "ncts": [
+      "NCT02872116",
+      "NCT01644890",
+      "NCT01732913",
+      "NCT04428333",
+      "NCT00689936"
+     ],
+     "status": "SENT",
+     "sent": "2026-12-07 06:25:45"
+    }
+   ]
   },
   {
    "i": 7,
@@ -511,7 +634,21 @@
    "parent": null,
    "done": false,
    "gave_up": false,
-   "attempts": []
+   "attempts": [
+    {
+     "tx": "0x0413404573f408c610ade53415a1f795faf2119473e103696d65cebc46c940b0",
+     "sender": "0xf553C1eA8ef2aB1522Cf9Cb3Ebe7f44B280f11B6",
+     "ncts": [
+      "NCT01931150",
+      "NCT01154140",
+      "NCT02677896",
+      "NCT06509880",
+      "NCT02672527"
+     ],
+     "status": "SENT",
+     "sent": "2026-12-07 06:31:59"
+    }
+   ]
   },
   {
    "i": 8,

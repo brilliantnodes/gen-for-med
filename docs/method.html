@@ -1,49 +1,73 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gen for Med: method</title><meta name="description" content="Gen for Med: an open, consensus-checked record of whether finished drug trials met their primary endpoint. Research record, not medical advice.">
-<link rel="stylesheet" href="assets/site.css"></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="index.html">Gen <b>for</b> Med</a><nav>
-<a href="index.html">Trials</a><a href="rates.html">What works</a><a href="method.html" aria-current="page">Method</a><a href="forecast.html">Forecasts</a><a href="data.html">Data</a></nav></div></header>
-<div class="notice"><div class="wrap">Research record, not medical advice. It reports what trials reported about their own primary goal; it does not say whether a treatment helps anyone.</div></div>
+<title>Gen for Med: method</title><meta name="description" content="Gen for Med: an open record, checked by several AIs on GenLayer, of whether finished drug trials met their main goal. Research record, not medical advice.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Gen <b>for</b> Med</a><nav><a href="index.html">Trials</a><a href="rates.html">How often goals were met</a><a href="method.html" aria-current="page">Method</a><a href="forecast.html">Forecasts</a><a href="data.html">Data</a></nav></div></header>
+<div class="notice"><div class="wrap"><b>Not medical advice.</b> Scientific research record: it reports what trials reported about their own main goal. It does not say whether a treatment helps anyone. Talk to a doctor about any treatment.</div></div>
 <main><div class="wrap">
 <h1>Method</h1>
-<p class="lede">What the validators do, what code does, and how we measure the error rate.</p>
+<p class="lede">What the AI validators do, what plain code does, how the one record works, and how we measured how often it is right.</p>
+
 <h2>1. Who decides what</h2>
-<table><tr><th>by AI validators (must agree)</th><th>by code (no AI)</th></tr>
-<tr><td>verdict: MET, NOT_MET, MIXED, STOPPED_EFFICACY, STOPPED_FUTILITY, STOPPED_SAFETY, STOPPED_OTHER, UNCLEAR<br>design: superiority, non-inferiority, single-arm, other<br>a quote and the segment it comes from</td>
-<td>phase, status, sponsor type, disease area, enrolment, dates, biomarker words, endpoint type, the plain p&lt;0.05 rule, whether a quote is on the record and about the primary outcome, NO_EVIDENCE / NOT_ELIGIBLE / NOT_FOUND</td></tr></table>
-<h2>2. The checks on every quote</h2>
-<p>A verdict becomes UNCLEAR, with the reason stored, if its quote is not word for word inside one segment of the fetched record; is not about a primary outcome; speaks of a secondary endpoint, subgroup or per-protocol result; rests only on one group's number; calls a "trend" or "not statistically significant" result MET; or claims MET for a superiority trial whose every posted primary p-value is 0.05 or higher.</p>
-<h2>3. Two kinds of challenge</h2>
-<p><b>GenLayer appeal:</b> more validators re-judge the same transaction. <b>Reopen:</b> a new transaction with new evidence (new results, a paper, a regulator page); the old ruling stays in the history.</p>
-<h2>4. Error rates (the headline)</h2>
-<p>60 hard trials (non-inferiority, stopped early, co-primary endpoints, results without p-values, paper-only, ALS, controls) were labelled by hand in two blind passes with the <a href="https://github.com/brilliantnodes/gen-for-med/blob/main/docs/rulebook-v2.md">rulebook</a> (agreement before adjudication: verdict 55/60, kappa 0.90; MET vs not-MET 59/60, kappa 0.96). The labels were frozen before any comparison. Then the validators (contract v2) and the plain p&lt;0.05 rule were scored on the same trials.</p>
-<table id="acc"><thead><tr><th>measure</th><th>validators</th><th>plain p&lt;0.05 rule</th></tr></thead><tbody><tr><td colspan="3" class="hint">loading</td></tr></tbody></table>
-<p class="hint" id="accnote"></p>
-<p class="caveat"><b>Who labelled:</b> two separate AI labelling agents, blind to each other and to the validators, and an AI adjudicator, under the written rulebook. Not clinicians. AI labellers and AI validators may share blind spots. These are hard cases on purpose, so the numbers describe hard cases, not an average trial. Intervals are Wilson 95%. We are not clinicians. Every trial, label and verdict: <a href="https://github.com/brilliantnodes/gen-for-med/blob/main/eval/ACCURACY.md">eval/ACCURACY.md</a>.</p>
-<h2>4b. Why some trials have no verdict</h2>
-<p>Gen for Med refuses rather than guesses. When the record does not decide a trial, or a quote fails a check, the verdict is UNCLEAR and the reason is stored. On the 60 hand-checked trials this refusal is what kept the error rate low: none of the 24 trials that missed their goal was called met.</p>
-<table id="unc"><thead><tr><th>cause</th><th>trials (final record)</th><th>before the v2.2 matcher fixes</th></tr></thead><tbody></tbody></table>
-<p class="hint" id="uncnote"></p>
-<h2>5. The selection</h2>
-<p>Frozen before any validator run (6 Dec 2026, 20:40 Dubai time): every eligible trial from fixed ClinicalTrials.gov queries, ordered by a published hash; 886 cancer phase 3 + 114 ALS. Details in <a href="https://github.com/brilliantnodes/gen-for-med/blob/main/data/selection/RULE.md">RULE.md</a>.</p>
-<h2>6. Wording</h2>
-<p>"Did not meet its primary endpoint", never "failed drug". Sponsor names stay in the data, not in headlines. We are not clinicians; clinicians are invited to challenge any verdict.</p></div></main><footer><div class="wrap"><b>Built by Brilliant Nodes on GenLayer.</b> Code MIT, data CC BY 4.0. Registry data from ClinicalTrials.gov (U.S. National Library of Medicine); papers via Europe PMC. Research record, not medical advice. No money, no token, no trading.
-<a href="https://github.com/brilliantnodes/gen-for-med">Source</a></div></footer>
+<div class="scroll"><table><tr><th>decided by the AI validators (they must agree)</th><th>decided by plain code (no AI)</th></tr>
+<tr><td>the verdict: met, not met, mixed, stopped early (clear benefit, unlikely to work, safety, other reason), or undecided<br>the design: better than the comparison, not worse than the comparison, one group against a target, other<br>the number or sentence the verdict rests on</td>
+<td>phase, status, who ran the trial, disease, size, dates, tumour-marker words, kind of main goal, the simple p &lt; 0.05 rule; whether the quoted words are really on the record and about the main goal; "nothing to read"</td></tr></table></div>
+
+<h2>2. The checks on every answer</h2>
+<p>Code turns a verdict into "undecided", and stores why, if the quoted words are not on the fetched record word for word; if they are not about a main goal; if they speak of a secondary result, a subgroup or an exploratory analysis; if they give only one group's number; if they call a "trend" or a "not significant" result a success; if the registry's own main p-values were all 0.05 or higher; or if a registry hazard ratio above 1 could be a result against the drug and nothing says which group it favours. A quote may skip words with "..." only inside one sentence, only a few words at a time, and never across a "not" or a "but".</p>
+<p>Every verdict now stores the quote <b>in place</b>: the whole posted analysis (p-value, estimate with its range, method) or the paper sentence it came from. <span id="rests"></span></p>
+<details class="tech"><summary>Technical details</summary><p>Reason codes (Q_NOT_ON_PAGE, Q_NOT_PRIMARY, Q_SECONDARY, Q_VALUES_ONLY, Q_HEDGE, C_REGISTRY_CONFLICT, Q_DIRECTION, ...) are listed in <a href="https://github.com/brilliantnodes/gen-for-med/blob/main/DESIGN.md">DESIGN.md</a>. An ellipsis quote is accepted only if every piece has at least 2 words, all pieces lie in one sentence in order, at most 80 characters are skipped each time, and the skipped text holds no negation, hedge or contrast word. A paper quote's own sentence (at most two sentences) may name the endpoint. "Hazard ratio for death" counts as overall survival only as "death from any cause" and never when progression or relapse is mentioned.</p></details>
+
+<h2>3. Agreement between validators</h2>
+<p id="cons">Loading...</p>
+<details class="tech"><summary>Technical details</summary><p>One <span class="mono">gl.vm.run_nondet_unsafe</span> per transaction. Each validator fetches ClinicalTrials.gov and Europe PMC itself, requires identical registry facts, re-checks the leader's quote and its stored context with code (no model), then reads with its own model and requires the same verdict and design for every trial the leader decided. A leader's "undecided" is accepted (it only costs coverage, and it never replaces a decided verdict). Agreement is per transaction of up to 5 trials. The vote of every transaction is in <a href="data/votes.json">data/votes.json</a>.</p></details>
+
+<h2>4. One open record</h2>
+<p>All verdicts are on <b>one</b> GenLayer contract, written by one version of the code. Anyone can add a trial without asking us; this site and the command line read only that contract. If an AI call fails, nothing is written and the trial can simply be sent again. Trials that are not finished, or not in the registry, are not written either, so sending one early blocks nobody. A recorded trial can be <b>reopened only with new evidence</b>: a page that names the trial and was not used before, or a registry record updated since the last ruling. Each account may reopen a trial at most twice, once a day, and a reopen that ends undecided is kept in the history but never replaces a verdict. GenLayer's own appeal (more validators re-judge the same transaction) is separate.</p>
+<p class="fine">Earlier development runs (contract v1 to v2.2, spread over 57 throwaway contracts) are listed in <a href="https://github.com/brilliantnodes/gen-for-med/tree/main/data/dev-runs">data/dev-runs/</a>; none of their verdicts is used on this site.</p>
+
+<h2>5. How often is it right?</h2>
+<p>We compared the validators with reference answers on two sets of 60 hard trials (stopped early, several main goals, "not worse than" designs, results without p-values, paper only, ALS, and a few simple controls):</p>
+<ul><li><b>Held-out set (the headline).</b> Drawn by a fixed rule with a new random order, labelled and published before the final contract read any of them, and never used to write or tune a rule.</li>
+<li><b>Development set.</b> The first 60 trials. The rulebook and the code checks were tuned on them, so their numbers flatter the validators. Shown for comparison only.</li></ul>
+<div class="scroll"><table id="acc"><thead><tr><th></th><th>validators, held-out</th><th>simple rule, held-out</th><th>validators, development</th><th>simple rule, development</th></tr></thead><tbody><tr><td colspan="5" class="hint">loading</td></tr></tbody></table></div>
+<p class="caveat"><b>The reference answers were made by AI agents, not doctors.</b> For each set, two AI labelling agents worked blind to each other and to Gen for Med, then an AI adjudicator settled disagreements under the written <a href="https://github.com/brilliantnodes/gen-for-med/blob/main/docs/rulebook-v2.md">rulebook</a>. The instructions are published (<a href="https://github.com/brilliantnodes/gen-for-med/blob/main/eval/heldout/LABELLER-INSTRUCTIONS.md">held-out</a>). On the held-out set both labellers and the adjudicator were the same model (claude-opus-5-5), so their high agreement (verdict 58 of 60, MET vs not 59 of 60) may be inflated; the two disagreements were two China extension studies (KEYNOTE-407 China, adjudicated undecided because its paper says no significance level was set; KEYNOTE-966 China, adjudicated not met because its range includes no effect). AI labellers and AI validators may share blind spots. No clinician has checked these labels yet; we invite one to.</p>
+<p class="fine" id="fair">Why we lead with "met or not": the simple rule can only say "met" or "not met", so an exact match on all eight kinds of verdict would be unfair to it. Exact-verdict scores are in eval/ACCURACY.md. 95% ranges are Wilson score intervals.</p>
+<p id="stab"></p>
+
+<h2>6. Why some trials have no verdict</h2>
+<p>Gen for Med says "undecided" rather than guess. Causes in the final record:</p>
+<div class="scroll"><table id="unc"><thead><tr><th>cause</th><th>trials</th></tr></thead><tbody></tbody></table></div>
+
+<h2>7. The selection</h2>
+<p>Frozen before any validator run (6 Dec 2026, 20:40 Dubai time): every eligible trial from fixed ClinicalTrials.gov searches, put in a published random order; 886 cancer phase 3 trials and all 114 ALS trials. Details in <a href="https://github.com/brilliantnodes/gen-for-med/blob/main/data/selection/RULE.md">RULE.md</a>.</p>
+
+<h2>8. Wording</h2>
+<p>"Did not meet its main goal", never "failed drug". Sponsor names stay in the data, not in headlines. We are not clinicians, and clinicians are invited to challenge any verdict.</p>
+</div></main><footer><div class="wrap"><b>Built by Brilliant Nodes on GenLayer.</b> Not medical advice. Code MIT, data CC BY 4.0. Registry data from ClinicalTrials.gov (U.S. National Library of Medicine); papers via Europe PMC. No money, no token, no trading.
+<a href="https://github.com/brilliantnodes/gen-for-med">Source</a>
+<div class="record">The record: one GenLayer contract (address in data/contract.json).</div></div></footer>
 <script src="assets/site.js"></script>
+
 <script>
 fetch("data/accuracy.json").then((r) => r.json()).then((a) => {
-  const f = (x) => !x || !x.n ? "n/a" : `${x.k}/${x.n} = ${Math.round(100 * x.wilson[0])}% <span class="hint">(${Math.round(100 * x.wilson[1])}-${Math.round(100 * x.wilson[2])})</span>`;
-  const rows = [["coverage (gives a verdict)", "coverage"], ["exact verdict, when it answers", "exact_when_answering"], ["MET vs not-MET, when it answers", "met_vs_not_when_answering"],
-    ["exact over all 60 (abstaining counts wrong unless the hand label is UNCLEAR)", "end_to_end_exact"], ["hand-MET trials it calls met", "hand_met_found"], ["hand not-MET trials it calls not met", "hand_not_met_found"]];
-  document.querySelector("#acc tbody").innerHTML = rows.map(([l, k]) => `<tr><td>${l}</td><td class="mono">${f(a.validators[k])}</td><td class="mono">${f(a.plain_rule_same_trials[k])}</td></tr>`).join("");
-  document.getElementById("accnote").textContent = `Run ${a.run}; ${a.n - a.missing_from_run.length} of ${a.n} hand-checked trials judged so far.`;
+  const H = a.sets.heldout, D = a.sets.development, c = (x) => `${GFM.frac(x)}<br>${GFM.range(x.wilson)}`;
+  const rows = [["said correctly whether it met its main goal (no answer counts as wrong)", "met_vs_not_end_to_end"], ["gave an answer", "coverage"],
+    ["correct when it answered", "met_vs_not_when_answering"], ["trials that met: called met", "ref_met_called_met"], ["trials that met: wrongly called not met", "ref_met_called_not_met"],
+    ["trials that met: no answer", "ref_met_no_answer"], ["trials that did not meet it: wrongly called met", "ref_not_met_called_met"],
+    ["trials that did not meet it: no answer", "ref_not_met_no_answer"], ["trials that missed their goal called met", "missed_goal_called_met"]];
+  document.querySelector("#acc tbody").innerHTML = rows.map(([l, k]) => `<tr><td>${l}</td><td class="mono">${c(H.validators[k])}</td><td class="mono">${c(H.plain_rule[k])}</td><td class="mono">${c(D.validators[k])}</td><td class="mono">${c(D.plain_rule[k])}</td></tr>`).join("");
+  const s = a.stability;
+  if (s) document.getElementById("stab").innerHTML = `<b>Run to run.</b> The development trials were judged twice by different code versions with the AI models asked afresh: ${s.identical} of ${s.compared} verdicts were identical.`;
+});
+fetch("data/run-summary.json").then((r) => r.json()).then((s) => {
+  document.getElementById("cons").innerHTML = `Every verdict needed the leader and at least two other validators, each on its own AI model, to agree. In the final run, ${s.agreed_transactions} of ${s.transactions} transactions reached agreement; ${s.no_agreement} did not and were sent again. In ${s.agreed_with_a_dissent} of the ${s.agreed_transactions} that agreed, at least one validator disagreed, so a single AI's reading would often have been different.`;
 });
 fetch("data/unclear.json").then((r) => r.json()).then((u) => {
-  const b = (u.before_v22 || {}).causes || {};
-  const keys = [...new Set([...Object.keys(u.causes), ...Object.keys(b)])];
-  document.querySelector("#unc tbody").innerHTML = keys.map((k) => `<tr><td>${GFM.esc(k)}</td><td class="mono">${u.causes[k] || 0}</td><td class="mono">${b[k] || 0}</td></tr>`).join("")
-    + `<tr><td><b>all without a verdict</b></td><td class="mono"><b>${u.no_verdict} of ${u.judged}</b></td><td class="mono">${(u.before_v22 || {}).no_verdict || ""}</td></tr>`;
-  document.getElementById("uncnote").textContent = "Codes per trial are in data/verdicts.csv (column code).";
-}).catch(() => { document.querySelector("#acc tbody").innerHTML = '<tr><td colspan="3">Accuracy will appear when the hand-checked trials have been judged.</td></tr>'; });
-</script></body></html>
+  document.querySelector("#unc tbody").innerHTML = Object.entries(u.causes).map(([k, n]) => `<tr><td>${GFM.esc(k)}</td><td class="mono">${n}</td></tr>`).join("")
+    + `<tr><td><b>all without a verdict</b></td><td class="mono"><b>${u.no_verdict} of ${u.judged}</b></td></tr>`;
+  const m = u.met_rests_on, t = u.met_total;
+  document.getElementById("rests").innerHTML = `Of the ${t} "met" verdicts, ` + Object.entries(m).map(([k, n]) => `${n} rest on ${GFM.esc(k)}`).join(", ") + `. A bare number cannot show by itself which group it favours, which is why the whole analysis is shown next to it.`;
+});
+</script>
+</body></html>

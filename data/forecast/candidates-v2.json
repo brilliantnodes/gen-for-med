@@ -1,0 +1,3154 @@
+[
+ {
+  "nct": "NCT02659293",
+  "acronym": null,
+  "title": "Trial of Carfilzomib, Lenalidomide, Dexamethasone Versus Lenalidomide Alone After Stem-cell Transplant for Multiple Myeloma",
+  "start": "2016-04-26",
+  "primary_completion": "2027-11",
+  "enrollment": 180,
+  "sponsor": "University of Chicago",
+  "sponsor_class": "OTHER",
+  "primary_outcomes": "Progression free survival rates in participants receiving drug combination",
+  "registry_refs": [
+   {
+    "type": "DERIVED",
+    "pmid": "41831471"
+   },
+   {
+    "type": "DERIVED",
+    "pmid": "38747414"
+   },
+   {
+    "type": "DERIVED",
+    "pmid": "38713888"
+   },
+   {
+    "type": "DERIVED",
+    "pmid": "36642080"
+   }
+  ],
+  "registry_result_or_derived_flag": [
+   "DERIVED:41831471",
+   "DERIVED:38747414",
+   "DERIVED:38713888",
+   "DERIVED:36642080"
+  ],
+  "epmc_hits": {
+   "count": 19,
+   "items": [
+    {
+     "pmid": "PPR1374753",
+     "title": "Cost‑Effectiveness of Carfilzomib, Lenalidomide, and Dexamethasone in Multiple Myeloma: the ATLAS clinical trial",
+     "year": "2026",
+     "pubType": "preprint"
+    },
+    {
+     "pmid": "41831471",
+     "title": "Carfilzomib, lenalidomide, and dexamethasone compared with lenalidomide treatment after autologous haematopoietic stem-cell transplantation in patients with multiple myeloma (ATLAS): primary analysis of a randomised, open-label, phase 3 trial.",
+     "year": "2026",
+     "pubType": "clinical trial, phase iii; comparative study"
+    },
+    {
+     "pmid": "42068235",
+     "title": "Leveraging AI to Evaluate Minimal Residual Disease Endpoint Surrogacy in Multiple Myeloma.",
+     "year": "2026",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "38713888",
+     "title": "Mass spectrometry-based assessment of M protein in peripheral blood during maintenance therapy in multiple myeloma.",
+     "year": "2024",
+     "pubType": "clinical trial, phase iii; research support, non-u.s. gov't"
+    },
+    {
+     "pmid": "39105954",
+     "title": "Maintenance therapy for cytogenetically high-risk multiple myeloma: landscape in the era of novel drugs.",
+     "year": "2024",
+     "pubType": "research-article; network meta-analysis"
+    },
+    {
+     "pmid": "37639322",
+     "title": "Impact of treatment effect on MRD and PFS: an aggregate data analysis from randomized clinical trials in multiple myeloma.",
+     "year": "2024",
+     "pubType": "brief-report; research support, non-u.s. gov't"
+    },
+    {
+     "pmid": "38676789",
+     "title": "Minimal Residual Disease-Adapted Therapy in Multiple Myeloma: Current Evidence and Opinions.",
+     "year": "2024",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "40672881",
+     "title": "Current and future role of carfilzomib-based quadruplet combinations as therapy for newly diagnosed multiple myeloma.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36642080",
+     "title": "Carfilzomib, lenalidomide, and dexamethasone or lenalidomide alone as maintenance therapy after autologous stem-cell transplantation in patients with multiple myeloma (ATLAS): interim analysis of a randomised, open-label, phase 3 trial.",
+     "year": "2023",
+     "pubType": "clinical trial, phase iii; research support, non-u.s. gov't"
+    },
+    {
+     "pmid": "33615426",
+     "title": "Post-Transplant Maintenance Treatment Options in Multiple Myeloma.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34595444",
+     "title": "Maintenance Strategies Post-Autologous Stem Cell Transplantation for Newly Diagnosed Multiple Myeloma.",
+     "year": "2020",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "32735641",
+     "title": "Carfilzomib, lenalidomide, and dexamethasone plus transplant in newly diagnosed multiple myeloma.",
+     "year": "2020",
+     "pubType": "clinical trial, phase ii; research support, non-u.s. gov't"
+    },
+    {
+     "pmid": "28338672",
+     "title": "Posttransplant maintenance therapy in multiple myeloma: the changing landscape.",
+     "year": "2017",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "32537439",
+     "title": "Minimal Residual Disease in Multiple Myeloma: Current Landscape and Future Applications With Immunotherapeutic Approaches.",
+     "year": "2020",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34321279",
+     "title": "Minimal Residual Disease in Myeloma: Application for Clinical Care and New Drug Registration.",
+     "year": "2021",
+     "pubType": "other; journal article"
+    },
+    {
+     "pmid": "34950704",
+     "title": "Ikaros Proteins in Tumor: Current Perspectives and New Developments.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "32054831",
+     "title": "Developments in continuous therapy and maintenance treatment approaches for patients with newly diagnosed multiple myeloma.",
+     "year": "2020",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "PMC12163243",
+     "title": "Plenary Abstracts Session & Oral Presentations",
+     "year": "2025",
+     "pubType": "abstract"
+    },
+    {
+     "pmid": "PMC9429973",
+     "title": "Abstract Book for the 27th Congress of the European Hematology Association",
+     "year": "2022",
+     "pubType": "abstract"
+    }
+   ]
+  },
+  "primary_result_published": "yes",
+  "evidence": [
+   "https://pubmed.ncbi.nlm.nih.gov/36642080/ - ATLAS interim analysis (Lancet Oncol 2023) reports PFS, the primary endpoint; registry DERIVED ref.",
+   "https://pubmed.ncbi.nlm.nih.gov/41831471/ - ATLAS primary analysis (Lancet Haematol 2026); registry DERIVED ref.",
+   "https://ascopost.com/news/january-2023/carfilzomib-lenalidomide-and-dexamethasone-vs-lenalidomide-in-maintenance-therapy-after-autologous-sct-in-newly-diagnosed-multiple-myeloma/ - press coverage of PFS result."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ },
+ {
+  "nct": "NCT02685397",
+  "acronym": "PCS IX",
+  "title": "Management of Castration-Resistant Prostate Cancer with Oligometastases",
+  "start": "2016-10",
+  "primary_completion": "2027-04",
+  "enrollment": 102,
+  "sponsor": "Sir Mortimer B. Davis - Jewish General Hospital",
+  "sponsor_class": "OTHER",
+  "primary_outcomes": "Radiographic Progression-free Survival",
+  "registry_refs": [
+   {
+    "type": "DERIVED",
+    "pmid": "40907514"
+   }
+  ],
+  "registry_result_or_derived_flag": [
+   "DERIVED:40907514"
+  ],
+  "epmc_hits": {
+   "count": 26,
+   "items": [
+    {
+     "pmid": "43114531",
+     "title": "Defining the position of stereotactic body radiotherapy in the management of oligometastatic prostate cancer: a meta‑analysis of randomized controlled trials.",
+     "year": "2026",
+     "pubType": "meta-analysis; research-article"
+    },
+    {
+     "pmid": "40907514",
+     "title": "Metastases-directed therapy in addition to standard systemic therapy in oligometastatic castration-resistant prostate cancer in Canada (GROUQ-PCS 9): a multicentre, open-label, randomised, phase 2 trial.",
+     "year": "2025",
+     "pubType": "clinical trial, phase ii; multicenter study"
+    },
+    {
+     "pmid": "42389925",
+     "title": "Ablative radiotherapy in castration-resistant prostate cancer.",
+     "year": "2026",
+     "pubType": "clinical trial, phase ii; research-article"
+    },
+    {
+     "pmid": "38362949",
+     "title": "Stereotactic ablative radiation therapy in metastatic prostate cancer.",
+     "year": "2024",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "37366903",
+     "title": "Factors Associated with Long-Term Prostate Cancer Survival after Palliative Radiotherapy to a Bone Metastasis and Contemporary Palliative Systemic Therapy: A Retrospective, Population-Based Study.",
+     "year": "2023",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "38339259",
+     "title": "Progress in Oligometastatic Prostate Cancer: Emerging Imaging Innovations and Therapeutic Approaches.",
+     "year": "2024",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36721692",
+     "title": "Stereotactic ablative body radiotherapy for oligometastatic inguinal lymph node in castrate resistant prostate cancer.",
+     "year": "2023",
+     "pubType": "letter; journal article"
+    },
+    {
+     "pmid": "38274388",
+     "title": "Health-related quality of life in men with oligometastatic prostate cancer following metastases-directed stereotactic body radiotherapy: Real-world data from the E<sup>2</sup>-RADIatE OligoCare cohort.",
+     "year": "2024",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "32520699",
+     "title": "Bone scan use in the management of metastatic castration-resistant prostate cancer: Survey of practice patterns among Canadian radiation oncologists, medical oncologists, and urologists.",
+     "year": "2020",
+     "pubType": "letter; research-article"
+    },
+    {
+     "pmid": "33623514",
+     "title": "Radiographic and metabolic evolution of prostate cancer lung metastasis detected by prostate-specific membrane antigen and fluoro-2-deoxy-D-glucose positron emission tomography/computed tomography.",
+     "year": "2020",
+     "pubType": "journal article; case reports"
+    },
+    {
+     "pmid": "29722652",
+     "title": "Live to SABR Another Day?",
+     "year": "2018",
+     "pubType": "letter; comment"
+    },
+    {
+     "pmid": "34834544",
+     "title": "Treatment Landscape of Nonmetastatic Castration-Resistant Prostate Cancer: A Window of Opportunity.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "31139704",
+     "title": "The role of radiotherapy in metastatic prostate cancer.",
+     "year": "2019",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34381730",
+     "title": "Single-Center Experience of Focal Thermo-Ablative Therapy After Pelvic Radiotherapy for In-Field Prostate Cancer Oligo-Recurrence.",
+     "year": "2021",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "34090651",
+     "title": "Local Therapies in Oligometastatic and Oligoprogressive Prostate Cancer.",
+     "year": "2021",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "29226093",
+     "title": "Complete biochemical response after stereotactic ablative radiotherapy of an isolated prostate cancer pelvic soft tissue recurrence detected by 18F-DCFPyL PET/CT.",
+     "year": "2018",
+     "pubType": "journal article; case reports"
+    },
+    {
+     "pmid": "35117092",
+     "title": "Oligometastatic prostate cancer: is it worth targeting the tip of the iceberg?",
+     "year": "2019",
+     "pubType": "comment; editorial"
+    },
+    {
+     "pmid": "32928177",
+     "title": "Lutetium-177-PSMA-I&T as metastases directed therapy in oligometastatic hormone sensitive prostate cancer, a randomized controlled trial.",
+     "year": "2020",
+     "pubType": "clinical trial, phase ii; research-article"
+    },
+    {
+     "pmid": "29240543",
+     "title": "STOMPing Out Hormone-Sensitive Metastases With Local Therapies in Prostate Cancer.",
+     "year": "2018",
+     "pubType": "article-commentary; comment"
+    },
+    {
+     "pmid": "30815370",
+     "title": "Oligometastases in prostate cancer: Ablative treatment.",
+     "year": "2019",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "32565889",
+     "title": "Metastasis-directed therapy for oligometastatic urological tumours: still no second-hand news.",
+     "year": "2020",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "30241556",
+     "title": "Worth a local treatment? - Analysis of modern radiotherapy concepts for oligometastatic prostate cancer.",
+     "year": "2018",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "31011676",
+     "title": "Single-fraction Stereotactic Body Radiation Therapy versus Conventionally Fractionated Radiation Therapy for the Treatment of Prostate Cancer Bone Metastases.",
+     "year": "2019",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "28291739",
+     "title": "A radiobiological model of metastatic burden reduction for molecular radiotherapy: application to patients with bone metastases.",
+     "year": "2017",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "32670868",
+     "title": "Translating the Immunobiology of SBRT to Novel Therapeutic Combinations for Advanced Prostate Cancer.",
+     "year": "2020",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "28800754",
+     "title": "Current concepts in bone metastasis, contemporary therapeutic strategies and ongoing clinical trials.",
+     "year": "2017",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    }
+   ]
+  },
+  "primary_result_published": "yes",
+  "evidence": [
+   "https://pubmed.ncbi.nlm.nih.gov/40907514/ - GROUQ-PCS 9 randomised trial (Lancet Oncol 2025) reports rPFS, the primary endpoint (paper calls it phase 2; registry says phase 3); registry DERIVED ref.",
+   "https://www.urotoday.com/conference-highlights/asco-gu-2025/asco-gu-2025-prostate-cancer/158248-asco-gu-2025-metastases-directed-therapy-in-addition-to-standard-systemic-therapy-in-oligometastatic-castration-resistant-prostate-cancer-a-randomized-phase-ii-trial-grouq-pcs-9.html - presented at ASCO GU 2025."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ },
+ {
+  "nct": "NCT02301286",
+  "acronym": "ASPIRIN",
+  "title": "A Trial of Aspirin on Recurrence and Survival in Colon Cancer Patients",
+  "start": "2015-01",
+  "primary_completion": "2027-12",
+  "enrollment": 770,
+  "sponsor": "Leiden University",
+  "sponsor_class": "OTHER",
+  "primary_outcomes": "5 year overall survival",
+  "registry_refs": [],
+  "registry_result_or_derived_flag": [],
+  "epmc_hits": {
+   "count": 17,
+   "items": [
+    {
+     "pmid": "41155542",
+     "title": "Src and Abl as Therapeutic Targets in Lung Cancer: Opportunities for Drug Repurposing.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "39764464",
+     "title": "Platelets as crucial players in the dynamic interplay of inflammation, immunity, and cancer: unveiling new strategies for cancer prevention.",
+     "year": "2024",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "39596504",
+     "title": "Drug Repurposing for Cancer Treatment: A Comprehensive Review.",
+     "year": "2024",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35565237",
+     "title": "Overcoming Therapy Resistance in Colon Cancer by Drug Repurposing.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33528005",
+     "title": "Associations of Aspirin and Non-Aspirin Non-Steroidal Anti-Inflammatory Drugs With Colorectal Cancer Mortality After Diagnosis.",
+     "year": "2021",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "30873493",
+     "title": "Keeping track of all ongoing colorectal cancer trials using a mobile application: Usability and satisfaction results of the Dutch Colorectal Cancer Group Trials application.",
+     "year": "2018",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "38239190",
+     "title": "Current trends and future prospects of drug repositioning in gastrointestinal oncology.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33348563",
+     "title": "Molecular Targets in Precision Chemoprevention of Colorectal Cancer: An Update from Pre-Clinical to Clinical Trials.",
+     "year": "2020",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "28072768",
+     "title": "Effect of low-dose aspirin use on survival of patients with gastrointestinal malignancies; an observational study.",
+     "year": "2017",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "33807260",
+     "title": "The Role of Metabolism in Tumor Immune Evasion: Novel Approaches to Improve Immunotherapy.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "29486728",
+     "title": "Low-dose aspirin use and survival in colorectal cancer: results from a population-based cohort study.",
+     "year": "2018",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "28125730",
+     "title": "The Influence of BRAF and KRAS Mutation Status on the Association between Aspirin Use and Survival after Colon Cancer Diagnosis.",
+     "year": "2017",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "28448072",
+     "title": "Evaluation of PTGS2 Expression, PIK3CA Mutation, Aspirin Use and Colon Cancer Survival in a Population-Based Cohort Study.",
+     "year": "2017",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "27069437",
+     "title": "Aspirin and Colorectal Cancer Prevention and Treatment: Is It for Everyone?",
+     "year": "2016",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "28829193",
+     "title": "The colorectal cancer immune microenvironment and approach to immunotherapies.",
+     "year": "2017",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35256933",
+     "title": "Repurposing non-oncology small-molecule drugs to improve cancer therapy: Current situation and future directions.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "27566955",
+     "title": "Systems Pharmacogenomics Finds RUNX1 Is an Aspirin-Responsive Transcription Factor Linked to Cardiovascular Disease and Colon Cancer.",
+     "year": "2016",
+     "pubType": "research-article; journal article"
+    }
+   ]
+  },
+  "primary_result_published": "no",
+  "evidence": [
+   "Europe PMC: 17 hits, all reviews/observational studies citing the trial; none reports trial results.",
+   "WebSearch \"ASPIRIN trial Leiden aspirin colon cancer overall survival results\": only registry/protocol pages (e.g. https://www.anticancerfund.org/en/trials/aspirin-recurrence-and-survival-colon-cancer); no congress presentation found."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ },
+ {
+  "nct": "NCT03574571",
+  "acronym": null,
+  "title": "A Study to Test Radium-223 With Docetaxel in Patients With Prostate Cancer",
+  "start": "2018-06-19",
+  "primary_completion": "2027-04-01",
+  "enrollment": 732,
+  "sponsor": "Memorial Sloan Kettering Cancer Center",
+  "sponsor_class": "OTHER",
+  "primary_outcomes": "Overall survival",
+  "registry_refs": [],
+  "registry_result_or_derived_flag": [],
+  "epmc_hits": {
+   "count": 25,
+   "items": [
+    {
+     "pmid": "41060609",
+     "title": "Sequencing of Radium-223 and Lutetium-177 Vipivotide Tetraxetan: Maximizing the Benefit of Systemic Targeted Radiation Therapy in Metastatic Castration-Resistant Prostate Cancer.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "40041466",
+     "title": "An overview of current phase 3 radiopharmaceutical therapy clinical trials.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "40185917",
+     "title": "Real-world utilization patterns and survival in men with metastatic prostate cancer treated with Radium-223 in the United States.",
+     "year": "2025",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "39518374",
+     "title": "Bone-Targeting Radionuclides in the Treatment of Metastatic Castration-Resistant Prostate Cancer: A Review on Radium-223 Chloride (Alpharadin) in Combination with Other Therapies.",
+     "year": "2024",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "40268804",
+     "title": "Brazilian profile of Radium-223 in metastatic prostate cancer: a multicentric, retrospective study.",
+     "year": "2025",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "40759791",
+     "title": "New frontiers in prostate cancer treatment from systemic therapy to targeted therapy.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "40426959",
+     "title": "Current Status and Future Perspectives of Nuclear Medicine in Prostate Cancer from Imaging to Therapy: A Comprehensive Review.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "31530074",
+     "title": "Combination treatment in metastatic castration-resistant prostate cancer: can we safely boost efficacy by adding radium-223?",
+     "year": "2020",
+     "pubType": "comment; research-article"
+    },
+    {
+     "pmid": "37370743",
+     "title": "Innovation in Radionuclide Therapy for the Treatment of Prostate Cancers: Radiochemical Perspective and Recent Therapeutic Practices.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36156455",
+     "title": "Radium-223 dichloride treatment in metastatic castration-resistant prostate cancer in Finland: A real-world evidence multicenter study.",
+     "year": "2023",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "36465905",
+     "title": "AlphaBet: Combination of Radium-223 and [<sup>17</sup> <sup>7</sup>Lu]Lu-PSMA-I&T in men with metastatic castration-resistant prostate cancer (clinical trial protocol).",
+     "year": "2022",
+     "pubType": "methods-article; journal article"
+    },
+    {
+     "pmid": "33246638",
+     "title": "The Role of Theranostics in Prostate Cancer.",
+     "year": "2021",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "34070363",
+     "title": "Additive Benefits of Radium-223 Dichloride and Bortezomib Combination in a Systemic Multiple Myeloma Mouse Model.",
+     "year": "2021",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "35205654",
+     "title": "PARP Inhibitors and Radiometabolic Approaches in Metastatic Castration-Resistant Prostate Cancer: What's Now, What's New, and What's Coming?",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36077820",
+     "title": "A Treatment Paradigm Shift: Targeted Radionuclide Therapies for Metastatic Castrate Resistant Prostate Cancer.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "31807434",
+     "title": "Radium 223 combined with new hormone therapies for the treatment of castrate-resistant metastatic prostate cancer: scientific evidence and sharing of our experience.",
+     "year": "2019",
+     "pubType": "journal article; case reports"
+    },
+    {
+     "pmid": "37568784",
+     "title": "Current Trends in Chemotherapy in the Treatment of Metastatic Prostate Cancer.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "31418764",
+     "title": "Advances in targeted alpha therapy for prostate cancer.",
+     "year": "2019",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "34153403",
+     "title": "The treatment landscape of metastatic prostate cancer.",
+     "year": "2021",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "33816699",
+     "title": "Targeting treatment options for castration-resistant prostate cancer.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "31082669",
+     "title": "Radium-223 in combination with docetaxel in patients with castration-resistant prostate cancer and bone metastases: a phase 1 dose escalation/randomised phase 2a trial.",
+     "year": "2019",
+     "pubType": "clinical trial, phase ii; research support, non-u.s. gov't"
+    },
+    {
+     "pmid": "37895931",
+     "title": "Radiometals in Imaging and Therapy: Highlighting Two Decades of Research.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "31712765",
+     "title": "Radium-223 mechanism of action: implications for use in treatment combinations.",
+     "year": "2019",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "32728208",
+     "title": "Radiopharmaceutical therapy in cancer: clinical advances and challenges.",
+     "year": "2020",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "32865839",
+     "title": "Meeting report from the Prostate Cancer Foundation PSMA theranostics state of the science meeting.",
+     "year": "2020",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    }
+   ]
+  },
+  "primary_result_published": "no",
+  "evidence": [
+   "Trial is DORA. Europe PMC: 25 hits, all reviews/other studies; none reports DORA results.",
+   "https://www.urotoday.com/peace-3-te/articles.html?id=167790 - PSMA and Beyond 2026 (Jan 2026) talk: accrual met Oct 2025, primary OS readout projected late 2026 / Q4 2026; not yet reported.",
+   "No ASCO/ESMO/ASCO GU 2026 presentation or sponsor topline found in WebSearch. Watch: readout was projected for Q4 2026, so this could change soon."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ },
+ {
+  "nct": "NCT03729804",
+  "acronym": "(COBRA)",
+  "title": "Carfilzomib, Lenalidomide, and Dexamethasone Versus Bortezomib, Lenalidomide and Dexamethasone (KRd vs. VRd) in Patients With Newly Diagnosed Multiple Myeloma (COBRA)",
+  "start": "2019-05-07",
+  "primary_completion": "2026-12-28",
+  "enrollment": 250,
+  "sponsor": "University of Chicago",
+  "sponsor_class": "OTHER",
+  "primary_outcomes": "Number of Participants with progression free survival with the group taking KRd versus VRd after randomization",
+  "registry_refs": [],
+  "registry_result_or_derived_flag": [],
+  "epmc_hits": {
+   "count": 7,
+   "items": [
+    {
+     "pmid": "42707226",
+     "title": "First-Line treatment for transplant-ineligible newly diagnosed multiple myeloma: a Bayesian network meta-analysis of efficacy, safety, and high-risk subgroups.",
+     "year": "2026",
+     "pubType": "research-article; systematic review"
+    },
+    {
+     "pmid": "38811560",
+     "title": "Final analysis of a phase II trial of daratumumab, carfilzomib, lenalidomide, and dexamethasone in newly diagnosed multiple myeloma without transplant.",
+     "year": "2024",
+     "pubType": "clinical trial, phase ii; research support, non-u.s. gov't"
+    },
+    {
+     "pmid": "40672881",
+     "title": "Current and future role of carfilzomib-based quadruplet combinations as therapy for newly diagnosed multiple myeloma.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "32735641",
+     "title": "Carfilzomib, lenalidomide, and dexamethasone plus transplant in newly diagnosed multiple myeloma.",
+     "year": "2020",
+     "pubType": "clinical trial, phase ii; research support, non-u.s. gov't"
+    },
+    {
+     "pmid": "34321279",
+     "title": "Minimal Residual Disease in Myeloma: Application for Clinical Care and New Drug Registration.",
+     "year": "2021",
+     "pubType": "other; journal article"
+    },
+    {
+     "pmid": "34950704",
+     "title": "Ikaros Proteins in Tumor: Current Perspectives and New Developments.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "32054831",
+     "title": "Developments in continuous therapy and maintenance treatment approaches for patients with newly diagnosed multiple myeloma.",
+     "year": "2020",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    }
+   ]
+  },
+  "primary_result_published": "yes",
+  "evidence": [
+   "https://www.onclive.com/view/krd-demonstrates-superior-pfs-vs-vrd-in-newly-diagnosed-myeloma - COBRA (NCT03729804) presented at ASH 2025: PFS HR 0.57 (P=.0095), co-primary MRD-negative CR also met.",
+   "Europe PMC: 7 hits, none is a COBRA results paper (congress abstract only)."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ },
+ {
+  "nct": "NCT04055493",
+  "acronym": "ADAPTcycle",
+  "title": "Adj. Marker-adjusted Personalized Therapy Comparing ET+Ribociclib vs Chemotherapy in Intermediate Risk, HR+/HER2- EBC",
+  "start": "2019-07-02",
+  "primary_completion": "2027-07-31",
+  "enrollment": 1684,
+  "sponsor": "Women's Cancer Study Group GmbH",
+  "sponsor_class": "OTHER",
+  "primary_outcomes": "invasive disease-free survival (iDFS) | distant disease-free survival (dDFS)",
+  "registry_refs": [
+   {
+    "type": "DERIVED",
+    "pmid": "37695655"
+   }
+  ],
+  "registry_result_or_derived_flag": [
+   "DERIVED:37695655"
+  ],
+  "epmc_hits": {
+   "count": 23,
+   "items": [
+    {
+     "pmid": "41320343",
+     "title": "Do all patients with early breast cancer meeting the NATALEE criteria benefit from adjuvant ribociclib?",
+     "year": "2025",
+     "pubType": "editorial"
+    },
+    {
+     "pmid": "40049332",
+     "title": "Clinicopathological Characteristics of a Distinct Tumor Phenotype: Invasive Lobular Carcinoma With Tubular Elements in the West German Study Group ADAPTcycle Trial.",
+     "year": "2025",
+     "pubType": "clinical trial, phase iii; multicenter study"
+    },
+    {
+     "pmid": "42667265",
+     "title": "Adjuvant CDK4/6 inhibitors in early-stage breast cancer: Clinical evidence and considerations for risk stratification and treatment selection.",
+     "year": "2026",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "40366335",
+     "title": "Decoding NATALEE and MonarchE eligibility criteria in a real-world cohort of early breast cancer patients.",
+     "year": "2025",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "41848905",
+     "title": "Austrian treatment algorithms 2025: CDK 4/6 inhibitors in the adjuvant therapy of HR+/HER2- early breast cancer.",
+     "year": "2026",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "37695655",
+     "title": "Corrected QT Interval (QTc) Diagnostic App for the Oncological Routine: Development Study.",
+     "year": "2023",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "40815984",
+     "title": "Endocrine response assessment in HR-positive HER2-negative early breast cancer: concordance of local versus central Ki67 measurements in the WSG ADAPTcycle trial (n = 5292).",
+     "year": "2025",
+     "pubType": "research-article; multicenter study"
+    },
+    {
+     "pmid": "40125419",
+     "title": "Clinician's guide: expert insights on the use of CDK4/6 inhibitors in patients with early breast cancer.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33399079",
+     "title": "ESMO20 YO for YO: highlights on adjuvant CDK4/6 inhibitors in early hormone receptor-positive/HER2-negative breast cancer.",
+     "year": "2021",
+     "pubType": "news; journal article"
+    },
+    {
+     "pmid": "38656833",
+     "title": "Gene Expression Assays to Tailor Adjuvant Endocrine Therapy for HR+/HER2- Breast Cancer.",
+     "year": "2024",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "39335206",
+     "title": "Shifting the Paradigm: The Transformative Role of Neoadjuvant Therapy in Early Breast Cancer.",
+     "year": "2024",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35330381",
+     "title": "Feasibility of Adjuvant Treatment with Abemaciclib-Real-World Data from a Large German Breast Center.",
+     "year": "2022",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "37369022",
+     "title": "Cyclin-dependent kinase 4 and 6 (CDK4/6) inhibitors: existing and emerging differences.",
+     "year": "2023",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "36950554",
+     "title": "Multigene signatures for early breast cancer in clinical practice: A report of the Lombardy genomic assays for breast cancer working group.",
+     "year": "2023",
+     "pubType": "brief-report; journal article"
+    },
+    {
+     "pmid": "37888038",
+     "title": "Adjuvant Targeted Therapy in Solid Cancers: Pioneers and New Glories.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36980649",
+     "title": "CDK4/6 Inhibitors-Overcoming Endocrine Resistance Is the Standard in Patients with Hormone Receptor-Positive Breast Cancer.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34830800",
+     "title": "Endocrine Treatment for Breast Cancer Patients Revisited-History, Standard of Care, and Possibilities of Improvement.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34930649",
+     "title": "Integrating CDK4/6 inhibitors in the treatment of patients with early breast cancer.",
+     "year": "2022",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "34087775",
+     "title": "The role of CDK4/6 inhibitors in early breast cancer.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "32982645",
+     "title": "Genomic Signatures in Luminal Breast Cancer.",
+     "year": "2020",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "32523378",
+     "title": "Current Therapeutic Progress of CDK4/6 Inhibitors in Breast Cancer.",
+     "year": "2020",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "37835528",
+     "title": "The Evolving Pathways of the Efficacy of and Resistance to CDK4/6 Inhibitors in Breast Cancer.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34868353",
+     "title": "Surrogate endpoints for early-stage breast cancer: a review of the state of the art, controversies, and future prospects.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    }
+   ]
+  },
+  "primary_result_published": "no",
+  "evidence": [
+   "https://www.onclive.com/view/ribociclib-endocrine-therapy-yields-similar-pcrs-compared-with-chemotherapy-in-hr-early-breast-cancer - ESMO Breast 2025 reported the neoadjuvant-cohort pCR (secondary endpoint) only; article says iDFS/dDFS analyses are planned for end of 2028.",
+   "Europe PMC: 23 hits; trial-related papers are translational (Ki67 concordance, lobular phenotype); no iDFS/dDFS result. Registry DERIVED ref 37695655 is a QTc app study, not a results paper."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ },
+ {
+  "nct": "NCT03391869",
+  "acronym": null,
+  "title": "Nivolumab and Ipilimumab With or Without Local Consolidation Therapy in Treating Patients With Stage IV Non-Small Cell Lung Cancer",
+  "start": "2017-12-29",
+  "primary_completion": "2027-03-31",
+  "enrollment": 339,
+  "sponsor": "M.D. Anderson Cancer Center",
+  "sponsor_class": "OTHER",
+  "primary_outcomes": "Overall survival (OS) in overall population | OS in oligometastatic subgroup",
+  "registry_refs": [
+   {
+    "type": "DERIVED",
+    "pmid": "39721752"
+   },
+   {
+    "type": "DERIVED",
+    "pmid": "38152395"
+   }
+  ],
+  "registry_result_or_derived_flag": [
+   "DERIVED:39721752",
+   "DERIVED:38152395"
+  ],
+  "epmc_hits": {
+   "count": 76,
+   "items": [
+    {
+     "pmid": "43135489",
+     "title": "Radiotherapy and immunotherapy in oligometastatic lung cancer: toward an optimal therapeutic balance - a narrative review.",
+     "year": "2026",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "42052454",
+     "title": "Surgical management of metastatic squamous cell carcinoma of the bladder: a case report and review of the literature.",
+     "year": "2026",
+     "pubType": "journal article; case reports"
+    },
+    {
+     "pmid": "39721752",
+     "title": "High peripheral T cell diversity is associated with lower risk of toxicity and superior response to dual immune checkpoint inhibitor therapy in patients with metastatic NSCLC.",
+     "year": "2024",
+     "pubType": "clinical trial, phase iii; research-article"
+    },
+    {
+     "pmid": "42281913",
+     "title": "Treatment of oligometastatic lung cancers: new data, new drivers, new approaches.",
+     "year": "2026",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "PMC13292254",
+     "title": "A new perspective on cancer treatment: the interaction and application prospect between ICIs and radiotherapy",
+     "year": "2026",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "42079910",
+     "title": "Imaging predictors of pleural response in stage IV non-small cell lung cancer.",
+     "year": "2026",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "42938871",
+     "title": "Liquid Biopsy-Guided Surgical Decision-Making in Oligometastatic Non-Small Cell Lung Cancer: Toward Dynamic Risk Stratification in the Multidisciplinary Era.",
+     "year": "2026",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "42279267",
+     "title": "Immunotherapy and Stereotactic Body Radiation Treatment-An Overview of the Current Landscape of the Strategic Combination of Two Treatment Modalities to Achieve Better Therapeutic Outcomes.",
+     "year": "2026",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "40799300",
+     "title": "Immunotherapy combined with radiotherapy for advanced non-small cell lung cancer: Current status and challenge (Review).",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "41008825",
+     "title": "Transforming the Management of Oligometastatic Non-Small Cell Lung Cancer in the Era of Immunotherapy and Targeted Therapy.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "38152395",
+     "title": "Distinct patterns of auto-reactive antibodies associated with organ-specific immune-related adverse events.",
+     "year": "2023",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "37180659",
+     "title": "Increased abscopal responses after radiation therapy for oligoprogressive patients receiving immune checkpoint inhibitors?",
+     "year": "2023",
+     "pubType": "comment; editorial"
+    },
+    {
+     "pmid": "39941761",
+     "title": "Timing Anti-PD-L1 Checkpoint Blockade Immunotherapy to Enhance Tumor Irradiation.",
+     "year": "2025",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "38090518",
+     "title": "The opportunities and challenges of perioperative therapy of localized non-small cell lung cancer-thoughts from the KEYNOTE-671 trial.",
+     "year": "2023",
+     "pubType": "comment; editorial"
+    },
+    {
+     "pmid": "40805152",
+     "title": "Insights on Oligometastatic Non-Small-Cell Lung Cancer.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "41647713",
+     "title": "Prognostic score models for acquired resistance to frontline anti-programmed cell death protein 1/programmed death-ligand 1 therapy in metastatic non-small-cell lung cancer.",
+     "year": "2025",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "39996875",
+     "title": "Oligometastatic NSCLC: Current Perspectives and Future Challenges.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "39193458",
+     "title": "Stage IV nonsmall cell lung cancer treatment: oligometastatic disease and disease progression, untangling the knot.",
+     "year": "2024",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "38003982",
+     "title": "Oligometastasis: Expansion of Curative Treatments in the Field of Oncology.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "38361930",
+     "title": "Combination treatment with anti-HER2 therapeutic antibody RC48, PD-1 inhibitor, radiotherapy, and granulocyte macrophage-colony stimulating factor (GM-CSF) in patient with metastatic gastric cancer: a case report.",
+     "year": "2024",
+     "pubType": "journal article; case reports"
+    },
+    {
+     "pmid": "41982689",
+     "title": "Integrated management of immunotherapy and radiotherapy for patients with metastatic non-small cell lung cancer: a narrative review of current landscape and future directions.",
+     "year": "2026",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "37348427",
+     "title": "Challenges in synergizing radiotherapy with immunotherapy to unlock the abscopal effect in metastatic NSCLC: A systematic review.",
+     "year": "2023",
+     "pubType": "research-article; systematic review"
+    },
+    {
+     "pmid": "36517080",
+     "title": "Treatment of induced oligometastatic disease after partial response to immunochemotherapy in patient with stage IV non-small cell lung cancer and severe toxicity.",
+     "year": "2022",
+     "pubType": "journal article; case reports"
+    },
+    {
+     "pmid": "36010969",
+     "title": "Local Consolidative Therapy for Oligometastatic Non-Small Cell Lung Cancer.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33282413",
+     "title": "Local treatment of synchronous oligometastatic non-small cell lung cancer (NSCLC)-current consensus and future perspectives.",
+     "year": "2020",
+     "pubType": "comment; editorial"
+    },
+    {
+     "pmid": "40027283",
+     "title": "Circulating tumor DNA in clinical trials for solid tumors: Challenges and current applications.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36010888",
+     "title": "Oligometastatic Head and Neck Cancer: Challenges and Perspectives.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35326616",
+     "title": "Role of Radiosurgery and Stereotactic Ablative Radiotherapy for Oligometastatic Non-Oncogene Addicted NSCLC.",
+     "year": "2022",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "36716413",
+     "title": "Benchmarking Outcomes for Molecularly Characterized Synchronous Oligometastatic Non-Small-Cell Lung Cancer Reveals &lt;i&gt;EGFR&lt;/i&gt; Mutations to Be Associated With Longer Overall Survival.",
+     "year": "2023",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "34830925",
+     "title": "Results of Radiation Therapy as Local Ablative Therapy for Oligometastatic Non-Small Cell Lung Cancer.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35303578",
+     "title": "Combined radio-immunotherapy: An opportunity to increase the therapeutic ratio of oligometastasis-directed radiotherapy.",
+     "year": "2022",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "35949432",
+     "title": "Current treatment landscape for oligometastatic non-small cell lung cancer.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "32676345",
+     "title": "First-line immune-chemotherapy combination for squamous NSCLC is already a reality.",
+     "year": "2020",
+     "pubType": "comment; editorial"
+    },
+    {
+     "pmid": "33339421",
+     "title": "Immune Checkpoint Inhibitors with or without Radiotherapy in Non-Small Cell Lung Cancer Patients with Brain Metastases: A Systematic Review and Meta-Analysis.",
+     "year": "2020",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36647502",
+     "title": "Oligoprogression in non-small cell lung cancer: a narrative review.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36497410",
+     "title": "Radiotherapy of the Primary Disease for Synchronous Metastatic Cancer: A Systematic Review.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36518310",
+     "title": "RT-based combination therapy for brain metastasis from NSCLC with non-EGFR mutation/ALK gene rearrangement: A network meta-analysis.",
+     "year": "2022",
+     "pubType": "systematic review; systematic-review"
+    },
+    {
+     "pmid": "35984852",
+     "title": "Utilisation of semiconductor sequencing for detection of actionable fusions in solid tumours.",
+     "year": "2022",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "34199805",
+     "title": "Real-World Analysis of the Impact of Radiotherapy on Immunotherapy Efficacy in Non-Small Cell Lung Cancer.",
+     "year": "2021",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "34944994",
+     "title": "Patient Selection for Local Aggressive Treatment in Oligometastatic Non-Small Cell Lung Cancer.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34012813",
+     "title": "An overview of the published and running randomized phase 3 clinical results of radiotherapy in combination with immunotherapy.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "31913473",
+     "title": "Clinical utilization of radiation therapy in Korea, 2016.",
+     "year": "2020",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "34430381",
+     "title": "Current and future research efforts in oligometastatic non-small cell lung cancer-a systematic review.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34239990",
+     "title": "Oligometastatic non-small cell lung cancer: Current management.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "30619301",
+     "title": "How to Increase the Efficacy of Immunotherapy in NSCLC and HNSCC: Role of Radiation Therapy, Chemotherapy, and Other Strategies.",
+     "year": "2018",
+     "pubType": "discussion; journal article"
+    },
+    {
+     "pmid": "32700194",
+     "title": "Immune Checkpoint Inhibitors and Radiotherapy in NSCLC Patients: Not Just a Fluke.",
+     "year": "2019",
+     "pubType": "editorial; journal article"
+    },
+    {
+     "pmid": "35008367",
+     "title": "A Promising Treatment Strategy for Lung Cancer: A Combination of Radiotherapy and Immunotherapy.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33925139",
+     "title": "Radiation for Oligometastatic Lung Cancer in the Era of Immunotherapy: What Do We (Need to) Know?",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34638376",
+     "title": "Anti-PD-1/Anti-PD-L1 Drugs and Radiation Therapy: Combinations and Optimization Strategies.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34430374",
+     "title": "Diagnostic and prognostic biomarkers in oligometastatic non-small cell lung cancer: a literature review.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "32883458",
+     "title": "Emerging Therapies in Thoracic Malignancies-Immunotherapy, Targeted Therapy, and T-Cell Therapy in Non-Small Cell Lung Cancer.",
+     "year": "2020",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "34909394",
+     "title": "New challenges in the combination of radiotherapy and immunotherapy in non-small cell lung cancer.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34430382",
+     "title": "How to optimize the incorporation of immunotherapy in trials for oligometastatic non-small cell lung cancer: a narrative review.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "32205538",
+     "title": "Oligometastatic and Oligoprogression Disease and Local Therapies in Prostate Cancer.",
+     "year": "2020",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "33561212",
+     "title": "The role of radiotherapy in the age of immunotherapy.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "31799188",
+     "title": "Stereotactic Body Radiotherapy for Oligometastatic Disease in Non-small Cell Lung Cancer.",
+     "year": "2019",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "29850190",
+     "title": "Durvalumab showed long and durable effects after chemoradiotherapy in stage III non-small cell lung cancer: results of the PACIFIC study.",
+     "year": "2018",
+     "pubType": "comment; editorial"
+    },
+    {
+     "pmid": "39068460",
+     "title": "Dual blockade immunotherapy targeting PD-1/PD-L1 and CTLA-4 in lung cancer.",
+     "year": "2024",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "34295676",
+     "title": "A narrative review of combined stereotactic ablative radiotherapy and immunotherapy in metastatic non-small cell lung cancer.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33799560",
+     "title": "Molecular and Clinical Premises for the Combination Therapy Consisting of Radiochemotherapy and Immunotherapy in Non-Small Cell Lung Cancer Patients.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "37069698",
+     "title": "Emerging evidence and treatment paradigm of non-small cell lung cancer.",
+     "year": "2023",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "36875059",
+     "title": "Prospects and feasibility of synergistic therapy with radiotherapy, immunotherapy, and DNA methyltransferase inhibitors in non-small cell lung cancer.",
+     "year": "2023",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "31360811",
+     "title": "Synchronous Oligometastatic Non-small Cell Lung Cancer Managed With Curative-Intent Chemoradiation Therapy: Long-term Outcomes From a Single Institution.",
+     "year": "2019",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "34430373",
+     "title": "A narrative review on tumor microenvironment in oligometastatic and oligoprogressive non-small cell lung cancer: a lot remains to be done.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33567530",
+     "title": "Enhance the Immune Checkpoint Inhibitors Efficacy with Radiotherapy Induced Immunogenic Cell Death: A Comprehensive Review and Latest Developments.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33209631",
+     "title": "Radiotherapy for non-small cell lung cancer in the immunotherapy era: the opportunity and challenge-a narrative review.",
+     "year": "2020",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35164813",
+     "title": "Blockade of novel immune checkpoints and new therapeutic combinations to boost antitumor immunity.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "31138727",
+     "title": "Amplifying Outcomes: Checkpoint Inhibitor Combinations in First-Line Non-Small Cell Lung Cancer.",
+     "year": "2020",
+     "pubType": "clinical trial, phase iii; research support, non-u.s. gov't"
+    },
+    {
+     "pmid": "35694698",
+     "title": "Synergistic effect of immunotherapy and radiotherapy in non-small cell lung cancer: current clinical trials and prospective challenges.",
+     "year": "2019",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35292881",
+     "title": "Type I interferon-mediated tumor immunity and its role in immunotherapy.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "31497071",
+     "title": "The evolving immuno-oncology landscape in advanced lung cancer: first-line treatment of non-small cell lung cancer.",
+     "year": "2019",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34068491",
+     "title": "Current Prospects for Treatment of Solid Tumors via Photodynamic, Photothermal, or Ionizing Radiation Therapies Combined with Immune Checkpoint Inhibition (A Review).",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "30206494",
+     "title": "Combining immunotherapy with radiation therapy in thoracic oncology.",
+     "year": "2018",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "29951296",
+     "title": "Combining immunotherapy and radiotherapy in lung cancer.",
+     "year": "2018",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35906199",
+     "title": "Radiotherapy combined with immunotherapy: the dawn of cancer treatment.",
+     "year": "2022",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "31788476",
+     "title": "Is the Combination of Immunotherapy and Radiotherapy in Non-small Cell Lung Cancer a Feasible and Effective Approach?",
+     "year": "2019",
+     "pubType": "review-article; review"
+    }
+   ]
+  },
+  "primary_result_published": "yes",
+  "evidence": [
+   "https://onclive.com/view/lct-after-nivolumab-ipilimumab-induction-fails-improve-metastatic-nsclc-survival - LONESTAR (NCT03391869) co-primary OS presented at WCLC 2026 (Sept 12-15, 2026): no OS benefit (HR 1.14, P=.54).",
+   "https://ecancer.org/en/news/28897-wclc-2026-local-consolidative-therapy-does-not-improve-survival-after-dual-immunotherapy-in-metastatic-nsclc - WCLC 2026 coverage.",
+   "Europe PMC: 76 hits; no full primary-results paper yet (registry DERIVED refs are translational). Primary result is out as a congress presentation."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ },
+ {
+  "nct": "NCT02455141",
+  "acronym": "TCTN",
+  "title": "Adjuvant Treatment of EC Followed by Taxane +/- Carboplatin in Triple-Negative Breast Cancer",
+  "start": "2016-03",
+  "primary_completion": "2027-03",
+  "enrollment": 786,
+  "sponsor": "Shanghai Jiao Tong University School of Medicine",
+  "sponsor_class": "OTHER",
+  "primary_outcomes": "Disease-free survival",
+  "registry_refs": [
+   {
+    "type": "BACKGROUND",
+    "pmid": "17928597"
+   },
+   {
+    "type": "BACKGROUND",
+    "pmid": "20037779"
+   },
+   {
+    "type": "BACKGROUND",
+    "pmid": "25092775"
+   },
+   {
+    "type": "BACKGROUND",
+    "pmid": "24794243"
+   },
+   {
+    "type": "BACKGROUND",
+    "pmid": "25247558"
+   },
+   {
+    "type": "DERIVED",
+    "pmid": "41365333"
+   }
+  ],
+  "registry_result_or_derived_flag": [
+   "DERIVED:41365333"
+  ],
+  "epmc_hits": {
+   "count": 9,
+   "items": [
+    {
+     "pmid": "41365333",
+     "title": "Adjuvant Epirubicin Plus Cyclophosphamide Followed by Taxanes With or Without Carboplatin in Early-Stage Triple-Negative Breast Cancer (RJBC 1501): A Randomized Phase III Trial.",
+     "year": "2026",
+     "pubType": "clinical trial, phase iii; research support, non-u.s. gov't"
+    },
+    {
+     "pmid": "36836059",
+     "title": "Current Treatment Landscape for Early Triple-Negative Breast Cancer (TNBC).",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34938186",
+     "title": "Platinum and Taxane Based Adjuvant and Neoadjuvant Chemotherapy in Early Triple-Negative Breast Cancer: A Narrative Review.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "30061361",
+     "title": "Pathological Response and Survival in Triple-Negative Breast Cancer Following Neoadjuvant Carboplatin plus Docetaxel.",
+     "year": "2018",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "29765774",
+     "title": "How shall we treat early triple-negative breast cancer (TNBC): from the current standard to upcoming immuno-molecular strategies.",
+     "year": "2018",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "27301700",
+     "title": "Efficacy of Neoadjuvant Carboplatin plus Docetaxel in Triple-Negative Breast Cancer: Combined Analysis of Two Cohorts.",
+     "year": "2017",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "27401886",
+     "title": "Biology and Management of Patients With Triple-Negative Breast Cancer.",
+     "year": "2016",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "37681577",
+     "title": "Platinum-based chemotherapy for early triple-negative breast cancer.",
+     "year": "2023",
+     "pubType": "research support, non-u.s. gov't; systematic review"
+    },
+    {
+     "pmid": "27284266",
+     "title": "Triple-negative breast cancer: treatment challenges and solutions.",
+     "year": "2016",
+     "pubType": "research-article; journal article"
+    }
+   ]
+  },
+  "primary_result_published": "yes",
+  "evidence": [
+   "https://pubmed.ncbi.nlm.nih.gov/41365333/ - RJBC 1501 randomized phase III (J Clin Oncol 2025/2026), primary endpoint DFS, 786 patients; registry DERIVED ref.",
+   "https://ascopost.com/news/january-2026/adjuvant-epirubicin-plus-cyclophosphamide-followed-by-taxane-with-or-without-carboplatin-in-early-stage-triple-negative-breast-cancer - coverage."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ },
+ {
+  "nct": "NCT05183035",
+  "acronym": null,
+  "title": "Venetoclax in Children With Relapsed Acute Myeloid Leukemia (AML)",
+  "start": "2022-10-01",
+  "primary_completion": "2027-02",
+  "enrollment": 120,
+  "sponsor": "PedAL BCU, LLC",
+  "sponsor_class": "OTHER",
+  "primary_outcomes": "Overall Survival (OS)",
+  "registry_refs": [
+   {
+    "type": "DERIVED",
+    "pmid": "42419338"
+   },
+   {
+    "type": "DERIVED",
+    "pmid": "39368878"
+   }
+  ],
+  "registry_result_or_derived_flag": [
+   "DERIVED:42419338",
+   "DERIVED:39368878"
+  ],
+  "epmc_hits": {
+   "count": 17,
+   "items": [
+    {
+     "pmid": "42312394",
+     "title": "Prime salvage treatment for pediatric acute myeloid leukemia.",
+     "year": "2026",
+     "pubType": "editorial; journal article"
+    },
+    {
+     "pmid": "42419338",
+     "title": "Venetoclax in combination with cytarabine with or without idarubicin or azacitidine in children, adolescents, and young adults with relapsed or refractory acute myeloid leukaemia (VENAML): a multicentre, phase 1 expansion study.",
+     "year": "2026",
+     "pubType": "research-article; multicenter study"
+    },
+    {
+     "pmid": "42120360",
+     "title": "MCL1 inhibition to enhance the efficacy of MYB targeting in pediatric acute myeloid leukemia.",
+     "year": "2026",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "39368878",
+     "title": "Dosing of Venetoclax in Pediatric Patients with Relapsed Acute Myeloid Leukemia: Analysis of Developmental Pharmacokinetics and Exposure-Response Relationships.",
+     "year": "2024",
+     "pubType": "clinical trial, phase iii; clinical trial, phase i"
+    },
+    {
+     "pmid": "42649997",
+     "title": "A New Paradigm for Pediatric AML: Improving the Pipeline for Treatments Targeting Cytogenetic and Molecular Alterations.",
+     "year": "2026",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "41994561",
+     "title": "Targeted therapies in pediatric oncology: A start.",
+     "year": "2026",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "38610812",
+     "title": "Venetoclax Combination Treatment of Acute Myeloid Leukemia in Adolescents and Young Adult Patients.",
+     "year": "2024",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "38201506",
+     "title": "The PedAL/EuPAL Project: A Global Initiative to Address the Unmet Medical Needs of Pediatric Patients with Relapsed or Refractory Acute Myeloid Leukemia.",
+     "year": "2023",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "38828002",
+     "title": "Intensive chemotherapy with dual induction and ALL-like consolidation for childhood acute myeloid leukemia: a respective report from multiple centers in China.",
+     "year": "2024",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "41155189",
+     "title": "Molecular Landscape of Acute Myeloid Leukemia in Pediatric Patient-Age-Related Correlations: A Systematic Review.",
+     "year": "2025",
+     "pubType": "systematic review; review-article"
+    },
+    {
+     "pmid": "41105890",
+     "title": "Diagnosis and management of AML in pediatric patients: consensus recommendations from an international expert panel.",
+     "year": "2026",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "37480164",
+     "title": "Children's Oncology Group's 2023 blueprint for research: Myeloid neoplasms.",
+     "year": "2023",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "36861399",
+     "title": "Relapsed pediatric acute myeloid leukaemia: state-of-the-art in 2023.",
+     "year": "2023",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "37627199",
+     "title": "Risk-Stratified Therapy for Pediatric Acute Myeloid Leukemia.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "37958832",
+     "title": "AML under the Scope: Current Strategies and Treatment Involving FLT3 Inhibitors and Venetoclax-Based Regimens.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "38137469",
+     "title": "Emerging and Future Targeted Therapies for Pediatric Acute Myeloid Leukemia: Targeting the Leukemia Stem Cells.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "PMC9429973",
+     "title": "Abstract Book for the 27th Congress of the European Hematology Association",
+     "year": "2022",
+     "pubType": "abstract"
+    }
+   ]
+  },
+  "primary_result_published": "no",
+  "evidence": [
+   "https://pubmed.ncbi.nlm.nih.gov/42419338/ - registry DERIVED ref is VENAML, a separate phase 1 expansion study (St Jude), not this randomized trial.",
+   "https://pubmed.ncbi.nlm.nih.gov/39368878/ - PK/exposure-response dose-selection analysis for this phase 3 (no efficacy result).",
+   "WebSearch \"venetoclax relapsed pediatric AML randomized phase 3 PedAL NCT05183035 results\": only registry pages; no OS result found."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ },
+ {
+  "nct": "NCT03654053",
+  "acronym": "SACRED",
+  "title": "Multi-Center Study of the Effects of Simvastatin on Hepatic Decompensation and Death in Subjects Presenting With High-Risk Compensated Cirrhosis",
+  "start": "2020-10-02",
+  "primary_completion": "2026-12-31",
+  "enrollment": 142,
+  "sponsor": "VA Office of Research and Development",
+  "sponsor_class": "FED",
+  "primary_outcomes": "Survival free from hepatic decompensation",
+  "registry_refs": [
+   {
+    "type": "BACKGROUND",
+    "pmid": "33771685"
+   }
+  ],
+  "registry_result_or_derived_flag": [],
+  "epmc_hits": {
+   "count": 15,
+   "items": [
+    {
+     "pmid": "42564851",
+     "title": "Beyond cardiovascular protection: a conceptual and translational review of the hepato-specific mechanisms of statins in metabolic dysfunction-associated steatotic liver disease (MASLD).",
+     "year": "2026",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "41171441",
+     "title": "Chemoprevention of hepatocellular carcinoma.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "41586527",
+     "title": "HMG-CoA Reductase Inhibitors (Statins) May Preserve Hepatic Function and Reduce Portal-Systemic Shunting in Compensated Advanced Chronic Liver Disease: Results From the SHUNT-V Study.",
+     "year": "2026",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "38404419",
+     "title": "Preventative Hepatology and the Reduction of All-Cause Mortality in Liver Disease.",
+     "year": "2023",
+     "pubType": "discussion; journal article"
+    },
+    {
+     "pmid": "41244300",
+     "title": "Hepatocellular carcinoma: Epidemiology, diagnosis and treatment.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "37663550",
+     "title": "Review of the role of statins in cirrhosis and portal hypertension.",
+     "year": "2023",
+     "pubType": "review-article; journal article"
+    },
+    {
+     "pmid": "42652215",
+     "title": "Dietary, Nutrient, and Supramolecular Nanofiber Modulation of the Liver Sinusoidal Clearance System in Metabolic Diseases and Aging.",
+     "year": "2026",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33771685",
+     "title": "SACRED: Effect of simvastatin on hepatic decompensation and death in subjects with high-risk compensated cirrhosis: Statins and Cirrhosis: Reducing Events of Decompensation.",
+     "year": "2021",
+     "pubType": "research-article; multicenter study"
+    },
+    {
+     "pmid": "36683719",
+     "title": "Evolution of care in cirrhosis: Preventing hepatic decompensation through pharmacotherapy.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33654016",
+     "title": "Statins for treatment of chronic liver disease.",
+     "year": "2021",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "37366601",
+     "title": "Lipophilic statins inhibit YAP coactivator transcriptional activity in HCC cells through Rho-mediated modulation of actin cytoskeleton.",
+     "year": "2023",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "36300180",
+     "title": "Current and investigational drugs in early clinical development for portal hypertension.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36104114",
+     "title": "Hepatocellular Carcinoma Chemoprevention with Generic Agents.",
+     "year": "2022",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "38203637",
+     "title": "Statins-From Fungi to Pharmacy.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "38362156",
+     "title": "Statin therapy: a potential adjuvant to immunotherapies in hepatocellular carcinoma.",
+     "year": "2024",
+     "pubType": "review-article; review"
+    }
+   ]
+  },
+  "primary_result_published": "no",
+  "evidence": [
+   "https://pubmed.ncbi.nlm.nih.gov/33771685/ - 2021 design/rationale paper only.",
+   "Europe PMC: 15 hits, reviews and other studies; WebSearch found no results presentation.",
+   "Scope note: cirrhosis trial (matched \"neoplasms\" query, likely via HCC terms); not a cancer-treatment trial."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ },
+ {
+  "nct": "NCT05180734",
+  "acronym": null,
+  "title": "PD1 Combined With Chemotherapy for Adjuvant Treatment of Gastric Cancer",
+  "start": "2022-02-10",
+  "primary_completion": "2027-03-31",
+  "enrollment": 878,
+  "sponsor": "Shanghai Junshi Bioscience Co., Ltd.",
+  "sponsor_class": "OTHER",
+  "primary_outcomes": "DFS in the PD-L1-positive population evaluated by the BICR",
+  "registry_refs": [],
+  "registry_result_or_derived_flag": [],
+  "epmc_hits": {
+   "count": 3,
+   "items": [
+    {
+     "pmid": "38783944",
+     "title": "Application of immune checkpoint inhibitors for resectable gastric/gastroesophageal cancer.",
+     "year": "2024",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35769948",
+     "title": "PD-1 blockade synergizes with oxaliplatin-based, but not cisplatin-based, chemotherapy of gastric cancer.",
+     "year": "2022",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "39123202",
+     "title": "Recent developments in immunotherapy for gastrointestinal tract cancers.",
+     "year": "2024",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    }
+   ]
+  },
+  "primary_result_published": "no",
+  "evidence": [
+   "Europe PMC: 3 hits (reviews/preclinical); none reports this trial.",
+   "WebSearch: no topline/press release for this adjuvant trial found; the ASCO Post May 2026 toripalimab gastric item is NEOSUMMIT-01 (perioperative phase II), a different trial.",
+   "Data note: sponsor is a drug company registered with class OTHER in ClinicalTrials.gov."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ },
+ {
+  "nct": "NCT03576417",
+  "acronym": "NIVOPOSTOP",
+  "title": "A Trial Evaluating the Addition of Nivolumab to Cisplatin-RT for Treatment of Cancers of the Head and Neck",
+  "start": "2018-10-10",
+  "primary_completion": "2027-08",
+  "enrollment": 680,
+  "sponsor": "Groupe Oncologie Radiotherapie Tete et Cou",
+  "sponsor_class": "OTHER",
+  "primary_outcomes": "Disease free survival",
+  "registry_refs": [
+   {
+    "type": "DERIVED",
+    "pmid": "41448222"
+   }
+  ],
+  "registry_result_or_derived_flag": [
+   "DERIVED:41448222"
+  ],
+  "epmc_hits": {
+   "count": 32,
+   "items": [
+    {
+     "pmid": "41448222",
+     "title": "Nivolumab added to cisplatin and radiotherapy versus cisplatin and radiotherapy alone after surgery for people with squamous cell carcinoma of the head and neck at a high risk of relapse (GORTEC 2018-01 NIVOPOST-OP): a randomised, open-label, phase 3 trial.",
+     "year": "2026",
+     "pubType": "clinical trial, phase iii; comparative study"
+    },
+    {
+     "pmid": "42363133",
+     "title": "Immuno-oncology in the perioperative setting: the next frontier in resectable head and neck cancers - a systematic review.",
+     "year": "2026",
+     "pubType": "systematic review; review-article"
+    },
+    {
+     "pmid": "42577159",
+     "title": "Advancing personalised oncologic care for older adults with head and neck cancer through structured international collaboration.",
+     "year": "2026",
+     "pubType": "discussion; journal article"
+    },
+    {
+     "pmid": "40595142",
+     "title": "Auto-Segmentation via deep-learning approaches for the assessment of flap volume after reconstructive surgery or radiotherapy in head and neck cancer.",
+     "year": "2025",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "40847645",
+     "title": "Head and Neck Cancer Immunotherapy: Overcoming Limitations and Enhancing Efficacy.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "42154368",
+     "title": "Randomized Controlled Trials Comparing the Standard of Care to Alternative Treatments in Patients with Resectable Locally Advanced Head and Neck Squamous Cell Carcinoma: A Systematic Literature Review.",
+     "year": "2026",
+     "pubType": "systematic review; review-article"
+    },
+    {
+     "pmid": "41851770",
+     "title": "Precision immunotherapy for head and neck cancer: therapeutic combinations, biomarker strategies, and translational challenges.",
+     "year": "2026",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "40048196",
+     "title": "Current Progress and Future Directions of Immunotherapy in Head and Neck Squamous Cell Carcinoma: A Narrative Review.",
+     "year": "2025",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "40864738",
+     "title": "Molecular Crosstalk and Therapeutic Synergy: Tyrosine Kinase Inhibitors and Cannabidiol in Oral Cancer Treatment.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "41342386",
+     "title": "The importance of specificity of drug treatment in head and neck cancer: current developments in personalized medicine to improve safety and tolerability.",
+     "year": "2025",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "40104492",
+     "title": "Systemic therapy for laryngeal carcinoma.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34676054",
+     "title": "Javelin Head Neck 100: Should we combine immunotherapy with radiation therapy?",
+     "year": "2021",
+     "pubType": "editorial"
+    },
+    {
+     "pmid": "38023128",
+     "title": "Outcomes among oropharyngeal and oral cavity cancer patients treated with postoperative volumetric modulated arctherapy.",
+     "year": "2023",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "38920648",
+     "title": "Overcoming Resistance to Standard-of-Care Therapies for Head and Neck Squamous Cell Carcinomas.",
+     "year": "2024",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "42549060",
+     "title": "Turning Cold Tumors Into Hot Tumors: Implications for Cancer Therapy.",
+     "year": "2026",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34411638",
+     "title": "Prospective Clinical Investigation of the Efficacy of Combination Radiation Therapy With Immune Checkpoint Inhibition.",
+     "year": "2021",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "35116571",
+     "title": "Combinations of immunotherapy and radiation therapy in head and neck squamous cell carcinoma: a narrative review.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33064670",
+     "title": "Combining radiotherapy and immunotherapy in definitive treatment of head and neck squamous cell carcinoma: review of current clinical trials.",
+     "year": "2020",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "36765627",
+     "title": "Integrating Immunotherapy into Multimodal Treatment of Head and Neck Cancer.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "32707816",
+     "title": "Immune Checkpoint Expression on Immune Cells of HNSCC Patients and Modulation by Chemo- and Immunotherapy.",
+     "year": "2020",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "32661502",
+     "title": "Novel Immunotherapeutic Approaches in Head and Neck Cancer.",
+     "year": "2019",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "34771619",
+     "title": "Current Therapeutic Strategies in Patients with Oropharyngeal Squamous Cell Carcinoma: Impact of the Tumor HPV Status.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34830871",
+     "title": "Recent Research on Combination of Radiotherapy with Targeted Therapy or Immunotherapy in Head and Neck Squamous Cell Carcinoma: A Review for Radiation Oncologists.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35662989",
+     "title": "Immune checkpoint inhibitors in head and neck squamous cell carcinoma: A systematic review of phase-3 clinical trials.",
+     "year": "2022",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "33614492",
+     "title": "Radiotherapy and Immunotherapy for Head and Neck Cancer: Current Evidence and Challenges.",
+     "year": "2020",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35887235",
+     "title": "Novel Systemic Treatment Modalities Including Immunotherapy and Molecular Targeted Therapy for Recurrent and Metastatic Head and Neck Squamous Cell Carcinoma.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "37686508",
+     "title": "Radiotherapy and Systemic Therapies: Focus on Head and Neck Cancer.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35292881",
+     "title": "Type I interferon-mediated tumor immunity and its role in immunotherapy.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "30987257",
+     "title": "Targeted Therapies and Immune-Checkpoint Inhibition in Head and Neck Squamous Cell Carcinoma: Where Do We Stand Today and Where to Go?",
+     "year": "2019",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "30961829",
+     "title": "Immune Evasion by Head and Neck Cancer: Foundations for Combination Therapy.",
+     "year": "2019",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "30895168",
+     "title": "Combining Radiation and Immune Checkpoint Blockade in the Treatment of Head and Neck Squamous Cell Carcinoma.",
+     "year": "2019",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34929047",
+     "title": "Interventions for the treatment of oral cavity and oropharyngeal cancer: chemotherapy.",
+     "year": "2021",
+     "pubType": "research support, non-u.s. gov't; systematic review"
+    }
+   ]
+  },
+  "primary_result_published": "yes",
+  "evidence": [
+   "https://pubmed.ncbi.nlm.nih.gov/41448222/ - GORTEC 2018-01 NIVOPOST-OP phase 3 (Lancet 2026); registry DERIVED ref.",
+   "https://ascopost.com/news/june-2025/adding-nivolumab-to-adjuvant-chemoradiotherapy-reduces-risk-of-recurrence-in-patients-with-head-and-neck-cancer - DFS result presented at ASCO 2025 plenary."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ },
+ {
+  "nct": "NCT02999087",
+  "acronym": "REACH",
+  "title": "Randomized Trial of Avelumab-cetuximab-radiotherapy Versus SOCs in LA SCCHN (REACH)",
+  "start": "2017-09-14",
+  "primary_completion": "2027-12",
+  "enrollment": 707,
+  "sponsor": "Groupe Oncologie Radiotherapie Tete et Cou",
+  "sponsor_class": "OTHER",
+  "primary_outcomes": "Progression free survival",
+  "registry_refs": [
+   {
+    "type": "DERIVED",
+    "pmid": "33125944"
+   }
+  ],
+  "registry_result_or_derived_flag": [
+   "DERIVED:33125944"
+  ],
+  "epmc_hits": {
+   "count": 67,
+   "items": [
+    {
+     "pmid": "41484398",
+     "title": "Efficacy and safety of sequential versus concurrent administration of immune checkpoint inhibitors with radiotherapy in solid tumors: a systematic review and network meta-analysis.",
+     "year": "2026",
+     "pubType": "systematic review; review-article"
+    },
+    {
+     "pmid": "40048196",
+     "title": "Current Progress and Future Directions of Immunotherapy in Head and Neck Squamous Cell Carcinoma: A Narrative Review.",
+     "year": "2025",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "40864738",
+     "title": "Molecular Crosstalk and Therapeutic Synergy: Tyrosine Kinase Inhibitors and Cannabidiol in Oral Cancer Treatment.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "39267732",
+     "title": "Evaluating the efficacy and safety of different neoadjuvant immunotherapy combinations in locally advanced HNSCC: a systematic review and meta-analysis.",
+     "year": "2024",
+     "pubType": "meta-analysis; systematic review"
+    },
+    {
+     "pmid": "40549116",
+     "title": "Trends in immunotherapy for oral squamous cell carcinoma.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33125944",
+     "title": "Avelumab-cetuximab-radiotherapy versus standards of care in locally advanced squamous-cell carcinoma of the head and neck: The safety phase of a randomised phase III trial GORTEC 2017-01 (REACH).",
+     "year": "2020",
+     "pubType": "clinical trial, phase iii; research support, non-u.s. gov't"
+    },
+    {
+     "pmid": "34676054",
+     "title": "Javelin Head Neck 100: Should we combine immunotherapy with radiation therapy?",
+     "year": "2021",
+     "pubType": "editorial"
+    },
+    {
+     "pmid": "39093329",
+     "title": "Treatment options for cisplatin-ineligible patients with locally advanced head and neck squamous cell carcinoma: a systematic review.",
+     "year": "2024",
+     "pubType": "research-article; systematic review"
+    },
+    {
+     "pmid": "40650111",
+     "title": "Unraveling the Role of Tumor-Infiltrating Immune Cells in Head and Neck Squamous Cell Carcinoma: Implications for Antitumor Immune Responses and Immunotherapy.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "39412140",
+     "title": "Future investigative directions for novel therapeutic targets in head and neck cancer.",
+     "year": "2024",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "36934434",
+     "title": "A systematic review of neoadjuvant and definitive immunotherapy in locally advanced head and neck squamous cell carcinoma.",
+     "year": "2023",
+     "pubType": "systematic review; review-article"
+    },
+    {
+     "pmid": "36765627",
+     "title": "Integrating Immunotherapy into Multimodal Treatment of Head and Neck Cancer.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36009537",
+     "title": "Radioimmunotherapy in HPV-Associated Head and Neck Squamous Cell Carcinoma.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36719604",
+     "title": "Immunotherapy in HPV-Related Oropharyngeal Cancers.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35171457",
+     "title": "Induction Chemotherapy in Low-Risk HPV+ Oropharyngeal Cancer.",
+     "year": "2022",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "34073885",
+     "title": "Paradigm Change in First-Line Treatment of Recurrent and/or Metastatic Head and Neck Squamous Cell Carcinoma.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33767760",
+     "title": "Head and neck cancer: the role of anti-EGFR agents in the era of immunotherapy.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33324546",
+     "title": "Biotherapeutic Antibodies for the Treatment of Head and Neck Cancer: Current Approaches and Future Considerations of Photothermal Therapies.",
+     "year": "2020",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36683526",
+     "title": "Immunomodulatory Therapy in Head and Neck Squamous Cell Carcinoma: Recent Advances and Clinical Prospects.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "32864799",
+     "title": "Optimizing Treatment De-Escalation in Head and Neck Cancer: Current and Future Perspectives.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36291769",
+     "title": "Checkpoint Inhibitors in Cancer Therapy: Clinical Benefits for Head and Neck Cancers.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "40881676",
+     "title": "Unravelling molecular mechanism of oral squamous cell carcinoma and genetic landscape: an insight into disease complexity, available therapies, and future considerations.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35116571",
+     "title": "Combinations of immunotherapy and radiation therapy in head and neck squamous cell carcinoma: a narrative review.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35511629",
+     "title": "[The research progress of PD-1/L1 inhibitors application in the treatment of head and neck squamous cell carcinoma].",
+     "year": "2022",
+     "pubType": "systematic-review; journal article"
+    },
+    {
+     "pmid": "29192017",
+     "title": "Immunotherapy for Head and Neck Cancer in the Era of Exponentially Increasing Health Care Expenditure.",
+     "year": "2018",
+     "pubType": "article-commentary; comment"
+    },
+    {
+     "pmid": "31683169",
+     "title": "Immunotherapy for head and neck cancer: Recent advances and future directions.",
+     "year": "2019",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "33064670",
+     "title": "Combining radiotherapy and immunotherapy in definitive treatment of head and neck squamous cell carcinoma: review of current clinical trials.",
+     "year": "2020",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "30619301",
+     "title": "How to Increase the Efficacy of Immunotherapy in NSCLC and HNSCC: Role of Radiation Therapy, Chemotherapy, and Other Strategies.",
+     "year": "2018",
+     "pubType": "discussion; journal article"
+    },
+    {
+     "pmid": "38247106",
+     "title": "A systematic literature review of the human papillomavirus prevalence in locally and regionally advanced and recurrent/metastatic head and neck cancers through the last decade: The \"ALARM\" study.",
+     "year": "2024",
+     "pubType": "research support, non-u.s. gov't; systematic review"
+    },
+    {
+     "pmid": "31649878",
+     "title": "Altering DNA Repair to Improve Radiation Therapy: Specific and Multiple Pathway Targeting.",
+     "year": "2019",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "39170944",
+     "title": "Head and neck cancer: pathogenesis and targeted therapy.",
+     "year": "2024",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "40900811",
+     "title": "Cancer Immunotherapy in Combination with Radiotherapy and/or Chemotherapy: Mechanisms and Clinical Therapy.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34012813",
+     "title": "An overview of the published and running randomized phase 3 clinical results of radiotherapy in combination with immunotherapy.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36817764",
+     "title": "Recent findings on the impact of ErbB receptors status on prognosis and therapy of head and neck squamous cell carcinoma.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34305889",
+     "title": "Immunotherapy Advances in Locally Advanced and Recurrent/Metastatic Head and Neck Squamous Cell Carcinoma and Its Relationship With Human Papillomavirus.",
+     "year": "2021",
+     "pubType": "research support, non-u.s. gov't; systematic review"
+    },
+    {
+     "pmid": "30814108",
+     "title": "Immune Modulation of Head and Neck Squamous Cell Carcinoma and the Tumor Microenvironment by Conventional Therapeutics.",
+     "year": "2019",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "36092724",
+     "title": "Current status and perspective of tumor immunotherapy for head and neck squamous cell carcinoma.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "29594250",
+     "title": "Anti PD-L1 DUrvalumab combined with Cetuximab and RadiOtherapy in locally advanced squamous cell carcinoma of the head and neck: A phase I/II study (DUCRO).",
+     "year": "2018",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "33747915",
+     "title": "Overcoming Resistance to Immune Checkpoint Inhibitors in Head and Neck Squamous Cell Carcinomas.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "29632719",
+     "title": "Combination therapy with PD-1/PD-L1 blockade: An overview of ongoing clinical trials.",
+     "year": "2018",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "30211111",
+     "title": "Immune Checkpoint Inhibition in Head and Neck Cancer.",
+     "year": "2018",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "31671550",
+     "title": "Immunotherapies and Future Combination Strategies for Head and Neck Squamous Cell Carcinoma.",
+     "year": "2019",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34830871",
+     "title": "Recent Research on Combination of Radiotherapy with Targeted Therapy or Immunotherapy in Head and Neck Squamous Cell Carcinoma: A Review for Radiation Oncologists.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35662989",
+     "title": "Immune checkpoint inhibitors in head and neck squamous cell carcinoma: A systematic review of phase-3 clinical trials.",
+     "year": "2022",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "31165040",
+     "title": "Cetuximab-Containing Combinations in Locally Advanced and Recurrent or Metastatic Head and Neck Squamous Cell Carcinoma.",
+     "year": "2019",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35126105",
+     "title": "Evolution of a Paradigm Switch in Diagnosis and Treatment of HPV-Driven Head and Neck Cancer-Striking the Balance Between Toxicity and Cure.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "32157215",
+     "title": "Radiation resistance in head and neck squamous cell carcinoma: dire need for an appropriate sensitizer.",
+     "year": "2020",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "37006319",
+     "title": "The current understanding of the immune landscape relative to radiotherapy across tumor types.",
+     "year": "2023",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "28571578",
+     "title": "Immunotherapy in head and neck cancer: aiming at EXTREME precision.",
+     "year": "2017",
+     "pubType": "brief-report; journal article"
+    },
+    {
+     "pmid": "33567530",
+     "title": "Enhance the Immune Checkpoint Inhibitors Efficacy with Radiotherapy Induced Immunogenic Cell Death: A Comprehensive Review and Latest Developments.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "37686508",
+     "title": "Radiotherapy and Systemic Therapies: Focus on Head and Neck Cancer.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33614492",
+     "title": "Radiotherapy and Immunotherapy for Head and Neck Cancer: Current Evidence and Challenges.",
+     "year": "2020",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "32661502",
+     "title": "Novel Immunotherapeutic Approaches in Head and Neck Cancer.",
+     "year": "2019",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "34599023",
+     "title": "Antitumor immune effects of preoperative sitravatinib and nivolumab in oral cavity cancer: SNOW window-of-opportunity study.",
+     "year": "2021",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "35292881",
+     "title": "Type I interferon-mediated tumor immunity and its role in immunotherapy.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33718169",
+     "title": "Precision Medicine Approaches to Overcome Resistance to Therapy in Head and Neck Cancers.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "29223828",
+     "title": "Rationale for combination of therapeutic antibodies targeting tumor cells and immune checkpoint receptors: Harnessing innate and adaptive immunity through IgG1 isotype immune effector stimulation.",
+     "year": "2018",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "34557197",
+     "title": "The Right Partner in Crime: Unlocking the Potential of the Anti-EGFR Antibody Cetuximab <i>via</i> Combination With Natural Killer Cell Chartering Immunotherapeutic Strategies.",
+     "year": "2021",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "33436555",
+     "title": "Tumor microenvironment: an evil nexus promoting aggressive head and neck squamous cell carcinoma and avenue for targeted therapy.",
+     "year": "2021",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "30987257",
+     "title": "Targeted Therapies and Immune-Checkpoint Inhibition in Head and Neck Squamous Cell Carcinoma: Where Do We Stand Today and Where to Go?",
+     "year": "2019",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "30481100",
+     "title": "Product review: avelumab, an anti-PD-L1 antibody.",
+     "year": "2019",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "29603584",
+     "title": "Simultaneous targeting of EGFR, HER2, and HER4 by afatinib overcomes intrinsic and acquired cetuximab resistance in head and neck squamous cell carcinoma cell lines.",
+     "year": "2018",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "30376740",
+     "title": "An update: emerging drugs to treat squamous cell carcinomas of the head and neck.",
+     "year": "2018",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "30961829",
+     "title": "Immune Evasion by Head and Neck Cancer: Foundations for Combination Therapy.",
+     "year": "2019",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "30895168",
+     "title": "Combining Radiation and Immune Checkpoint Blockade in the Treatment of Head and Neck Squamous Cell Carcinoma.",
+     "year": "2019",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "29765155",
+     "title": "Genetic, transcriptional and post-translational regulation of the programmed death protein ligand 1 in cancer: biology and clinical correlations.",
+     "year": "2018",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "31307547",
+     "title": "The Society for Immunotherapy of Cancer consensus statement on immunotherapy for the treatment of squamous cell carcinoma of the head and neck (HNSCC).",
+     "year": "2019",
+     "pubType": "research-article; consensus statement"
+    }
+   ]
+  },
+  "primary_result_published": "yes",
+  "evidence": [
+   "https://pubmed.ncbi.nlm.nih.gov/33125944/ - safety-phase paper only (Eur J Cancer 2020).",
+   "https://dailyreporter.esmo.org/esmo-congress-2021/no-title/gortec-reach-study-results-fail-to-change-the-current-standard-of-care-for-locally-advanced-scchn - PFS results presented at ESMO 2021 (page now redirects; title per search result).",
+   "https://oncologypro.esmo.org/meeting-resources/esmo-congress-2024/avelumab-cetuximab-radiotherapy-rt-versus-standards-of-care-in-patients-with-locally-advanced-squamous-cell-carcinoma-of-head-and-neck-la-scchn - further REACH results at ESMO 2024."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ },
+ {
+  "nct": "NCT04722848",
+  "acronym": null,
+  "title": "Sequential Treatment With Ponatinib and Blinatumomab vs Chemotherapy and Imatinib in Newly Diagnosed Adult Ph+ ALL",
+  "start": "2021-09-08",
+  "primary_completion": "2027-09",
+  "enrollment": 236,
+  "sponsor": "Gruppo Italiano Malattie EMatologiche dell'Adulto",
+  "sponsor_class": "OTHER",
+  "primary_outcomes": "Number of patients who are event-free",
+  "registry_refs": [
+   {
+    "type": "DERIVED",
+    "pmid": "42874102"
+   }
+  ],
+  "registry_result_or_derived_flag": [
+   "DERIVED:42874102"
+  ],
+  "epmc_hits": {
+   "count": 30,
+   "items": [
+    {
+     "pmid": "42581034",
+     "title": "Dynamics of in vivo immune remodeling in Ph&lt;sup&gt;+&lt;/sup&gt; all patients receiving frontline ponatinib and blinatumomab therapy.",
+     "year": "2026",
+     "pubType": "letter"
+    },
+    {
+     "pmid": "42874102",
+     "title": "Ponatinib-Blinatumomab or Imatinib-Chemotherapy for Adult Ph-Positive ALL.",
+     "year": "2026",
+     "pubType": "clinical trial, phase iii; comparative study"
+    },
+    {
+     "pmid": "41347977",
+     "title": "Immune targeting in Ph-negative and Ph-positive B-ALL: improving outcomes and minimizing chemotherapy in adult B-ALL.",
+     "year": "2025",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "41947896",
+     "title": "Efficacy and safety of blinatumomab combination therapy in high-risk B-cell acute lymphoblastic leukemia: A systematic review and meta-analysis.",
+     "year": "2026",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "42278640",
+     "title": "Comparative Analysis Between the EuroClonality-NGS Approach and the LymphoTrack&lt;sup&gt;®&lt;/sup&gt; Dx Assay for IG/TR Marker Screening in Lymphoid Leukemias: A Campus ALL Study.",
+     "year": "2026",
+     "pubType": "comparative study; research-article"
+    },
+    {
+     "pmid": "41115238",
+     "title": "Immunotherapy in the up-front treatment of adult B-cell precursor acute lymphoblastic leukemia: when, how, who?",
+     "year": "2026",
+     "pubType": "review; discussion"
+    },
+    {
+     "pmid": "38717864",
+     "title": "Need for consensus on primary end points and efficacy definitions in trials for adult acute lymphoblastic leukemia.",
+     "year": "2024",
+     "pubType": "discussion; journal article"
+    },
+    {
+     "pmid": "39796731",
+     "title": "Role of Allogeneic Hematopoietic Stem Cell Transplantation for Philadelphia Chromosome-Positive B-Cell Acute Lymphoblastic Leukemia in the Contemporary Era.",
+     "year": "2024",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "41077503",
+     "title": "SOHO State of the Art Updates and Next Questions | Incorporating Immunotherapy into Upfront Acute Lymphoblastic Leukemia Therapy.",
+     "year": "2026",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "40940843",
+     "title": "Upfront Immunotherapy Approaches in the Management of Adults with Acute Lymphoblastic Leukemia.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36485090",
+     "title": "Ph+ ALL in 2022: is there an optimal approach?",
+     "year": "2022",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "40916393",
+     "title": "How I treat Ph+ acute lymphoblastic leukemia.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "40323723",
+     "title": "The evolving therapeutic revolution in adult acute lymphoblastic leukemia.",
+     "year": "2025",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "39644078",
+     "title": "Ph+ ALL: new approaches for upfront therapy.",
+     "year": "2024",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "38066875",
+     "title": "Acute lymphoblastic leukemia in young adults: which up-front treatment?.",
+     "year": "2023",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "37890130",
+     "title": "Future of Treatment of Adolescents and Young Adults With ALL: A Vision for Collaboration and Equity.",
+     "year": "2024",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "42645167",
+     "title": "Advances in Oncohematology Immunotherapy: Monoclonal Antibodies and CAR T-Cell Therapies.",
+     "year": "2026",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "37664035",
+     "title": "Positioning blinatumomab in the frontline of adult B-cell acute lymphoblastic leukemia treatment.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "37760592",
+     "title": "Blinatumomab and Inotuzumab Ozogamicin Sequential Use for the Treatment of Relapsed/Refractory Acute Lymphoblastic Leukemia: A Real-Life Campus All Study.",
+     "year": "2023",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "37208556",
+     "title": "Ponatinib vs. Imatinib as Frontline Treatment for Philadelphia Chromosome-Positive Acute Lymphoblastic Leukemia: A Matching Adjusted Indirect Comparison.",
+     "year": "2023",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "40075627",
+     "title": "Antibody-Based and Other Novel Agents in Adult B-Cell Acute Lymphoblastic Leukemia.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "37599903",
+     "title": "Combination therapies for the optimisation of Bispecific T-cell Engagers in cancer treatment.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36335916",
+     "title": "Incidence, treatment and outcome of central nervous system relapse in adult acute lymphoblastic leukaemia patients treated front-line with paediatric-inspired regimens: A retrospective multicentre Campus ALL study.",
+     "year": "2023",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "35655707",
+     "title": "Trial Watch: combination of tyrosine kinase inhibitors (TKIs) and immunotherapy.",
+     "year": "2022",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "34889389",
+     "title": "Acute lymphoblastic leukemia in older adults: curtain call for conventional chemotherapy?",
+     "year": "2021",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "36831690",
+     "title": "Optimal Use of Novel Immunotherapeutics in B-Cell Precursor ALL.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35406576",
+     "title": "Treatment of Philadelphia Chromosome-Positive Acute Lymphoblastic Leukemia in Adults.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34181696",
+     "title": "Is stem cell transplantation still needed for adult Philadelphia chromosome-positive acute lymphoblastic leukemia receiving tyrosine kinase inhibitors therapy?: A systematic review and meta-analysis.",
+     "year": "2021",
+     "pubType": "meta-analysis; research-article"
+    },
+    {
+     "pmid": "35745815",
+     "title": "Bispecific Antibodies in Cancer Immunotherapy: A Novel Response to an Old Question.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36389699",
+     "title": "Current landscape and future directions of bispecific antibodies in cancer immunotherapy.",
+     "year": "2022",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    }
+   ]
+  },
+  "primary_result_published": "yes",
+  "evidence": [
+   "https://pubmed.ncbi.nlm.nih.gov/42874102/ - GIMEMA ALL2820 (NEJM 2026): primary endpoint EFS, 24-month EFS 86% vs 67%; registry DERIVED ref.",
+   "https://ascopost.com/issues/february-25-2026-supplement-ash-meeting-highlights-2025/gimema-all2820-chemotherapy-free-regimen-studied-in-front-line-setting - presented at ASH 2025."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ },
+ {
+  "nct": "NCT05869227",
+  "acronym": null,
+  "title": "Maintenance Therapy With Toripalimab Combined With Capecitabine/Placebo for Recurrent and Metastatic Nasopharyngeal Carcinoma",
+  "start": "2023-04-28",
+  "primary_completion": "2027-12-20",
+  "enrollment": 166,
+  "sponsor": "XIANG YANQUN",
+  "sponsor_class": "OTHER",
+  "primary_outcomes": "Progression free survival",
+  "registry_refs": [],
+  "registry_result_or_derived_flag": [],
+  "epmc_hits": {
+   "count": 3,
+   "items": [
+    {
+     "pmid": "40840231",
+     "title": "Capecitabine plus immunotherapy as maintenance therapy in de novo metastatic nasopharyngeal carcinoma-reply.",
+     "year": "2025",
+     "pubType": "letter"
+    },
+    {
+     "pmid": "40612410",
+     "title": "The role of immunochemotherapy maintenance in metastatic nasopharyngeal carcinoma: insights from a cohort study in an endemic region.",
+     "year": "2025",
+     "pubType": "research-article; journal article"
+    },
+    {
+     "pmid": "39851964",
+     "title": "A Canadian Perspective on Systemic Therapy for Recurrent or Metastatic Nasopharyngeal Carcinoma.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    }
+   ]
+  },
+  "primary_result_published": "no",
+  "evidence": [
+   "Europe PMC: 3 hits (letter reply, cohort study, review) citing the trial as ongoing; no results.",
+   "WebSearch: only registry pages and related but different trials (NCT06277050, NCT05484375)."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ },
+ {
+  "nct": "NCT04263025",
+  "acronym": null,
+  "title": "AMNIOX CORD Study - Radical Prostatectomy With and Without Cryopreserved Umbilical Cord Allograft",
+  "start": "2020-01-30",
+  "primary_completion": "2027-04-01",
+  "enrollment": 100,
+  "sponsor": "Hackensack Meridian Health",
+  "sponsor_class": "OTHER",
+  "primary_outcomes": "Erectile function | Erectile function | Erectile function",
+  "registry_refs": [],
+  "registry_result_or_derived_flag": [],
+  "epmc_hits": {
+   "count": 0,
+   "items": []
+  },
+  "primary_result_published": "no",
+  "evidence": [
+   "Europe PMC: 0 hits.",
+   "WebSearch: only registry pages (e.g. https://www.cancer.gov/clinicaltrials/NCI-2023-05198).",
+   "Scope note: intervention is a biologic tissue allograft during surgery; endpoint is erectile function, not a cancer outcome."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ },
+ {
+  "nct": "NCT05474846",
+  "acronym": null,
+  "title": "Combination Therapy for Treatment of Sleep Disturbance in Patients With Advanced Cancer",
+  "start": "2022-11-21",
+  "primary_completion": "2027-02-28",
+  "enrollment": 169,
+  "sponsor": "M.D. Anderson Cancer Center",
+  "sponsor_class": "OTHER",
+  "primary_outcomes": "Pittsburgh Sleep Quality Index (PSQI) questionnaires",
+  "registry_refs": [],
+  "registry_result_or_derived_flag": [],
+  "epmc_hits": {
+   "count": 0,
+   "items": []
+  },
+  "primary_result_published": "no",
+  "evidence": [
+   "Europe PMC: 0 hits.",
+   "WebSearch: only registry pages (e.g. https://www.mdanderson.org/patients-family/diagnosis-treatment/clinical-trials/clinical-trials-index/clinical-trials-detail.ID2022-0180.html).",
+   "Scope note: supportive-care (sleep) trial, not anticancer treatment."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ },
+ {
+  "nct": "NCT04540692",
+  "acronym": "NEOSAMBA",
+  "title": "Evaluation of Sequencing of Anthracyclines and Taxanes for Locally Advanced HER2-negative Breast Cancer",
+  "start": "2021-01-12",
+  "primary_completion": "2027-04",
+  "enrollment": 446,
+  "sponsor": "Latin American Cooperative Oncology Group",
+  "sponsor_class": "OTHER",
+  "primary_outcomes": "Invasive disease-free survival (IDFS)",
+  "registry_refs": [],
+  "registry_result_or_derived_flag": [],
+  "epmc_hits": {
+   "count": 0,
+   "items": []
+  },
+  "primary_result_published": "no",
+  "evidence": [
+   "Europe PMC: 0 hits.",
+   "WebSearch: the published NeoSAMBA results (ASCO 2018, https://ace.asco.org/content/220237/abstract/162736) are from the earlier single-centre phase 2 trial NCT01270373, not this phase 3."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ },
+ {
+  "nct": "NCT03859128",
+  "acronym": "JUPITER 04",
+  "title": "Toripalimab or Placebo as Adjuvant Therapy in Hepatocellular Carcinoma After Radical Resection",
+  "start": "2019-03-05",
+  "primary_completion": "2026-12-31",
+  "enrollment": 427,
+  "sponsor": "Shanghai Junshi Bioscience Co., Ltd.",
+  "sponsor_class": "OTHER",
+  "primary_outcomes": "BICR-RFS",
+  "registry_refs": [],
+  "registry_result_or_derived_flag": [],
+  "epmc_hits": {
+   "count": 49,
+   "items": [
+    {
+     "pmid": "42040612",
+     "title": "Perioperative immunotherapy for hepatocellular carcinoma: adjuvant, neoadjuvant, and biomarker-guided strategies.",
+     "year": "2026",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "42620713",
+     "title": "Adjuvant and neoadjuvant therapies in HCC: Time to go perioperative?",
+     "year": "2026",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "40115081",
+     "title": "Neoadjuvant therapy for hepatocellular carcinoma-priming precision innovations to transform HCC treatment.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "39561966",
+     "title": "Hepatocellular carcinoma systemic treatment update: From early to advanced stage.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "38779519",
+     "title": "Adjuvant Therapy for Hepatocellular Carcinoma After Curative Treatment: Several Unanswered Questions.",
+     "year": "2024",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "38920726",
+     "title": "Combining Immune Checkpoint Inhibitors with Loco-Regional Treatments in Hepatocellular Carcinoma: Ready for Prime Time?",
+     "year": "2024",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "40320088",
+     "title": "Advances in Locoregional and Systemic Treatments for Hepatocellular Carcinoma.",
+     "year": "2025",
+     "pubType": "research-article; review"
+    },
+    {
+     "pmid": "38791931",
+     "title": "Immunotherapy as a Complement to Surgical Management of Hepatocellular Carcinoma.",
+     "year": "2024",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35884392",
+     "title": "Impact and Novel Perspective of Immune Checkpoint Inhibitors in Patients with Early and Intermediate Stage HCC.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36742293",
+     "title": "Radiation therapy in the era of immune treatment for hepatocellular carcinoma.",
+     "year": "2023",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "40528897",
+     "title": "Current Perspectives on Perioperative Combination Therapy for Hepatocellular Carcinoma.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "37124695",
+     "title": "A review of 2022 Chinese clinical guidelines on the management of hepatocellular carcinoma: updates and insights.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "38829199",
+     "title": "Neoadjuvant and adjuvant systemic therapy in HCC: Current status and the future.",
+     "year": "2024",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "40589998",
+     "title": "Advancing Adjuvant Immunotherapy in Hepatocellular Carcinoma: A Comprehensive Review.",
+     "year": "2025",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "42903478",
+     "title": "Recent advances in surgical management strategies for hepatocellular carcinoma.",
+     "year": "2024",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "38022729",
+     "title": "Tumor Microenvironment Composition and Related Therapy in Hepatocellular Carcinoma.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "37139151",
+     "title": "Adjuvant therapy following curative treatments for hepatocellular carcinoma: current dilemmas and prospects.",
+     "year": "2023",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "32951413",
+     "title": "Long-term prognosis and management of hepatocellular carcinoma after curative treatment.",
+     "year": "2020",
+     "pubType": "comment; editorial"
+    },
+    {
+     "pmid": "34930486",
+     "title": "Liquid biopsy to identify biomarkers for immunotherapy in hepatocellular carcinoma.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "39435480",
+     "title": "Delivering adjuvant and neoadjuvant treatments in the early stages of hepatocellular carcinoma.",
+     "year": "2024",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33490212",
+     "title": "Combined locoregional and systemic therapy for advanced hepatocellular carcinoma: finally, the future is obscure.",
+     "year": "2020",
+     "pubType": "comment; editorial"
+    },
+    {
+     "pmid": "37284696",
+     "title": "Trial watch: immunotherapeutic strategies on the horizon for hepatocellular carcinoma.",
+     "year": "2023",
+     "pubType": "news; research support, non-u.s. gov't"
+    },
+    {
+     "pmid": "32884990",
+     "title": "Adjuvant therapies after curative treatments for hepatocellular carcinoma: Current status and prospects.",
+     "year": "2020",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34956912",
+     "title": "The Role of Immune Checkpoint Blockade in the Hepatocellular Carcinoma: A Review of Clinical Trials.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35541908",
+     "title": "New insights into checkpoint inhibitor immunotherapy and its combined therapies in hepatocellular carcinoma: from mechanisms to clinical trials.",
+     "year": "2022",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "36139683",
+     "title": "Immunotherapy and Hepatocellular Cancer: Where Are We Now?",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "42882822",
+     "title": "Adjuvant and Perioperative Systemic Therapy for Resectable Hepatocellular Carcinoma: Evidence, Biological Rationale, and Trial Design.",
+     "year": "2026",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "31366113",
+     "title": "Immunotherapy in Hepatocellular Carcinoma: Is There a Light at the End of the Tunnel?",
+     "year": "2019",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34572944",
+     "title": "How Immunotherapy Has Changed the Continuum of Care in Hepatocellular Carcinoma.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33585218",
+     "title": "Immune Checkpoint Inhibitors in the Treatment of HCC.",
+     "year": "2020",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33429973",
+     "title": "The Growing Skyline of Advanced Hepatocellular Carcinoma Treatment: A Review.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34424422",
+     "title": "Immunotherapy in Hepatocellular Carcinoma.",
+     "year": "2021",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "36119533",
+     "title": "Overcoming resistance to immune checkpoint inhibitors in hepatocellular carcinoma: Challenges and opportunities.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33080958",
+     "title": "Immune Checkpoint Inhibitors in Hepatocellular Carcinoma: Current Status and Novel Perspectives.",
+     "year": "2020",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "36589726",
+     "title": "Chinese Expert Consensus on Immunotherapy for Hepatocellular Carcinoma (2021 Edition).",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33023131",
+     "title": "Immunotherapy with Checkpoint Inhibitors for Hepatocellular Carcinoma: Where Are We Now?",
+     "year": "2020",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "31655607",
+     "title": "Emerging agents and regimens for hepatocellular carcinoma.",
+     "year": "2019",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "34006331",
+     "title": "Advances in drug development for hepatocellular carcinoma: clinical trials and potential therapeutic targets.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35681776",
+     "title": "Emerging Therapies for Hepatocellular Carcinoma (HCC).",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34675942",
+     "title": "Immunotherapy for Hepatocellular Carcinoma: Current Status and Future Prospects.",
+     "year": "2021",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "34400801",
+     "title": "Immune suppressive checkpoint interactions in the tumour microenvironment of primary liver cancers.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "38791911",
+     "title": "Insights in Molecular Therapies for Hepatocellular Carcinoma.",
+     "year": "2024",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "32516437",
+     "title": "Liver Cancer Immunity.",
+     "year": "2021",
+     "pubType": "research support, non-u.s. gov't; research-article"
+    },
+    {
+     "pmid": "35949435",
+     "title": "Immunotherapy for advanced hepatocellular carcinoma: From clinical trials to real-world data and future advances.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "34208788",
+     "title": "Clinical Trials of Immune Checkpoint Inhibitors in Hepatocellular Carcinoma.",
+     "year": "2021",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "32914142",
+     "title": "Therapy of Primary Liver Cancer.",
+     "year": "2020",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "33815418",
+     "title": "Hepatocellular Carcinoma Immune Landscape and the Potential of Immunotherapies.",
+     "year": "2021",
+     "pubType": "research support, non-u.s. gov't; review-article"
+    },
+    {
+     "pmid": "36948846",
+     "title": "[Chinese multidisciplinary expert consensus on combined immunotherapy for hepatocellular carcinoma(2023 version)].",
+     "year": "2023",
+     "pubType": "discussion; consensus statement"
+    },
+    {
+     "pmid": "32164061",
+     "title": "[Guidelines for diagnosis and treatment of primary liver cancer in China (2019 edition)].",
+     "year": "2020",
+     "pubType": "discussion; journal article"
+    }
+   ]
+  },
+  "primary_result_published": "no",
+  "evidence": [
+   "Europe PMC: 49 hits, all reviews/guidelines/editorials citing the trial as ongoing.",
+   "WebSearch (two queries incl. Junshi announcements): no topline or congress result for adjuvant JUPITER-04 found (Junshi HCC press releases found are for first-line toripalimab+bevacizumab, a different trial).",
+   "Data note: sponsor is a drug company registered with class OTHER in ClinicalTrials.gov."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ },
+ {
+  "nct": "NCT03464305",
+  "acronym": "ASPIRIN",
+  "title": "ASPIRIN Trial Belgium",
+  "start": "2018-02-22",
+  "primary_completion": "2027-12-31",
+  "enrollment": 148,
+  "sponsor": "University Hospital, Antwerp",
+  "sponsor_class": "OTHER",
+  "primary_outcomes": "5 year overall survival",
+  "registry_refs": [],
+  "registry_result_or_derived_flag": [],
+  "epmc_hits": {
+   "count": 4,
+   "items": [
+    {
+     "pmid": "39764464",
+     "title": "Platelets as crucial players in the dynamic interplay of inflammation, immunity, and cancer: unveiling new strategies for cancer prevention.",
+     "year": "2024",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "39114075",
+     "title": "The impact of platelets on the metastatic potential of tumour cells.",
+     "year": "2024",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35565237",
+     "title": "Overcoming Therapy Resistance in Colon Cancer by Drug Repurposing.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    },
+    {
+     "pmid": "35256933",
+     "title": "Repurposing non-oncology small-molecule drugs to improve cancer therapy: Current situation and future directions.",
+     "year": "2022",
+     "pubType": "review-article; review"
+    }
+   ]
+  },
+  "primary_result_published": "no",
+  "evidence": [
+   "Europe PMC: 4 hits, all reviews.",
+   "WebSearch: only registry/protocol pages; Belgian arm of the same ASPIRIN programme as NCT02301286."
+  ],
+  "checked_at_dubai": "2026-12-07T10:35+04:00",
+  "checker_model": "claude-opus-5-5 (agent)"
+ }
+]

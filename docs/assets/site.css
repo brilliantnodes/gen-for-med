@@ -60,3 +60,21 @@ footer { background: var(--ink); color: var(--paper); font-size: 13px; }
 footer .wrap { padding: 20px 24px; opacity: .85; }
 footer a { color: var(--paper); }
 @media (max-width: 640px) { h1 { font-size: 30px; } header.top .wrap { flex-wrap: wrap; gap: 8px; } }
+/* v2.3 site: small print, scrolling tables on phones, the record line */
+.fine { color: var(--muted); font-size: 11.5px; margin-top: 4px; }
+.card details { margin-top: 6px; }
+.card summary { cursor: pointer; }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+.scroll table { min-width: 520px; }
+.record { font-size: 12px; opacity: .9; margin-top: 6px; word-break: break-all; }
+.headline { font-size: 18px; background: #fff; border-left: 4px solid var(--gold); padding: 10px 14px; border-radius: 6px; }
+details.tech { margin: 14px 0; font-size: 14px; }
+details.tech summary { cursor: pointer; color: var(--muted); }
+@media (max-width: 640px) {
+  .wrap { padding: 0 14px; }
+  header.top .wrap { padding: 10px 14px; }
+  header.top nav a { margin-right: 10px; font-size: 13px; }
+  .bar { min-width: 90px; }
+  .cards { grid-template-columns: 1fr; }
+  .search { flex-wrap: wrap; }
+}

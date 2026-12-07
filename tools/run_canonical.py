@@ -205,7 +205,8 @@ def main():
                     S.make_accounts(f"run-{tag}", [r], fund=1000)
         else:
             S.make_accounts(f"run-{tag}", roles, fund=1000)
-    if "--heldout" in a and not st.d["heldout_added"]:
+    go = ROOT / "eval" / "heldout" / "handcheck-heldout-v1.csv"  # the frozen labels must exist (and be pushed) first
+    if ("--heldout" in a or (go.exists() and Path("/home/claude/gfm-work/heldout-go").exists())) and not st.d["heldout_added"]:
         st.add(heldout(), gen=0, why="held-out set (labels pushed first)")
         st.d["heldout_added"] = utc()
         st.save()

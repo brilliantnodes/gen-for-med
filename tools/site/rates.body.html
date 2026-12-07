@@ -1,0 +1,39 @@
+<h1>How often trials met their main goal</h1>
+<p class="lede">Of the trials in the record with a verdict, how many met their main goal, by group. Every number comes from the one GenLayer record. Each bar shows the rate and its 95% range.</p>
+<div class="stats" id="ov"></div>
+<p class="caveat" id="ovnote"></p>
+<p class="caveat"><b>Linked to, not caused by.</b> A group with a higher rate had more trials that met their goal. That does not mean the feature makes a drug work, and none of this says whether a treatment helps anyone. Groups come from keyword rules over registry text, which make mistakes. Trials without a verdict are left out of the rate, and they are not spread evenly across groups: the "undecided" column shows how many, and the "if all undecided..." column shows how far the rate could move.</p>
+
+<h2>Compared with a published study (Del Paggio et al. 2021)</h2>
+<p>Del Paggio and colleagues read 298 phase 3 trials of cancer drugs in breast, bowel and non-small cell lung cancer, published 2010-2020 in seven major journals: 173 (58%) met their main goal. We compare against the closest group we can pick from registry text, and show how far the undecided trials could move our numbers.</p>
+<div class="scroll"><table id="dp"><thead><tr><th></th><th>Del Paggio 2021</th><th>Gen for Med (matched group)</th><th>if all undecided had not met / had met</th><th>adjusted for uneven "no answer" (estimate)</th></tr></thead><tbody></tbody></table></div>
+<p class="fine" id="dpnote"></p>
+
+<div id="dims"></div>
+<p class="fine" id="n"></p>
+<!--script-->
+<script>
+fetch("data/dashboard.json").then((r) => r.json()).then((d) => {
+  const pc = GFM.pc, ci = (r) => r[0] == null ? "-" : `${pc(r[1])}-${pc(r[2])}`, o = d.overall, adj = o.adjusted_for_uneven_abstention;
+  const hm = o.abstention.heldout;
+  document.getElementById("ov").innerHTML = [[`${o.met} of ${o.decided}`, "trials with a verdict met their main goal"], [pc(o.rate[0]), `met (95% range ${ci(o.rate)})`],
+    [`${pc(o.bounds_if_undecided_counted[0])}-${pc(o.bounds_if_undecided_counted[1])}`, `if all ${o.undecided} undecided trials had not met / had met`],
+    [pc(adj.rate), "estimate adjusted for uneven \"no answer\""]].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${GFM.esc(s)}</span></div>`).join("");
+  document.getElementById("ovnote").innerHTML = `<b>Uneven "no answer".</b> On the held-out check, the validators gave no answer for ${hm.met_no_answer[0]} of ${hm.met_no_answer[1]} trials that met their goal and for ${hm.missed_no_answer[0]} of ${hm.missed_no_answer[1]} trials that missed it. When trials that met are left undecided more often, the plain rate understates success. The adjusted estimate corrects for that one effect, using those small counts, so treat it as a rough guide, not a measurement.`;
+  const DP = d.del_paggio, us = d.ours_matched_to_del_paggio, f = (x) => `${x[0]} of ${x[1]} (${pc(x[0] / x[1])})`;
+  const g = (x) => `${x.met} of ${x.decided} (${pc(x.rate[0])})<br><span class="hint">95% range ${ci(x.rate)}; ${x.undecided} undecided</span>`;
+  const b = (x) => `${pc(x.bounds_if_undecided_counted[0])} to ${pc(x.bounds_if_undecided_counted[1])}`;
+  document.querySelector("#dp tbody").innerHTML = [["All trials", DP.met_all, us.all], ["Advanced-cancer trials, main goal: time before the cancer grew", DP.palliative_superiority_pfs_primary, us.palliative_pfs_primary],
+    ["Advanced-cancer trials, main goal: how long patients lived", DP.palliative_superiority_os_primary, us.palliative_os_primary]]
+    .map(([l, a, x]) => `<tr><td>${l}</td><td class="mono">${f(a)}</td><td class="mono">${g(x)}</td><td class="mono">${b(x)}</td><td class="mono">${pc(x.adjusted_for_uneven_abstention)}</td></tr>`).join("");
+  document.getElementById("dpnote").innerHTML = `Del Paggio's second and third rows are for advanced-cancer (palliative) trials testing whether the drug is better, not for all 298. Our matched group: ${GFM.esc(us.scope)} Differences that remain: ${us.differences.map(GFM.esc).join(" ")} Source: ${GFM.esc(DP.source)}.`;
+  document.getElementById("dims").innerHTML = d.dimensions.map((dim) => `<h2>${GFM.esc(dim.title)}</h2>${dim.note ? `<p class="caveat">${GFM.esc(dim.note)}</p>` : ""}
+    <div class="scroll"><table><thead><tr><th>group</th><th>met / with a verdict</th><th>rate</th><th>95% range</th><th></th><th>undecided</th><th>if all undecided had not met / had met</th></tr></thead><tbody>${dim.rows.map((r) =>
+      `<tr style="${r.small ? "opacity:.5" : ""}"><td>${GFM.esc(r.group)}${r.small ? ' <span class="hint">(fewer than 20 with a verdict)</span>' : ""}</td><td class="mono">${r.met} / ${r.decided}</td>
+      <td class="mono">${pc(r.rate[0])}</td><td class="mono">${ci(r.rate)}</td>
+      <td><div class="bar">${r.rate[0] == null ? "" : `<i style="left:${100 * r.rate[1]}%;right:${100 - 100 * r.rate[2]}%"></i><b style="left:${100 * r.rate[0]}%"></b>`}</div></td>
+      <td class="mono">${dim.key === "design" ? "n/a" : `${r.undecided} of ${r.judged} (${pc(r.undecided_share[0])})`}</td>
+      <td class="mono">${dim.key === "design" ? "n/a" : `${pc(r.bounds_if_undecided_counted[0])} to ${pc(r.bounds_if_undecided_counted[1])}`}</td></tr>`).join("")}</tbody></table></div>`).join("");
+  document.getElementById("n").textContent = d.definition + " 95% ranges are Wilson score intervals.";
+});
+</script>

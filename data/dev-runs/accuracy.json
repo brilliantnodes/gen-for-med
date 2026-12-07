@@ -1,0 +1,2660 @@
+{
+ "run": "rerun-v22",
+ "contract_code_sha256": "f77111522ae7f621da271ea35580d0129df2504276b0ed984b54d0c7fdd1c001",
+ "n": 60,
+ "missing_from_run": [],
+ "validators": {
+  "method": "validators (contract v2.1)",
+  "coverage": {
+   "k": 33,
+   "n": 60,
+   "wilson": [
+    0.55,
+    0.425,
+    0.669
+   ]
+  },
+  "exact_when_answering": {
+   "k": 30,
+   "n": 33,
+   "wilson": [
+    0.909,
+    0.764,
+    0.969
+   ]
+  },
+  "met_vs_not_when_answering": {
+   "k": 31,
+   "n": 33,
+   "wilson": [
+    0.939,
+    0.804,
+    0.983
+   ]
+  },
+  "end_to_end_exact": {
+   "k": 40,
+   "n": 60,
+   "wilson": [
+    0.667,
+    0.541,
+    0.773
+   ]
+  },
+  "met_sensitivity_when_answering": {
+   "k": 7,
+   "n": 9,
+   "wilson": [
+    0.778,
+    0.453,
+    0.937
+   ]
+  },
+  "met_specificity_when_answering": {
+   "k": 24,
+   "n": 24,
+   "wilson": [
+    1.0,
+    0.862,
+    1
+   ]
+  },
+  "hand_met_found": {
+   "k": 7,
+   "n": 17,
+   "wilson": [
+    0.412,
+    0.216,
+    0.64
+   ]
+  },
+  "hand_not_met_found": {
+   "k": 24,
+   "n": 33,
+   "wilson": [
+    0.727,
+    0.558,
+    0.849
+   ]
+  }
+ },
+ "plain_rule": {
+  "method": "plain p<0.05 rule",
+  "coverage": {
+   "k": 25,
+   "n": 60,
+   "wilson": [
+    0.417,
+    0.301,
+    0.543
+   ]
+  },
+  "exact_when_answering": {
+   "k": 11,
+   "n": 25,
+   "wilson": [
+    0.44,
+    0.267,
+    0.629
+   ]
+  },
+  "met_vs_not_when_answering": {
+   "k": 18,
+   "n": 22,
+   "wilson": [
+    0.818,
+    0.615,
+    0.927
+   ]
+  },
+  "end_to_end_exact": {
+   "k": 18,
+   "n": 60,
+   "wilson": [
+    0.3,
+    0.199,
+    0.425
+   ]
+  },
+  "met_sensitivity_when_answering": {
+   "k": 7,
+   "n": 7,
+   "wilson": [
+    1.0,
+    0.646,
+    1
+   ]
+  },
+  "met_specificity_when_answering": {
+   "k": 11,
+   "n": 15,
+   "wilson": [
+    0.733,
+    0.48,
+    0.891
+   ]
+  },
+  "hand_met_found": {
+   "k": 7,
+   "n": 17,
+   "wilson": [
+    0.412,
+    0.216,
+    0.64
+   ]
+  },
+  "hand_not_met_found": {
+   "k": 11,
+   "n": 33,
+   "wilson": [
+    0.333,
+    0.198,
+    0.504
+   ]
+  }
+ },
+ "plain_rule_same_trials": {
+  "method": "plain p<0.05 rule",
+  "coverage": {
+   "k": 25,
+   "n": 60,
+   "wilson": [
+    0.417,
+    0.301,
+    0.543
+   ]
+  },
+  "exact_when_answering": {
+   "k": 11,
+   "n": 25,
+   "wilson": [
+    0.44,
+    0.267,
+    0.629
+   ]
+  },
+  "met_vs_not_when_answering": {
+   "k": 18,
+   "n": 22,
+   "wilson": [
+    0.818,
+    0.615,
+    0.927
+   ]
+  },
+  "end_to_end_exact": {
+   "k": 18,
+   "n": 60,
+   "wilson": [
+    0.3,
+    0.199,
+    0.425
+   ]
+  },
+  "met_sensitivity_when_answering": {
+   "k": 7,
+   "n": 7,
+   "wilson": [
+    1.0,
+    0.646,
+    1
+   ]
+  },
+  "met_specificity_when_answering": {
+   "k": 11,
+   "n": 15,
+   "wilson": [
+    0.733,
+    0.48,
+    0.891
+   ]
+  },
+  "hand_met_found": {
+   "k": 7,
+   "n": 17,
+   "wilson": [
+    0.412,
+    0.216,
+    0.64
+   ]
+  },
+  "hand_not_met_found": {
+   "k": 11,
+   "n": 33,
+   "wilson": [
+    0.333,
+    0.198,
+    0.504
+   ]
+  }
+ },
+ "design_agreement": {
+  "k": 33,
+  "n": 33,
+  "wilson": [
+   1.0,
+   0.896,
+   1
+  ]
+ },
+ "confusion_validators": {
+  "MET->MET": 6,
+  "MET->MIXED": 1,
+  "MET->UNCLEAR": 8,
+  "MIXED->MIXED": 3,
+  "NOT_MET->NOT_MET": 9,
+  "NOT_MET->UNCLEAR": 3,
+  "STOPPED_EFFICACY->MET": 1,
+  "STOPPED_EFFICACY->MIXED": 1,
+  "STOPPED_FUTILITY->STOPPED_FUTILITY": 6,
+  "STOPPED_FUTILITY->UNCLEAR": 2,
+  "STOPPED_OTHER->STOPPED_OTHER": 5,
+  "STOPPED_OTHER->UNCLEAR": 3,
+  "STOPPED_SAFETY->STOPPED_SAFETY": 1,
+  "STOPPED_SAFETY->UNCLEAR": 1,
+  "UNCLEAR->UNCLEAR": 10
+ },
+ "confusion_plain_rule": {
+  "MET->MET": 5,
+  "MET->VOID": 10,
+  "MIXED->MET": 2,
+  "MIXED->VOID": 1,
+  "NOT_MET->NOT_MET": 6,
+  "NOT_MET->VOID": 6,
+  "STOPPED_EFFICACY->MET": 2,
+  "STOPPED_FUTILITY->MET": 2,
+  "STOPPED_FUTILITY->NOT_MET": 4,
+  "STOPPED_FUTILITY->VOID": 2,
+  "STOPPED_OTHER->VOID": 8,
+  "STOPPED_SAFETY->NOT_MET": 1,
+  "STOPPED_SAFETY->VOID": 1,
+  "UNCLEAR->NOT_MET": 3,
+  "UNCLEAR->VOID": 7
+ },
+ "unclear_codes": {
+  "Q_NOT_PRIMARY": 3,
+  "M_UNCLEAR": 14,
+  "S_SCHEMA": 1,
+  "S_MISSING": 4,
+  "Q_STOP_REASON": 2,
+  "Q_VALUES_ONLY": 1,
+  "Q_SECONDARY": 1,
+  "Q_NOT_ON_PAGE": 1
+ },
+ "per_stratum": {
+  "non_inferiority_or_equivalence": {
+   "n": 10,
+   "validators": {
+    "method": "validators",
+    "coverage": {
+     "k": 7,
+     "n": 10,
+     "wilson": [
+      0.7,
+      0.397,
+      0.892
+     ]
+    },
+    "exact_when_answering": {
+     "k": 7,
+     "n": 7,
+     "wilson": [
+      1.0,
+      0.646,
+      1
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 7,
+     "n": 7,
+     "wilson": [
+      1.0,
+      0.646,
+      1
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 7,
+     "n": 10,
+     "wilson": [
+      0.7,
+      0.397,
+      0.892
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "met_specificity_when_answering": {
+     "k": 4,
+     "n": 4,
+     "wilson": [
+      1.0,
+      0.51,
+      1
+     ]
+    },
+    "hand_met_found": {
+     "k": 3,
+     "n": 5,
+     "wilson": [
+      0.6,
+      0.231,
+      0.882
+     ]
+    },
+    "hand_not_met_found": {
+     "k": 4,
+     "n": 5,
+     "wilson": [
+      0.8,
+      0.376,
+      0.964
+     ]
+    }
+   },
+   "plain_rule": {
+    "method": "plain rule",
+    "coverage": {
+     "k": 3,
+     "n": 10,
+     "wilson": [
+      0.3,
+      0.108,
+      0.603
+     ]
+    },
+    "exact_when_answering": {
+     "k": 2,
+     "n": 3,
+     "wilson": [
+      0.667,
+      0.208,
+      0.939
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 2,
+     "n": 3,
+     "wilson": [
+      0.667,
+      0.208,
+      0.939
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 2,
+     "n": 10,
+     "wilson": [
+      0.2,
+      0.057,
+      0.51
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 1,
+     "n": 1,
+     "wilson": [
+      1.0,
+      0.207,
+      1
+     ]
+    },
+    "met_specificity_when_answering": {
+     "k": 1,
+     "n": 2,
+     "wilson": [
+      0.5,
+      0.095,
+      0.905
+     ]
+    },
+    "hand_met_found": {
+     "k": 1,
+     "n": 5,
+     "wilson": [
+      0.2,
+      0.036,
+      0.624
+     ]
+    },
+    "hand_not_met_found": {
+     "k": 1,
+     "n": 5,
+     "wilson": [
+      0.2,
+      0.036,
+      0.624
+     ]
+    }
+   }
+  },
+  "stopped_efficacy_words": {
+   "n": 4,
+   "validators": {
+    "method": "validators",
+    "coverage": {
+     "k": 4,
+     "n": 4,
+     "wilson": [
+      1.0,
+      0.51,
+      1
+     ]
+    },
+    "exact_when_answering": {
+     "k": 4,
+     "n": 4,
+     "wilson": [
+      1.0,
+      0.51,
+      1
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 4,
+     "n": 4,
+     "wilson": [
+      1.0,
+      0.51,
+      1
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 4,
+     "n": 4,
+     "wilson": [
+      1.0,
+      0.51,
+      1
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_specificity_when_answering": {
+     "k": 4,
+     "n": 4,
+     "wilson": [
+      1.0,
+      0.51,
+      1
+     ]
+    },
+    "hand_met_found": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "hand_not_met_found": {
+     "k": 4,
+     "n": 4,
+     "wilson": [
+      1.0,
+      0.51,
+      1
+     ]
+    }
+   },
+   "plain_rule": {
+    "method": "plain rule",
+    "coverage": {
+     "k": 1,
+     "n": 4,
+     "wilson": [
+      0.25,
+      0.046,
+      0.699
+     ]
+    },
+    "exact_when_answering": {
+     "k": 0,
+     "n": 1,
+     "wilson": [
+      0.0,
+      0,
+      0.793
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 1,
+     "n": 1,
+     "wilson": [
+      1.0,
+      0.207,
+      1
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 0,
+     "n": 4,
+     "wilson": [
+      0.0,
+      0,
+      0.49
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_specificity_when_answering": {
+     "k": 1,
+     "n": 1,
+     "wilson": [
+      1.0,
+      0.207,
+      1
+     ]
+    },
+    "hand_met_found": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "hand_not_met_found": {
+     "k": 1,
+     "n": 4,
+     "wilson": [
+      0.25,
+      0.046,
+      0.699
+     ]
+    }
+   }
+  },
+  "stopped_futility": {
+   "n": 3,
+   "validators": {
+    "method": "validators",
+    "coverage": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "exact_when_answering": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_specificity_when_answering": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "hand_met_found": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "hand_not_met_found": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    }
+   },
+   "plain_rule": {
+    "method": "plain rule",
+    "coverage": {
+     "k": 2,
+     "n": 3,
+     "wilson": [
+      0.667,
+      0.208,
+      0.939
+     ]
+    },
+    "exact_when_answering": {
+     "k": 0,
+     "n": 2,
+     "wilson": [
+      0.0,
+      0,
+      0.658
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 0,
+     "n": 3,
+     "wilson": [
+      0.0,
+      0.0,
+      0.561
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_specificity_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "hand_met_found": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "hand_not_met_found": {
+     "k": 2,
+     "n": 3,
+     "wilson": [
+      0.667,
+      0.208,
+      0.939
+     ]
+    }
+   }
+  },
+  "stopped_safety": {
+   "n": 3,
+   "validators": {
+    "method": "validators",
+    "coverage": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "exact_when_answering": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_specificity_when_answering": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "hand_met_found": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "hand_not_met_found": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    }
+   },
+   "plain_rule": {
+    "method": "plain rule",
+    "coverage": {
+     "k": 2,
+     "n": 3,
+     "wilson": [
+      0.667,
+      0.208,
+      0.939
+     ]
+    },
+    "exact_when_answering": {
+     "k": 1,
+     "n": 2,
+     "wilson": [
+      0.5,
+      0.095,
+      0.905
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 1,
+     "n": 3,
+     "wilson": [
+      0.333,
+      0.061,
+      0.792
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_specificity_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "hand_met_found": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "hand_not_met_found": {
+     "k": 2,
+     "n": 3,
+     "wilson": [
+      0.667,
+      0.208,
+      0.939
+     ]
+    }
+   }
+  },
+  "stopped_business_or_accrual": {
+   "n": 3,
+   "validators": {
+    "method": "validators",
+    "coverage": {
+     "k": 0,
+     "n": 3,
+     "wilson": [
+      0.0,
+      0.0,
+      0.561
+     ]
+    },
+    "exact_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_vs_not_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "end_to_end_exact": {
+     "k": 1,
+     "n": 3,
+     "wilson": [
+      0.333,
+      0.061,
+      0.792
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_specificity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "hand_met_found": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "hand_not_met_found": {
+     "k": 0,
+     "n": 2,
+     "wilson": [
+      0.0,
+      0,
+      0.658
+     ]
+    }
+   },
+   "plain_rule": {
+    "method": "plain rule",
+    "coverage": {
+     "k": 0,
+     "n": 3,
+     "wilson": [
+      0.0,
+      0.0,
+      0.561
+     ]
+    },
+    "exact_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_vs_not_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "end_to_end_exact": {
+     "k": 1,
+     "n": 3,
+     "wilson": [
+      0.333,
+      0.061,
+      0.792
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_specificity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "hand_met_found": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "hand_not_met_found": {
+     "k": 0,
+     "n": 2,
+     "wilson": [
+      0.0,
+      0,
+      0.658
+     ]
+    }
+   }
+  },
+  "co_primary_or_multiple_primary": {
+   "n": 10,
+   "validators": {
+    "method": "validators",
+    "coverage": {
+     "k": 4,
+     "n": 10,
+     "wilson": [
+      0.4,
+      0.168,
+      0.687
+     ]
+    },
+    "exact_when_answering": {
+     "k": 2,
+     "n": 4,
+     "wilson": [
+      0.5,
+      0.15,
+      0.85
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 2,
+     "n": 4,
+     "wilson": [
+      0.5,
+      0.15,
+      0.85
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 7,
+     "n": 10,
+     "wilson": [
+      0.7,
+      0.397,
+      0.892
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 1,
+     "n": 3,
+     "wilson": [
+      0.333,
+      0.061,
+      0.792
+     ]
+    },
+    "met_specificity_when_answering": {
+     "k": 1,
+     "n": 1,
+     "wilson": [
+      1.0,
+      0.207,
+      1
+     ]
+    },
+    "hand_met_found": {
+     "k": 1,
+     "n": 3,
+     "wilson": [
+      0.333,
+      0.061,
+      0.792
+     ]
+    },
+    "hand_not_met_found": {
+     "k": 1,
+     "n": 2,
+     "wilson": [
+      0.5,
+      0.095,
+      0.905
+     ]
+    }
+   },
+   "plain_rule": {
+    "method": "plain rule",
+    "coverage": {
+     "k": 5,
+     "n": 10,
+     "wilson": [
+      0.5,
+      0.237,
+      0.763
+     ]
+    },
+    "exact_when_answering": {
+     "k": 2,
+     "n": 5,
+     "wilson": [
+      0.4,
+      0.118,
+      0.769
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 5,
+     "n": 10,
+     "wilson": [
+      0.5,
+      0.237,
+      0.763
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "met_specificity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "hand_met_found": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "hand_not_met_found": {
+     "k": 0,
+     "n": 2,
+     "wilson": [
+      0.0,
+      0,
+      0.658
+     ]
+    }
+   }
+  },
+  "primaries_disagree_in_registry": {
+   "n": 4,
+   "validators": {
+    "method": "validators",
+    "coverage": {
+     "k": 2,
+     "n": 4,
+     "wilson": [
+      0.5,
+      0.15,
+      0.85
+     ]
+    },
+    "exact_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 3,
+     "n": 4,
+     "wilson": [
+      0.75,
+      0.301,
+      0.954
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_specificity_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "hand_met_found": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "hand_not_met_found": {
+     "k": 2,
+     "n": 3,
+     "wilson": [
+      0.667,
+      0.208,
+      0.939
+     ]
+    }
+   },
+   "plain_rule": {
+    "method": "plain rule",
+    "coverage": {
+     "k": 4,
+     "n": 4,
+     "wilson": [
+      1.0,
+      0.51,
+      1
+     ]
+    },
+    "exact_when_answering": {
+     "k": 0,
+     "n": 4,
+     "wilson": [
+      0.0,
+      0,
+      0.49
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 0,
+     "n": 3,
+     "wilson": [
+      0.0,
+      0.0,
+      0.561
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 0,
+     "n": 4,
+     "wilson": [
+      0.0,
+      0,
+      0.49
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_specificity_when_answering": {
+     "k": 0,
+     "n": 3,
+     "wilson": [
+      0.0,
+      0.0,
+      0.561
+     ]
+    },
+    "hand_met_found": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "hand_not_met_found": {
+     "k": 0,
+     "n": 3,
+     "wilson": [
+      0.0,
+      0.0,
+      0.561
+     ]
+    }
+   }
+  },
+  "results_posted_no_p_value": {
+   "n": 6,
+   "validators": {
+    "method": "validators",
+    "coverage": {
+     "k": 2,
+     "n": 6,
+     "wilson": [
+      0.333,
+      0.097,
+      0.7
+     ]
+    },
+    "exact_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 3,
+     "n": 6,
+     "wilson": [
+      0.5,
+      0.188,
+      0.812
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_specificity_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "hand_met_found": {
+     "k": 0,
+     "n": 2,
+     "wilson": [
+      0.0,
+      0,
+      0.658
+     ]
+    },
+    "hand_not_met_found": {
+     "k": 2,
+     "n": 3,
+     "wilson": [
+      0.667,
+      0.208,
+      0.939
+     ]
+    }
+   },
+   "plain_rule": {
+    "method": "plain rule",
+    "coverage": {
+     "k": 0,
+     "n": 6,
+     "wilson": [
+      0.0,
+      0.0,
+      0.39
+     ]
+    },
+    "exact_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_vs_not_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "end_to_end_exact": {
+     "k": 1,
+     "n": 6,
+     "wilson": [
+      0.167,
+      0.03,
+      0.564
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_specificity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "hand_met_found": {
+     "k": 0,
+     "n": 2,
+     "wilson": [
+      0.0,
+      0,
+      0.658
+     ]
+    },
+    "hand_not_met_found": {
+     "k": 0,
+     "n": 3,
+     "wilson": [
+      0.0,
+      0.0,
+      0.561
+     ]
+    }
+   }
+  },
+  "paper_only_no_posted_results": {
+   "n": 5,
+   "validators": {
+    "method": "validators",
+    "coverage": {
+     "k": 2,
+     "n": 5,
+     "wilson": [
+      0.4,
+      0.118,
+      0.769
+     ]
+    },
+    "exact_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 2,
+     "n": 5,
+     "wilson": [
+      0.4,
+      0.118,
+      0.769
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 1,
+     "n": 1,
+     "wilson": [
+      1.0,
+      0.207,
+      1
+     ]
+    },
+    "met_specificity_when_answering": {
+     "k": 1,
+     "n": 1,
+     "wilson": [
+      1.0,
+      0.207,
+      1
+     ]
+    },
+    "hand_met_found": {
+     "k": 1,
+     "n": 3,
+     "wilson": [
+      0.333,
+      0.061,
+      0.792
+     ]
+    },
+    "hand_not_met_found": {
+     "k": 1,
+     "n": 2,
+     "wilson": [
+      0.5,
+      0.095,
+      0.905
+     ]
+    }
+   },
+   "plain_rule": {
+    "method": "plain rule",
+    "coverage": {
+     "k": 0,
+     "n": 5,
+     "wilson": [
+      0.0,
+      0,
+      0.434
+     ]
+    },
+    "exact_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_vs_not_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "end_to_end_exact": {
+     "k": 0,
+     "n": 5,
+     "wilson": [
+      0.0,
+      0,
+      0.434
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_specificity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "hand_met_found": {
+     "k": 0,
+     "n": 3,
+     "wilson": [
+      0.0,
+      0.0,
+      0.561
+     ]
+    },
+    "hand_not_met_found": {
+     "k": 0,
+     "n": 2,
+     "wilson": [
+      0.0,
+      0,
+      0.658
+     ]
+    }
+   }
+  },
+  "als": {
+   "n": 6,
+   "validators": {
+    "method": "validators",
+    "coverage": {
+     "k": 2,
+     "n": 6,
+     "wilson": [
+      0.333,
+      0.097,
+      0.7
+     ]
+    },
+    "exact_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 4,
+     "n": 6,
+     "wilson": [
+      0.667,
+      0.3,
+      0.903
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_specificity_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "hand_met_found": {
+     "k": 0,
+     "n": 1,
+     "wilson": [
+      0.0,
+      0,
+      0.793
+     ]
+    },
+    "hand_not_met_found": {
+     "k": 2,
+     "n": 3,
+     "wilson": [
+      0.667,
+      0.208,
+      0.939
+     ]
+    }
+   },
+   "plain_rule": {
+    "method": "plain rule",
+    "coverage": {
+     "k": 2,
+     "n": 6,
+     "wilson": [
+      0.333,
+      0.097,
+      0.7
+     ]
+    },
+    "exact_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 4,
+     "n": 6,
+     "wilson": [
+      0.667,
+      0.3,
+      0.903
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_specificity_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "hand_met_found": {
+     "k": 0,
+     "n": 1,
+     "wilson": [
+      0.0,
+      0,
+      0.793
+     ]
+    },
+    "hand_not_met_found": {
+     "k": 2,
+     "n": 3,
+     "wilson": [
+      0.667,
+      0.208,
+      0.939
+     ]
+    }
+   }
+  },
+  "control_naive_met_single_primary": {
+   "n": 3,
+   "validators": {
+    "method": "validators",
+    "coverage": {
+     "k": 2,
+     "n": 3,
+     "wilson": [
+      0.667,
+      0.208,
+      0.939
+     ]
+    },
+    "exact_when_answering": {
+     "k": 1,
+     "n": 2,
+     "wilson": [
+      0.5,
+      0.095,
+      0.905
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 1,
+     "n": 3,
+     "wilson": [
+      0.333,
+      0.061,
+      0.792
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "met_specificity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "hand_met_found": {
+     "k": 2,
+     "n": 3,
+     "wilson": [
+      0.667,
+      0.208,
+      0.939
+     ]
+    },
+    "hand_not_met_found": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    }
+   },
+   "plain_rule": {
+    "method": "plain rule",
+    "coverage": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "exact_when_answering": {
+     "k": 2,
+     "n": 3,
+     "wilson": [
+      0.667,
+      0.208,
+      0.939
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 2,
+     "n": 3,
+     "wilson": [
+      0.667,
+      0.208,
+      0.939
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "met_specificity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "hand_met_found": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "hand_not_met_found": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    }
+   }
+  },
+  "control_naive_not_met_single_primary": {
+   "n": 3,
+   "validators": {
+    "method": "validators",
+    "coverage": {
+     "k": 2,
+     "n": 3,
+     "wilson": [
+      0.667,
+      0.208,
+      0.939
+     ]
+    },
+    "exact_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 2,
+     "n": 3,
+     "wilson": [
+      0.667,
+      0.208,
+      0.939
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_specificity_when_answering": {
+     "k": 2,
+     "n": 2,
+     "wilson": [
+      1.0,
+      0.342,
+      1
+     ]
+    },
+    "hand_met_found": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "hand_not_met_found": {
+     "k": 2,
+     "n": 3,
+     "wilson": [
+      0.667,
+      0.208,
+      0.939
+     ]
+    }
+   },
+   "plain_rule": {
+    "method": "plain rule",
+    "coverage": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "exact_when_answering": {
+     "k": 2,
+     "n": 3,
+     "wilson": [
+      0.667,
+      0.208,
+      0.939
+     ]
+    },
+    "met_vs_not_when_answering": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "end_to_end_exact": {
+     "k": 2,
+     "n": 3,
+     "wilson": [
+      0.667,
+      0.208,
+      0.939
+     ]
+    },
+    "met_sensitivity_when_answering": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "met_specificity_when_answering": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    },
+    "hand_met_found": {
+     "k": 0,
+     "n": 0,
+     "wilson": null
+    },
+    "hand_not_met_found": {
+     "k": 3,
+     "n": 3,
+     "wilson": [
+      1.0,
+      0.439,
+      1
+     ]
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "nct": "NCT01644890",
+   "stratum": "non_inferiority_or_equivalence",
+   "hand": "NOT_MET",
+   "hand_design": "NON_INFERIORITY",
+   "validators": "NOT_MET",
+   "validators_design": "NON_INFERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT02494583",
+   "stratum": "non_inferiority_or_equivalence",
+   "hand": "MIXED",
+   "hand_design": "NON_INFERIORITY",
+   "validators": "MIXED",
+   "validators_design": "NON_INFERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "MET",
+   "naive_p": "0.03918"
+  },
+  {
+   "nct": "NCT02342275",
+   "stratum": "non_inferiority_or_equivalence",
+   "hand": "MET",
+   "hand_design": "NON_INFERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "NON_INFERIORITY",
+   "code": "Q_NOT_PRIMARY",
+   "tx": "",
+   "naive": "MET",
+   "naive_p": "<0.05"
+  },
+  {
+   "nct": "NCT01419665",
+   "stratum": "non_inferiority_or_equivalence",
+   "hand": "MET",
+   "hand_design": "NON_INFERIORITY",
+   "validators": "MET",
+   "validators_design": "NON_INFERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT01241591",
+   "stratum": "non_inferiority_or_equivalence",
+   "hand": "MIXED",
+   "hand_design": "NON_INFERIORITY",
+   "validators": "MIXED",
+   "validators_design": "NON_INFERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT00976456",
+   "stratum": "non_inferiority_or_equivalence",
+   "hand": "NOT_MET",
+   "hand_design": "NON_INFERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "NON_INFERIORITY",
+   "code": "M_UNCLEAR",
+   "tx": "",
+   "naive": "NOT_MET",
+   "naive_p": "0.0583"
+  },
+  {
+   "nct": "NCT01761266",
+   "stratum": "non_inferiority_or_equivalence",
+   "hand": "MET",
+   "hand_design": "NON_INFERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "NON_INFERIORITY",
+   "code": "M_UNCLEAR",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT03556358",
+   "stratum": "non_inferiority_or_equivalence",
+   "hand": "MET",
+   "hand_design": "NON_INFERIORITY",
+   "validators": "MET",
+   "validators_design": "NON_INFERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT01302834",
+   "stratum": "non_inferiority_or_equivalence",
+   "hand": "NOT_MET",
+   "hand_design": "NON_INFERIORITY",
+   "validators": "NOT_MET",
+   "validators_design": "NON_INFERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT04633564",
+   "stratum": "non_inferiority_or_equivalence",
+   "hand": "MET",
+   "hand_design": "NON_INFERIORITY",
+   "validators": "MET",
+   "validators_design": "NON_INFERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT03151408",
+   "stratum": "stopped_efficacy_words",
+   "hand": "STOPPED_FUTILITY",
+   "hand_design": "SUPERIORITY",
+   "validators": "STOPPED_FUTILITY",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "NOT_MET",
+   "naive_p": "0.8275"
+  },
+  {
+   "nct": "NCT02119663",
+   "stratum": "stopped_efficacy_words",
+   "hand": "STOPPED_OTHER",
+   "hand_design": "SUPERIORITY",
+   "validators": "STOPPED_OTHER",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT02641639",
+   "stratum": "stopped_efficacy_words",
+   "hand": "STOPPED_FUTILITY",
+   "hand_design": "SUPERIORITY",
+   "validators": "STOPPED_FUTILITY",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT05493501",
+   "stratum": "stopped_efficacy_words",
+   "hand": "STOPPED_OTHER",
+   "hand_design": "SUPERIORITY",
+   "validators": "STOPPED_OTHER",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT01767857",
+   "stratum": "stopped_futility",
+   "hand": "STOPPED_FUTILITY",
+   "hand_design": "SUPERIORITY",
+   "validators": "STOPPED_FUTILITY",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "NOT_MET",
+   "naive_p": "0.613"
+  },
+  {
+   "nct": "NCT03498716",
+   "stratum": "stopped_futility",
+   "hand": "STOPPED_FUTILITY",
+   "hand_design": "SUPERIORITY",
+   "validators": "STOPPED_FUTILITY",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "NOT_MET",
+   "naive_p": "0.3846"
+  },
+  {
+   "nct": "NCT00500240",
+   "stratum": "stopped_futility",
+   "hand": "STOPPED_FUTILITY",
+   "hand_design": "SUPERIORITY",
+   "validators": "STOPPED_FUTILITY",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT04251533",
+   "stratum": "stopped_safety",
+   "hand": "STOPPED_OTHER",
+   "hand_design": "SUPERIORITY",
+   "validators": "STOPPED_OTHER",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT01006252",
+   "stratum": "stopped_safety",
+   "hand": "STOPPED_SAFETY",
+   "hand_design": "SUPERIORITY",
+   "validators": "STOPPED_SAFETY",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "NOT_MET",
+   "naive_p": "0.121"
+  },
+  {
+   "nct": "NCT01117051",
+   "stratum": "stopped_safety",
+   "hand": "NOT_MET",
+   "hand_design": "SUPERIORITY",
+   "validators": "NOT_MET",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "NOT_MET",
+   "naive_p": "0.305"
+  },
+  {
+   "nct": "NCT01402908",
+   "stratum": "stopped_business_or_accrual",
+   "hand": "UNCLEAR",
+   "hand_design": "SUPERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "SUPERIORITY",
+   "code": "M_UNCLEAR",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT01410565",
+   "stratum": "stopped_business_or_accrual",
+   "hand": "STOPPED_OTHER",
+   "hand_design": "SUPERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "OTHER",
+   "code": "S_SCHEMA",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT04237584",
+   "stratum": "stopped_business_or_accrual",
+   "hand": "STOPPED_OTHER",
+   "hand_design": "SUPERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "OTHER",
+   "code": "S_MISSING",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT04969861",
+   "stratum": "co_primary_or_multiple_primary",
+   "hand": "STOPPED_OTHER",
+   "hand_design": "SUPERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "OTHER",
+   "code": "S_MISSING",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT02469896",
+   "stratum": "co_primary_or_multiple_primary",
+   "hand": "UNCLEAR",
+   "hand_design": "OTHER",
+   "validators": "UNCLEAR",
+   "validators_design": "OTHER",
+   "code": "S_MISSING",
+   "tx": "",
+   "naive": "NOT_MET",
+   "naive_p": "0.602"
+  },
+  {
+   "nct": "NCT01724021",
+   "stratum": "co_primary_or_multiple_primary",
+   "hand": "UNCLEAR",
+   "hand_design": "OTHER",
+   "validators": "UNCLEAR",
+   "validators_design": "OTHER",
+   "code": "M_UNCLEAR",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT03357952",
+   "stratum": "co_primary_or_multiple_primary",
+   "hand": "UNCLEAR",
+   "hand_design": "OTHER",
+   "validators": "UNCLEAR",
+   "validators_design": "OTHER",
+   "code": "M_UNCLEAR",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT04124965",
+   "stratum": "co_primary_or_multiple_primary",
+   "hand": "UNCLEAR",
+   "hand_design": "OTHER",
+   "validators": "UNCLEAR",
+   "validators_design": "OTHER",
+   "code": "M_UNCLEAR",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT01419197",
+   "stratum": "co_primary_or_multiple_primary",
+   "hand": "STOPPED_EFFICACY",
+   "hand_design": "SUPERIORITY",
+   "validators": "MIXED",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "MET",
+   "naive_p": "<0.0001"
+  },
+  {
+   "nct": "NCT03520959",
+   "stratum": "co_primary_or_multiple_primary",
+   "hand": "STOPPED_OTHER",
+   "hand_design": "SUPERIORITY",
+   "validators": "STOPPED_OTHER",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT02872116",
+   "stratum": "co_primary_or_multiple_primary",
+   "hand": "MET",
+   "hand_design": "SUPERIORITY",
+   "validators": "MET",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "MET",
+   "naive_p": "<0.0001"
+  },
+  {
+   "nct": "NCT04428333",
+   "stratum": "co_primary_or_multiple_primary",
+   "hand": "UNCLEAR",
+   "hand_design": "SUPERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "SUPERIORITY",
+   "code": "M_UNCLEAR",
+   "tx": "",
+   "naive": "NOT_MET",
+   "naive_p": "0.740"
+  },
+  {
+   "nct": "NCT00689936",
+   "stratum": "co_primary_or_multiple_primary",
+   "hand": "MET",
+   "hand_design": "SUPERIORITY",
+   "validators": "MIXED",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "MET",
+   "naive_p": "0.00006"
+  },
+  {
+   "nct": "NCT03829332",
+   "stratum": "primaries_disagree_in_registry",
+   "hand": "STOPPED_FUTILITY",
+   "hand_design": "SUPERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "SUPERIORITY",
+   "code": "Q_STOP_REASON",
+   "tx": "",
+   "naive": "MET",
+   "naive_p": "0.00624"
+  },
+  {
+   "nct": "NCT00983983",
+   "stratum": "primaries_disagree_in_registry",
+   "hand": "UNCLEAR",
+   "hand_design": "OTHER",
+   "validators": "UNCLEAR",
+   "validators_design": "OTHER",
+   "code": "M_UNCLEAR",
+   "tx": "",
+   "naive": "NOT_MET",
+   "naive_p": "0.06"
+  },
+  {
+   "nct": "NCT01482962",
+   "stratum": "primaries_disagree_in_registry",
+   "hand": "STOPPED_FUTILITY",
+   "hand_design": "SUPERIORITY",
+   "validators": "STOPPED_FUTILITY",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "MET",
+   "naive_p": "0.038"
+  },
+  {
+   "nct": "NCT01387282",
+   "stratum": "primaries_disagree_in_registry",
+   "hand": "MIXED",
+   "hand_design": "SUPERIORITY",
+   "validators": "MIXED",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "MET",
+   "naive_p": "< 0.0001"
+  },
+  {
+   "nct": "NCT00171314",
+   "stratum": "results_posted_no_p_value",
+   "hand": "UNCLEAR",
+   "hand_design": "SUPERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "SUPERIORITY",
+   "code": "M_UNCLEAR",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT02383966",
+   "stratum": "results_posted_no_p_value",
+   "hand": "MET",
+   "hand_design": "SUPERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "OTHER",
+   "code": "S_MISSING",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT01732913",
+   "stratum": "results_posted_no_p_value",
+   "hand": "STOPPED_SAFETY",
+   "hand_design": "SUPERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "SUPERIORITY",
+   "code": "M_UNCLEAR",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT03102606",
+   "stratum": "results_posted_no_p_value",
+   "hand": "MET",
+   "hand_design": "NON_INFERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "NON_INFERIORITY",
+   "code": "Q_VALUES_ONLY",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT03361865",
+   "stratum": "results_posted_no_p_value",
+   "hand": "STOPPED_OTHER",
+   "hand_design": "SUPERIORITY",
+   "validators": "STOPPED_OTHER",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT02085408",
+   "stratum": "results_posted_no_p_value",
+   "hand": "NOT_MET",
+   "hand_design": "NON_INFERIORITY",
+   "validators": "NOT_MET",
+   "validators_design": "NON_INFERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT00064116",
+   "stratum": "paper_only_no_posted_results",
+   "hand": "MET",
+   "hand_design": "SUPERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "SUPERIORITY",
+   "code": "M_UNCLEAR",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT01107639",
+   "stratum": "paper_only_no_posted_results",
+   "hand": "NOT_MET",
+   "hand_design": "SUPERIORITY",
+   "validators": "NOT_MET",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT02672527",
+   "stratum": "paper_only_no_posted_results",
+   "hand": "MET",
+   "hand_design": "SUPERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "SUPERIORITY",
+   "code": "Q_SECONDARY",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT01688479",
+   "stratum": "paper_only_no_posted_results",
+   "hand": "NOT_MET",
+   "hand_design": "SUPERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "SUPERIORITY",
+   "code": "Q_NOT_PRIMARY",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT00538239",
+   "stratum": "paper_only_no_posted_results",
+   "hand": "MET",
+   "hand_design": "SUPERIORITY",
+   "validators": "MET",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT03505021",
+   "stratum": "als",
+   "hand": "NOT_MET",
+   "hand_design": "SUPERIORITY",
+   "validators": "NOT_MET",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "NOT_MET",
+   "naive_p": "0.8253"
+  },
+  {
+   "nct": "NCT04098406",
+   "stratum": "als",
+   "hand": "NOT_MET",
+   "hand_design": "SUPERIORITY",
+   "validators": "NOT_MET",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "NOT_MET",
+   "naive_p": "0.4304"
+  },
+  {
+   "nct": "NCT01257581",
+   "stratum": "als",
+   "hand": "UNCLEAR",
+   "hand_design": "OTHER",
+   "validators": "UNCLEAR",
+   "validators_design": "SUPERIORITY",
+   "code": "M_UNCLEAR",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT01492686",
+   "stratum": "als",
+   "hand": "MET",
+   "hand_design": "SUPERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "SUPERIORITY",
+   "code": "Q_NOT_PRIMARY",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT04055623",
+   "stratum": "als",
+   "hand": "NOT_MET",
+   "hand_design": "SUPERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "SUPERIORITY",
+   "code": "M_UNCLEAR",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT00647296",
+   "stratum": "als",
+   "hand": "UNCLEAR",
+   "hand_design": "OTHER",
+   "validators": "UNCLEAR",
+   "validators_design": "OTHER",
+   "code": "M_UNCLEAR",
+   "tx": "",
+   "naive": "VOID",
+   "naive_p": ""
+  },
+  {
+   "nct": "NCT01610284",
+   "stratum": "control_naive_met_single_primary",
+   "hand": "MET",
+   "hand_design": "SUPERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "SUPERIORITY",
+   "code": "Q_NOT_ON_PAGE",
+   "tx": "",
+   "naive": "MET",
+   "naive_p": "<0.001"
+  },
+  {
+   "nct": "NCT01103323",
+   "stratum": "control_naive_met_single_primary",
+   "hand": "STOPPED_EFFICACY",
+   "hand_design": "SUPERIORITY",
+   "validators": "MET",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "MET",
+   "naive_p": "0.005178"
+  },
+  {
+   "nct": "NCT02105636",
+   "stratum": "control_naive_met_single_primary",
+   "hand": "MET",
+   "hand_design": "SUPERIORITY",
+   "validators": "MET",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "MET",
+   "naive_p": "0.0101"
+  },
+  {
+   "nct": "NCT03414983",
+   "stratum": "control_naive_not_met_single_primary",
+   "hand": "NOT_MET",
+   "hand_design": "SUPERIORITY",
+   "validators": "NOT_MET",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "NOT_MET",
+   "naive_p": "0.3022"
+  },
+  {
+   "nct": "NCT02752035",
+   "stratum": "control_naive_not_met_single_primary",
+   "hand": "STOPPED_FUTILITY",
+   "hand_design": "SUPERIORITY",
+   "validators": "UNCLEAR",
+   "validators_design": "SUPERIORITY",
+   "code": "Q_STOP_REASON",
+   "tx": "",
+   "naive": "NOT_MET",
+   "naive_p": "0.523"
+  },
+  {
+   "nct": "NCT03768414",
+   "stratum": "control_naive_not_met_single_primary",
+   "hand": "NOT_MET",
+   "hand_design": "SUPERIORITY",
+   "validators": "NOT_MET",
+   "validators_design": "SUPERIORITY",
+   "code": "",
+   "tx": "",
+   "naive": "NOT_MET",
+   "naive_p": "0.41"
+  }
+ ]
+}

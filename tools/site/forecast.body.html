@@ -1,0 +1,18 @@
+<h1>Sealed forecast board</h1>
+<p class="lede" id="lede">Ongoing trials that have finished enrolling, each with a probability of meeting its main goal, sealed on the same GenLayer record before the trial is judged in it. The contract scores each one automatically once the trial is judged.</p>
+<p class="caveat"><b>No skill is claimed.</b> Every probability is a plain base rate from the open record: the share of cancer phase 3 trials with the same kind of main goal that met it, as (met + 1) / (with a verdict + 2). Nothing else is adjusted. AI models know famous outcomes, so nothing was tested on past trials. Not investment advice and not medical advice.</p>
+<p class="caveat"><b>What "sealed" means here.</b> Sealed before the trial is judged in this record, and only for trials where we found no published or presented main result (no results paper linked on the registry, no paper or meeting abstract naming the trial that reports its main result, and a start date in 2015 or later). A result could still be public somewhere we did not look. Board v1 broke this rule (three of its trials had published results years ago) and has been withdrawn; it is kept in the repository for the record.</p>
+<div class="scroll"><table id="fb"><thead><tr><th>trial</th><th>main goal</th><th>base rate</th><th>sealed probability</th><th>main goal due (registry date)</th></tr></thead><tbody><tr><td colspan="5" class="hint">loading</td></tr></tbody></table></div>
+<p class="fine" id="fbn"></p>
+<h2>Left out, and why</h2>
+<div class="scroll"><table id="ex"><thead><tr><th>trial</th><th>reason</th></tr></thead><tbody></tbody></table></div>
+<!--script-->
+<script>
+fetch("data/forecast.json").then((r) => r.json()).then((f) => {
+  document.querySelector("#fb tbody").innerHTML = (f.board || []).map((b) => `<tr><td><a class="mono" href="https://clinicaltrials.gov/study/${GFM.esc(b.nct)}">${GFM.esc(b.nct)}</a><br>${GFM.esc(b.title)}</td>
+    <td>${GFM.esc((b.primary_outcome || "").split(" | ")[0])}<br><span class="hint">${GFM.esc(b.endpoint_words || b.endpoint_group)}</span></td><td class="mono">${b.base_met} of ${b.base_decided}</td>
+    <td class="mono"><b>${(b.prob_bp / 100).toFixed(0)}%</b></td><td class="mono">${GFM.esc(b.primary_completion)}</td></tr>`).join("") || '<tr><td colspan="5">Board v2 is being sealed.</td></tr>';
+  document.getElementById("fbn").textContent = `${f.version}. Sealed on the record ${f.contract || "(pending)"}; each seal transaction is in data/forecast.json. Rule: ${f.rule || ""}`;
+  document.querySelector("#ex tbody").innerHTML = (f.excluded || []).map((x) => `<tr><td class="mono">${GFM.esc(x.nct)}</td><td>${GFM.esc(x.reason)}</td></tr>`).join("");
+});
+</script>

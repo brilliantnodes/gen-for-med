@@ -273,3 +273,21 @@ def test_M6_plain_rule_reads_every_analysis_of_the_first_primary(C):
 def test_recorded_view_never_raises(env):
     submit(env, [study(1)], model(ans(1)))
     assert env.c.recorded(f"{nct(1)},{nct(2)}") == [nct(1)]
+
+
+def test_kill_M19_progression_words_block_the_weak_aliases(C):
+    # "progression or death from any cause" is how PFS is defined: it is not an overall-survival result
+    p = paper(abstract="The hazard ratio for disease progression or death from any cause was 0.62 (95% CI 0.50 to 0.77; P<0.001).")
+    q = "The hazard ratio for disease progression or death from any cause was 0.62 (95% CI 0.50 to 0.77; P<0.001)"
+    assert chk(C, ans(segment="P31000001.abstract", quote=q), paper_rec=p, has_results=False)["code"] == "Q_NOT_PRIMARY"
+    prim = (("Time to death or permanent ventilation", ""),)
+    p = paper(abstract="Time to progression or death was longer with exampletinib (hazard ratio 0.60; P<0.001).")
+    q = "Time to progression or death was longer with exampletinib (hazard ratio 0.60; P<0.001)"
+    assert chk(C, ans(segment="P31000001.abstract", quote=q), paper_rec=p, has_results=False, primaries=prim)["code"] == "Q_NOT_PRIMARY"
+
+
+def test_kill_M2_sentence_finder_keeps_piece_order(C):
+    text = "Survival was longer in the control group. The median was 14 months and survival was longer with exampletinib."
+    q = "survival was longer ... with exampletinib"
+    assert C.sentence_of(text, q) == "The median was 14 months and survival was longer with exampletinib."
+    assert C.sentence_of("With exampletinib, survival was longer. Done.", q) == ""
