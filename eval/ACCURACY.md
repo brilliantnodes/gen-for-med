@@ -87,23 +87,23 @@ Design agreement (validators, when answering): n/a. Why the validators said noth
 
 ## Development set (60, used to tune the rules)
 
-Reference labels: {'NOT_MET': 12, 'MIXED': 3, 'MET': 15, 'STOPPED_FUTILITY': 8, 'STOPPED_OTHER': 8, 'STOPPED_SAFETY': 2, 'UNCLEAR': 10, 'STOPPED_EFFICACY': 2}. Not in the record: ['NCT00976456', 'NCT01767857', 'NCT01117051', 'NCT01410565', 'NCT01419197', 'NCT03520959', 'NCT00647296', 'NCT03414983'].
+Reference labels: {'NOT_MET': 12, 'MIXED': 3, 'MET': 15, 'STOPPED_FUTILITY': 8, 'STOPPED_OTHER': 8, 'STOPPED_SAFETY': 2, 'UNCLEAR': 10, 'STOPPED_EFFICACY': 2}. Not in the record: ['NCT00976456', 'NCT01767857', 'NCT01410565', 'NCT01419197', 'NCT03520959', 'NCT00647296', 'NCT03414983'].
 
 | measure | validators | plain p < 0.05 rule |
 |---|---|---|
-| **met vs not met, end to end** (decided reference labels; no answer counts as wrong) | **26/50 = 52% (38-65)** | **18/50 = 36% (24-50)** |
-| met vs not met, when it answers | 26/26 = 100% (87-100) | 18/22 = 82% (62-93) |
-| gives an answer at all | 26/60 = 43% (32-56) | 25/60 = 42% (30-54) |
+| **met vs not met, end to end** (decided reference labels; no answer counts as wrong) | **27/50 = 54% (40-67)** | **18/50 = 36% (24-50)** |
+| met vs not met, when it answers | 27/27 = 100% (88-100) | 18/22 = 82% (62-93) |
+| gives an answer at all | 27/60 = 45% (33-57) | 25/60 = 42% (30-54) |
 | reference-MET trials called met (found) | 9/17 = 53% (31-74) | 7/17 = 41% (22-64) |
 | reference-MET trials called not met (wrong) | 0/17 = 0% (0-18) | 0/17 = 0% (0-18) |
 | reference-MET trials with no answer | 8/17 = 47% (26-69) | 10/17 = 59% (36-78) |
 | reference not-met trials called met (wrong) | 0/33 = 0% (0-10) | 4/33 = 12% (5-27) |
-| reference not-met trials with no answer | 16/33 = 48% (32-65) | 18/33 = 55% (38-70) |
-| trials that missed their goal called met (of those it answered: validators 14, plain 15) | 0/25 = 0% (0-13) | 4/25 = 16% (6-35) |
-| exact verdict (8 kinds), end to end | 35/60 = 58% (46-70) | 18/60 = 30% (20-42) |
-| exact verdict, when it answers | 25/26 = 96% (81-99) | 11/25 = 44% (27-63) |
+| reference not-met trials with no answer | 15/33 = 46% (30-62) | 18/33 = 55% (38-70) |
+| trials that missed their goal called met (of those it answered: validators 15, plain 15) | 0/25 = 0% (0-13) | 4/25 = 16% (6-35) |
+| exact verdict (8 kinds), end to end | 36/60 = 60% (47-71) | 18/60 = 30% (20-42) |
+| exact verdict, when it answers | 26/27 = 96% (82-99) | 11/25 = 44% (27-63) |
 
-Design agreement (validators, when answering): 26/26 = 100% (87-100). Why the validators said nothing: {'Q_NOT_PRIMARY': 3, 'M_UNCLEAR': 15, 'Q_STOP_REASON': 3, 'Q_NOT_ON_PAGE': 3, 'Q_SECONDARY': 1, 'S_SCHEMA': 1}.
+Design agreement (validators, when answering): 27/27 = 100% (88-100). Why the validators said nothing: {'Q_NOT_PRIMARY': 3, 'M_UNCLEAR': 15, 'Q_STOP_REASON': 3, 'Q_NOT_ON_PAGE': 3, 'Q_SECONDARY': 1, 'S_SCHEMA': 1}.
 
 | nct | reference | validators | reason code | plain rule (p) |
 |---|---|---|---|---|
@@ -126,7 +126,7 @@ Design agreement (validators, when answering): 26/26 = 100% (87-100). Why the va
 | NCT00500240 | STOPPED_FUTILITY | STOPPED_FUTILITY |  | VOID () |
 | NCT04251533 | STOPPED_OTHER | STOPPED_OTHER |  | VOID () |
 | NCT01006252 | STOPPED_SAFETY | STOPPED_SAFETY |  | NOT_MET (0.121) |
-| NCT01117051 | NOT_MET | MISSING |  | NOT_MET (0.305) |
+| NCT01117051 | NOT_MET | NOT_MET |  | NOT_MET (0.305) |
 | NCT01402908 | UNCLEAR | UNCLEAR | M_UNCLEAR | VOID () |
 | NCT01410565 | STOPPED_OTHER | MISSING |  | VOID () |
 | NCT04237584 | STOPPED_OTHER | UNCLEAR | M_UNCLEAR | VOID () |
@@ -170,4 +170,4 @@ Design agreement (validators, when answering): 26/26 = 100% (87-100). Why the va
 
 ## Run-to-run stability (development 60)
 
-v2.2 vs v2.3: 42 of 60 identical; changed: NCT00647296, NCT00689936, NCT00976456, NCT01117051, NCT01410565, NCT01419197, NCT01610284, NCT01767857, NCT02119663, NCT02383966, NCT02872116, NCT03102606, NCT03151408, NCT03361865, NCT03414983, NCT03520959, NCT03768414, NCT04969861.
+v2.2 vs v2.3: 43 of 60 identical; changed: NCT00647296, NCT00689936, NCT00976456, NCT01410565, NCT01419197, NCT01610284, NCT01767857, NCT02119663, NCT02383966, NCT02872116, NCT03102606, NCT03151408, NCT03361865, NCT03414983, NCT03520959, NCT03768414, NCT04969861.

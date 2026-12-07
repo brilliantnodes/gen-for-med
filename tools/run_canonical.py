@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CODE = ROOT / "contracts" / "gen_for_med.py"
 LOCK = threading.Lock()
 WAIT = 1800
-SIZE = 3  # batches of 3 from 7 Dec 11:47 UTC (see "resplit" in the run file); the first 53 batches were 5
+SIZE = 5  # (7 Dec 11:47-12:47 UTC unsent work was briefly re-split into batches of 3; see "resplit" and "resplit_back" in the run file)
 MAX_ATTEMPTS = 4
 MAX_GEN = 3
 

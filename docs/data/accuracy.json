@@ -969,7 +969,6 @@
    "missing_from_record": [
     "NCT00976456",
     "NCT01767857",
-    "NCT01117051",
     "NCT01410565",
     "NCT01419197",
     "NCT03520959",
@@ -988,30 +987,30 @@
    },
    "validators": {
     "met_vs_not_end_to_end": {
-     "k": 26,
+     "k": 27,
      "n": 50,
      "wilson": [
-      0.52,
-      0.385,
-      0.652
+      0.54,
+      0.404,
+      0.67
      ]
     },
     "met_vs_not_when_answering": {
-     "k": 26,
-     "n": 26,
+     "k": 27,
+     "n": 27,
      "wilson": [
       1.0,
-      0.871,
-      1
+      0.875,
+      1.0
      ]
     },
     "coverage": {
-     "k": 26,
+     "k": 27,
      "n": 60,
      "wilson": [
-      0.433,
-      0.316,
-      0.559
+      0.45,
+      0.331,
+      0.575
      ]
     },
     "ref_met_called_met": {
@@ -1051,21 +1050,21 @@
      ]
     },
     "ref_not_met_called_not_met": {
-     "k": 17,
+     "k": 18,
      "n": 33,
      "wilson": [
-      0.515,
-      0.352,
-      0.675
+      0.545,
+      0.38,
+      0.702
      ]
     },
     "ref_not_met_no_answer": {
-     "k": 16,
+     "k": 15,
      "n": 33,
      "wilson": [
-      0.485,
-      0.325,
-      0.648
+      0.455,
+      0.298,
+      0.62
      ]
     },
     "missed_goal_called_met": {
@@ -1077,22 +1076,22 @@
       0.133
      ]
     },
-    "missed_goal_answered": 14,
+    "missed_goal_answered": 15,
     "exact_8_class_end_to_end": {
-     "k": 35,
+     "k": 36,
      "n": 60,
      "wilson": [
-      0.583,
-      0.457,
-      0.699
+      0.6,
+      0.474,
+      0.714
      ]
     },
     "exact_when_answering": {
-     "k": 25,
-     "n": 26,
+     "k": 26,
+     "n": 27,
      "wilson": [
-      0.962,
-      0.811,
+      0.963,
+      0.817,
       0.993
      ]
     }
@@ -1209,12 +1208,12 @@
     }
    },
    "design_agreement_when_answering": {
-    "k": 26,
-    "n": 26,
+    "k": 27,
+    "n": 27,
     "wilson": [
      1.0,
-     0.871,
-     1
+     0.875,
+     1.0
     ]
    },
    "plain_rule_differs_on_chain": [],
@@ -1440,12 +1439,12 @@
      "nct": "NCT01117051",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "NOT_MET",
      "plain_p": "0.305",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT01402908",
@@ -1892,12 +1891,11 @@
  },
  "stability": {
   "compared": 60,
-  "identical": 42,
+  "identical": 43,
   "changed": [
    "NCT00647296",
    "NCT00689936",
    "NCT00976456",
-   "NCT01117051",
    "NCT01410565",
    "NCT01419197",
    "NCT01610284",
