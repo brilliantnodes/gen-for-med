@@ -2,7 +2,7 @@
 
 One contract, one version for every trial: `0xEa6ACaB6d5d60d9629e4124fD1De3363809e3F2E` (gen-for-med v2.3 (rulebook v2, 7 Dec 2026)). Reference labels were made by AI agents (two blind passes and an adjudicator per set), not by clinicians; on the held-out set both passes and the adjudicator were the same model (claude-opus-5-5), so their agreement may be higher than two independent people would reach. Built by `tools/accuracy.py`. Wilson 95% intervals in brackets.
 
-## Held-out set (60, never used to tune the rules)
+## Held-out set (60; labels never seen when writing rules)
 
 Reference labels: {'MET': 15, 'NOT_MET': 22, 'UNCLEAR': 5, 'MIXED': 6, 'STOPPED_FUTILITY': 5, 'STOPPED_OTHER': 5, 'STOPPED_SAFETY': 1, 'STOPPED_EFFICACY': 1}. Not in the record: none.
 

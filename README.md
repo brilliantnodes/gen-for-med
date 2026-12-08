@@ -9,8 +9,8 @@ anyone. No money, no token, no trading. Code: MIT (`LICENSE`). Data: CC BY 4.0 (
 
 **Built by Brilliant Nodes on GenLayer.**
 
-Website: `docs/` (static; to be served by GitHub Pages at https://brilliantnodes.github.io/gen-for-med/ once Pages is
-switched on). The record: one contract on GenLayer Studio, `0xEa6ACaB6d5d60d9629e4124fD1De3363809e3F2E` (`docs/data/contract.json`).
+Website: https://brilliantnodes.github.io/gen-for-med/ (served from `docs/`). The record: one contract on GenLayer
+Studio, `0xEa6ACaB6d5d60d9629e4124fD1De3363809e3F2E` (`docs/data/contract.json`).
 
 ## The problem, in plain words
 
@@ -32,8 +32,10 @@ to.
 
 ## How often does it agree with an independent check?
 
-On a **held-out set** of 60 hard trials that were never used to tune the rules (labels published before the final
-contract read them):
+On a **held-out set** of 60 hard trials whose labels no one writing a rule ever saw (labels published before the final
+contract read them). They are not untouched: all 1,000 trials, these included, were read by earlier development
+versions, and the v2.2 matching fixes came from counting why those runs gave no answer (10 of these 60 were in that
+re-run). On those 10 the validators scored 5/10, against 31/45 on the rest.
 
 | 60 held-out trials | Gen for Med validators | simple rule: first main result p < 0.05 |
 |---|---|---|
@@ -46,6 +48,9 @@ contract read them):
 | trials that did not meet it: wrongly called met | 0/39 = 0% (0-9) | 7/39 = 18% (9-33) |
 | trials that did not meet it: no answer | 12/39 = 31% (19-46) | 17/39 = 44% (29-59) |
 | trials that missed their goal called met (of those answered: 27 / 22) | 0/34 = 0% (0-10) | 7/34 = 21% (10-37) |
+
+Trials stopped for a reason unrelated to the drug count as "not met" in this table (5 held-out trials, all left
+undecided by the validators). Leaving them out would give 36/50 vs 21/50. In the met-rates below they are left out.
 
 On the 60 **development** trials that the rules were tuned on (so this flatters the validators): validators
 31/50, simple rule 18/50 (met vs not met, end to end). Run to run, 49 of 60 development verdicts were identical between v2.2 and v2.3 (the AI models asked afresh).
@@ -61,29 +66,43 @@ Why "met vs not met": the simple rule can only answer met or not met, so an exac
 
 ## How often trials met their main goal (all 1,000; `docs/rates.html`)
 
-- 284 of 611 trials with a verdict met their main goal (46%, 95% range 43%-50%); 351 of 1000 stayed undecided. If every undecided trial had not met / had met, the rate would be 30% / 66%.
-- Uneven "no answer": on the held-out check the validators gave no answer for 7 of 16 trials that met their goal and 7 of 34 that missed it. Corrected for that one effect, the estimate is 55% (rough; small counts).
-- Del Paggio et al. 2021 found 173 of 298 (58%) in phase 3 drug trials in breast, bowel and non-small cell lung cancer published in seven major journals. Our closest matched group (phase 3, the same three cancers, anticancer efficacy goals, no supportive-care, biosimilar or non-inferiority trials): 60 of 136 (44%; 26 undecided; bounds 37%-53%). Advanced-cancer trials with "time before the cancer grew" as the main goal: 29 of 44 (Del Paggio 84 of 115, 73%); with "how long patients lived": 14 of 36 (Del Paggio 28 of 66, 42%). Del Paggio's two figures are for palliative superiority trials only. Differences remain (publication years and journals, registry-only trials, keyword filters), so read this as a rough check, not a replication.
+- 284 of 611 trials met their main goal (46%, 95% range 43%-50%). "611" counts trials with a met / not-met verdict; 649 trials have a verdict of some kind, and the other 38 were stopped for a reason unrelated to the drug, which says nothing either way. 351 of 1000 stayed undecided. If every undecided trial had not met / had met, the rate would be 30% / 66%.
+- Uneven "no answer": on the held-out check the validators gave no answer for 7 of 16 trials that met their goal and 7 of 34 that missed it. Corrected for that one effect, the estimate is about 55% (rough range 44%-69%; it rests on 16 and 34 held-out trials). The range comes from 200,000 draws of the three proportions from their Jeffreys posteriors (`tools/dashboard.py`, `adjusted_range`).
+- Del Paggio et al. 2021 found 173 of 298 (58%) in phase 3 drug trials in breast, bowel and non-small cell lung cancer published in seven major journals; that includes "not worse than" trials. Their superiority trials alone: 153 of 272 (56%), the fairer figure for our group, which leaves "not worse than" trials out. Our closest matched group (phase 3, the same three cancers, anticancer efficacy goals, no supportive-care, biosimilar or non-inferiority trials): 60 of 136 (44%; 26 undecided; bounds 37%-53%). Advanced-cancer trials with "time before the cancer grew" as the main goal: 29 of 44 (Del Paggio 84 of 115, 73%); with "how long patients lived": 14 of 36 (Del Paggio 28 of 66, 42%). Del Paggio's two figures are for palliative superiority trials only. The "no answer" correction is not applied to these groups: they have far fewer undecided trials (8%-15%) than the held-out check implies (at least 21%), so it would not be valid. Differences remain (publication years and journals, registry-only trials, keyword filters, and 8 trials of drugs first made for other uses, such as aspirin and metformin, 7 of which did not meet their goal), so read this as a rough check, not a replication.
 - Rates by disease (cancer types and ALS), phase, main goal, tumour-marker selection, kind of drug, who ran the trial and design are on the dashboard with 95% ranges, the undecided count per group and how far it could move each rate.
 
 **Linked to, not caused by.** None of this says whether a treatment helps anyone.
 
 ## Sealed forecast board
 
-5 ongoing cancer trials with no published or presented main result, each with a plain base-rate probability sealed on the same record before the trial is judged in it, and scored by the contract later. The fixed rule left only 5 of 20 candidates; we did not loosen it. Board v1 (18 trials) was withdrawn because three of its trials had published results years earlier. No skill is claimed.
+5 ongoing cancer trials with no published or presented main result (last checked 7 Dec 2026), each with a plain base-rate probability sealed on the same record before the trial is judged in it (sealed 8 Dec 2026, 16:10 Dubai time, UTC+4), and scored by the contract later. The fixed rule left only 5 of 20 candidates; we did not loosen it. The base rates pool cancer phase 3 and phase 2/3 trials, company and academic; all 5 board trials are academic, and in this record trials not run by a company met their goal less often (2 of 40 for "how long patients lived", where the board uses 31%). Board v1 (18 trials) was withdrawn because three of its trials had published results years earlier. No skill is claimed.
 
 ## Why GenLayer
 
 The judgement "did this trial meet all its prespecified main goals" already decides real things: prediction markets on
 trials resolve on exactly that rule, applied by one commercial firm. Gen for Med makes the same kind of judgement
 public and checkable: several validators with different models must agree; each verdict carries its evidence in place;
-anyone can add a trial without asking us; a recorded trial can be reopened only with new evidence, and every ruling
-stays in the history; a failed AI call writes nothing. In the final run, 281 of 296 transactions reached agreement and 13 did not (sent again); in 119 of the agreed ones at least one validator disagreed.
+anyone can add a trial without asking us; every ruling stays in the public history; a failed AI call writes nothing. A
+reopen needs a page not used before that names the trial, or a newer registry record. In v2.3, the record's contract,
+this is a weak check: today any new link that names the trial counts as new evidence, so a decided verdict could be
+asked again from new accounts. Reopen has also never been run on the live record, and it reads the stored record twice
+in one call, a known Studio risk; v2.4 fixes both (see "Contract versions" below). In the final run, 281 of 296
+transactions reached agreement and 13 did not (sent again); in 119 of the agreed ones at least one validator disagreed.
+131 trial readings got no answer from the leader's AI (nothing written) and were sent again; 5 trials were sent 5 times.
 
 The honest limit: a single off-chain script calling several AIs could produce similar labels. What it cannot give is
 permissionless additions, public challenges and a record that no operator controls. The record is on GenLayer Studio,
 a test network that can be reset (no funded Bradbury testnet key was available). The accuracy study itself is
 off-chain science, published with the data.
+
+## Contract versions
+
+- **v2.3** (`contracts/gen_for_med.py`; its hash is in `docs/data/contract.json`): the one record of 1,000 trials plus
+  PHOENIX, and the forecast board. A deployed contract cannot be changed, so the record stays on v2.3.
+- **v2.4** (in preparation, for a separate demo contract): reads each stored record once per call; ignores anything after
+  `?` or `#` in a reopen link; lets a new reading replace a different verdict only when it rests on the new page or on
+  changed registry text; refuses quotes that are only a goal's registered definition; refuses a superiority "met" whose
+  95% range includes "no difference"; caps forecasts per account.
 
 ## How it works (short)
 
@@ -96,7 +115,7 @@ off-chain science, published with the data.
    read with their own AI and require the same verdict and design.
 4. Views give each trial with its full history, and whole-number counts per group for the rates.
 
-**The run, honestly.** All 1,000 frozen trials were judged on the one contract between 07 Dec 2026 10:14 and 08 Dec 2026 15:56 Dubai time (296 submit transactions from the runner; PHOENIX was added separately by a fresh account, and the 5 forecast seals are on the same contract). Studio executes one contract's transactions strictly one after another (2-7 minutes each, longer when the leader rotates after a disagreement), so the run took about 30 hours, including about 7 hours when a workspace restart stopped the runner and the contract sat idle. In-flight transactions were waited for after each restart, not resent; two transactions were resent by a runner bug before it was fixed, and the contract refused both ("already recorded", nothing written). Details in `PROGRESS.md`.
+**The run, honestly.** All 1,000 frozen trials were judged on the one contract between 07 Dec 2026 10:14 and 08 Dec 2026 15:56 Dubai time (296 submit transactions from the runner; PHOENIX was added separately by a fresh account, transaction `0xdab7307889ddc0aee2b87d86dfb4374a4f24281d7546e00074f091b62703d549` on 8 Dec 2026 at 16:04 Dubai time, sender `0x5842ef97e306099fc329fc1d2e4afa82caf82313`, record entry 1000 (an earlier try on 7 Dec got no AI answer and wrote nothing; `examples/phoenix-submit.json`); the 5 forecast seals are on the same contract). Studio executes one contract's transactions strictly one after another (2-7 minutes each, longer when the leader rotates after a disagreement), so the run took about 30 hours, including about 7 hours when a workspace restart stopped the runner and the contract sat idle. In-flight transactions were waited for after each restart, not resent; two transactions were resent by a runner bug before it was fixed, and the contract refused both ("already recorded", nothing written). Details in `PROGRESS.md`.
 
 Details: `DESIGN.md`. Rules for verdicts: `docs/rulebook.md`, `docs/rulebook-v2.md`. Audit and fixes: `PROGRESS.md`.
 
@@ -143,7 +162,11 @@ Settlement Calendar (Brilliant Nodes) supplied the repository layout, test harne
   more often than trials that missed it, which pushes the plain met-rate down (`docs/rates.html` shows bounds and a
   corrected estimate).
 - Of 284 "met" verdicts, 72 rest on a registry p-value alone; the card shows the whole posted analysis next to it, and a registry hazard ratio above 1 with no stated direction cannot support "met" (2 such trials were left undecided).
-- A true quote can sit beside a wrong verdict; the code checks narrow this and the reference sets measure it.
+- A true quote can sit beside a wrong verdict; the code checks narrow this and the reference sets measure it. Two known
+  cases in the record: NCT02420821 (MIXED) rests on the registered outcome definition, not a result, and NCT02252042
+  (superiority MET) rests on a hazard ratio whose 95% range includes "no difference" (0.82, 0.67 to 1.01). v2.4 refuses
+  both kinds; the record's contract (v2.3) cannot be changed.
+- Reopen (asking again with new evidence) is tested in direct mode only; it has never been run on the live record.
 - AI models remember famous trials; the quote must still be on the fetched page. Forecasts are never tested on the past.
 - Rates come from a sample of trials that told the registry something; that bias is reported.
 

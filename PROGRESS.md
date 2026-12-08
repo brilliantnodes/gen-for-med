@@ -89,11 +89,13 @@ findings. What was done about each one, in the order of the audit:
   old runner counted any FINALIZED status (three batches without agreement had slipped through). Contract v2.3 never
   writes a failed AI call: the trial is NO_ANSWER and can be sent again.
 - **C2, forecast board.** Board v1 is withdrawn (ATLAS, ALTERNATE and PCS IV had published results years ago). Board
-  v2: 5 trials (from 20 candidates checked on 7 Dec; 15 excluded by a fixed rule, each with its reason), sealed on the canonical contract on 8 Dec at 16:10 Dubai with base rates from the final record. Early submission can no longer block scoring (unfinished trials are not written; reopen with new
-  evidence works for anyone).
+  v2: 5 trials (from 20 candidates checked on 7 Dec; 15 excluded by a fixed rule, each with its reason), sealed on the canonical contract on 8 Dec at 16:10 Dubai with base rates from the final record. Early submission can no longer block scoring (unfinished trials are not written, so
+  anyone can submit a finished trial later).
 - **H1, development vs held-out.** A held-out set of 60 (same strata, new hash) was drawn at 10:00, labelled by two
   blind AI agents and an AI adjudicator (all claude-opus-5-5), committed and pushed at 10:28:49 (55756a5) before the
   final contract read any of them. "Hand-checked" wording was replaced everywhere with an accurate description.
+  (Audit 2: the held-out labels were never seen by anyone writing a rule, but 10 of the 60 trials were in the v2.2
+  re-run whose "no answer" reasons drove the v2.2 matcher fixes; validators 5/10 on those, 31/45 on the rest.)
 - **H2, the "..." quotes and aliases.** One sentence, at most 80 characters skipped, no negation in the gap; OS alias
   needs "death from any cause" and never counts with progression words; quote context at most two sentences. The
   auditor's probes A1-A3 are now tests that must fail to reproduce; mutations M1, M10, M13 are killed.
@@ -103,8 +105,10 @@ findings. What was done about each one, in the order of the audit:
   comparison uses a matched subset and labels its PFS/OS figures as palliative superiority trials.
 - **H7, bare numbers.** Every verdict stores its quote in place (the whole posted analysis or the paper sentence);
   a registry hazard ratio above 1 with no stated direction can no longer support MET (Q_DIRECTION). Of 284 MET verdicts, 72 rest on a registry p-value alone (the card shows the whole analysis); 2 trials were left undecided by the direction check.
-- **H8, reopen.** New evidence required; 2 reopens per account; UNCLEAR never replaces a decided verdict.
-- **H9, live.** `docs/` is ready for GitHub Pages (`.nojekyll`, favicon, relative links); the owner switches Pages on.
+- **H8, reopen.** A page not used before that names the trial, or a newer registry record; 2 reopens per account;
+  UNCLEAR never replaces a decided verdict. (Audit 2: in v2.3 this is a weak check, since any new link that names the
+  trial counts, and reopen has never been run on the live record; v2.4 tightens it.)
+- **H9, live.** The site is live on GitHub Pages: https://brilliantnodes.github.io/gen-for-med/ (served from `docs/`).
   Bradbury: no funded key, so the record stays on Studio (said on every page).
 - **Mediums and lows.** Vote table published and consensus wording corrected (M1); stale text fixed (M2); "AI labels,
   not clinicians" everywhere (M3); "What works" renamed (M4); plain words with codes in small print (M5); dashboard
@@ -125,7 +129,7 @@ batch with a held-out trial was sent after the held-out labels were pushed (firs
 Final numbers (from the one contract, read back 8 Dec):
 - 1,000 trials: MET 281, NOT_MET 259, MIXED 31, STOPPED_EFFICACY 3, STOPPED_FUTILITY 29, STOPPED_SAFETY 8,
   STOPPED_OTHER 38, UNCLEAR 328, NO_EVIDENCE 23. Met-rate 284/611 = 46% (43-50); 351 undecided; bounds 30%-66%;
-  abstention-adjusted estimate 55%.
+  abstention-adjusted estimate about 55% (rough range 44%-69%).
 - Held-out (55 decided reference labels): validators 36/55 = 66% (52-77) vs simple rule 21/55 = 38% (26-51), met vs not
   met end to end. Validators called 0/39 not-met trials met and 0/16 met trials not met; no answer on 7/16 met vs 12/39
   not-met. Simple rule called 7/39 not-met trials met.
@@ -133,6 +137,33 @@ Final numbers (from the one contract, read back 8 Dec):
 - Consensus: 281 of 296 submit transactions agreed (13 without agreement, 2 refused duplicates); 119 of the 281 had at
   least one dissenting validator.
 - Tests: 314 pass; mutation testing 33/33 killed.
+
+## Tuesday 8 Dec: second independent audit (b0d6901, 22:07 Dubai)
+
+Verdict READY AFTER FIXES: every headline number reproduced from the raw files, on-chain state matches the site, the
+held-out labels were frozen before the final contract read them, 314 tests and 33/33 mutations. What was fixed:
+
+- The "adjusted for uneven no answer" column was removed from the Del Paggio table: the correction assumes at least
+  about 21% of a group is undecided and the matched groups have 8%-15%, so it pushed our numbers towards the
+  benchmark by construction. Del Paggio's superiority-only figure (153 of 272, 56%; checked on PMC7995135) is now the
+  comparator for our group, and the 8 repurposed-drug trials in our group are named as a remaining difference.
+- Reopen is described honestly: in v2.3 any new link that names the trial counts as new evidence; reopen has never
+  been run on the live record, and it reads the stored record twice in one call (a known Studio risk).
+- The forecast board shows when it was sealed: 8 Dec 2026, 16:10 Dubai time (5 seal transactions created 12:10:30 to
+  12:10:57 UTC, read back from Studio; `sealed_at` 29945530 = 12:10 UTC). Base rates are labelled phase 3 including
+  phase 2/3, and the page says trials not run by a company met their goal less often (2 of 40 for overall survival vs
+  the board's 31%).
+- Held-out disclosure (above, under H1); a range for the 55% estimate (44%-69%, Jeffreys posterior draws).
+- PHOENIX: added by a separate, fresh account that the team made. Transaction
+  `0xdab7307889ddc0aee2b87d86dfb4374a4f24281d7546e00074f091b62703d549`, 8 Dec 16:04 Dubai, sender
+  `0x5842ef97e306099fc329fc1d2e4afa82caf82313`, record entry 1000; an earlier send on 7 Dec 13:34 Dubai
+  (`0x63f0dff7074841d46d7bb9d713ae41349d2154356e3fe996c2069d3e917e891a`) got no AI answer and wrote nothing
+  (`examples/phoenix-submit.json`).
+- Retries disclosed: 131 trial readings got no answer from the leader's AI (nothing written) and were sent again
+  (75 retry batches; 28 agreed transactions wrote nothing); 5 trials were sent 5 times.
+- Small fixes: stale Pages text, "record entry 1000 of 1", 649 vs 611 defined, a plain definition instead of a shell
+  command on the rates page, interval label in `unclear.json`, a footnote on how "stopped for another reason" is
+  counted, plain words in the forecast exclusion table, DESIGN.md benchmark scope and CTO line.
 
 ## Estimate for the 1,000 (100 batches of 10, written before the run)
 
@@ -144,7 +175,8 @@ Final numbers (from the one contract, read back 8 Dec):
 
 ## Next
 
-1. Switch on GitHub Pages on `docs/` (project owner), then put the site address in the README and the portal.
-2. A clinician spot-check of 20 reference labels.
+1. A person (not necessarily a clinician) checks the 36 held-out verdicts the validators answered
+   (`eval/heldout/HUMAN-CHECK-HOWTO.md`), then a clinician spot-check of 20 reference labels.
+2. Put the site address in the portal.
 3. Bradbury: deploy the same contract there if a funded testnet key becomes available.
 4. Medium article, X post, video and thumbnail.

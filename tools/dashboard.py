@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """"How often trials met their goal": met-rates from the ONE canonical contract, by group, with Wilson 95% intervals,
 the undecided share per group, bounds for what the undecided trials could change, an estimate corrected for uneven
-abstention, and a matched comparison with Del Paggio et al. 2021.
+abstention (overall only, with a simulated 95% range), and a matched comparison with Del Paggio et al. 2021.
 
     python3 tools/dashboard.py   # reads docs/data/verdicts.json (read back from the contract) and docs/data/accuracy.json
 
@@ -12,6 +12,7 @@ so `tally` on the contract gives the same counts. Linked to, not caused by. Not 
 """
 import json
 import math
+import random
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -27,8 +28,14 @@ DEL_PAGGIO = {
     "scope": "298 phase 3 randomized trials of systemic anticancer therapy in breast, colorectal and non-small cell lung cancer, "
              "published 2010-2020 in 7 major journals",
     "met_all": [173, 298],
+    # audit 2 (finding 9): our matched group leaves out non-inferiority trials, so the fairer comparator for our "all"
+    # row is Del Paggio's superiority trials alone: "153 of 272 (56%) superiority trials had a statistically significant
+    # difference in favor of the experimental arm" (Results; checked on PMC7995135, 8 Dec 2026)
+    "met_superiority_only": [153, 272],
     "palliative_superiority_pfs_primary": [84, 115], "palliative_superiority_os_primary": [28, 66],
     "note": "The PFS and OS figures are for palliative (advanced-disease) superiority trials only, not for all 298."}
+PLAIN_DEFINITION = ("Met = met its main goal, or stopped early because of clear benefit. Each rate counts only trials with a verdict: "
+                    "undecided trials and trials stopped for reasons unrelated to the drug are left out.")
 
 
 def wilson(k, n, z=1.959963984540054):
@@ -117,10 +124,30 @@ def adjusted(met, decided, a_m, a_n):
     return round(pd * (1 - a_n) / (pd * (1 - a_n) + (1 - pd) * (1 - a_m)), 4)
 
 
+def adjusted_range(met, decided, m_k, m_n, n_k, n_n, draws=200000, seed=20261208):
+    """A 95% range for the adjusted estimate (audit 2, finding 6). Each of the three proportions (met-rate among trials
+    with a verdict; "no answer" among held-out trials that met; "no answer" among held-out trials that missed) is drawn
+    from its Jeffreys posterior, Beta(k + 1/2, n - k + 1/2); the 2.5th and 97.5th percentiles of the adjusted rate over
+    200,000 draws (fixed seed) are the range. A binomial bootstrap gives almost the same range."""
+    if not decided or not m_n or not n_n or not COMPLETE[0]:
+        return None
+    rnd = random.Random(seed)
+    xs = []
+    for _ in range(draws):
+        pd = rnd.betavariate(met + .5, decided - met + .5)
+        am = rnd.betavariate(m_k + .5, m_n - m_k + .5)
+        an = rnd.betavariate(n_k + .5, n_n - n_k + .5)
+        xs.append(pd * (1 - an) / (pd * (1 - an) + (1 - pd) * (1 - am)))
+    xs.sort()
+    return [round(xs[int(.025 * (draws - 1))], 4), round(xs[int(.975 * (draws - 1))], 4)]
+
+
 NSCLC_ONLY = re.compile(r"small cell|sclc|mesothelioma|thymic|thymoma", re.I)
 NOT_SCLC = re.compile(r"non[- ]small|nsclc", re.I)
 ADVANCED = re.compile(r"metasta|advanced|stage iv|recurrent|unresectable|refractory|relapsed|second[- ]line|first[- ]line", re.I)
 EARLY = re.compile(r"adjuvant|neoadjuvant|early[- ]stage|operable|resected|resectable|curative|stage i(i|ii)?\b(?!v)", re.I)
+REPURPOSED = re.compile(r"aspirin|metformin|celecoxib|ketorolac|bisphosphonate|zoledron|clodron|ibandron|denosumab|statin\b|simvastatin|"
+                        r"atorvastatin|vitamin d|propranolol|melatonin", re.I)
 SUPPORTIVE = re.compile(r"neutropeni|nausea|vomit|mucositis|pain|fatigue|cachexia|anorexia|anaemia|anemia|infection|thrombo|cardiotox|"
                         r"biosimilar|pharmacokinetic|bioequival|skin toxicity|hand-foot|alopecia|analges", re.I)
 
@@ -149,7 +176,7 @@ def main():
     sel = {r["nct"]: r for r in json.loads((ROOT / "docs" / "data" / "selection.json").read_text())["rows"]}
     vj = json.loads((ROOT / "docs" / "data" / "verdicts.json").read_text())
     ver = {r["nct"]: r for r in vj["rows"] if r["nct"] in sel}  # the frozen 1,000 (held-out trials are part of it)
-    out = {"definition": __doc__.split("\n\n")[1], "contract": vj.get("contract"), "version": vj.get("version"), "min_n": MIN_N,
+    out = {"definition": PLAIN_DEFINITION, "definition_technical": __doc__.split("\n\n")[2].strip(), "contract": vj.get("contract"), "version": vj.get("version"), "min_n": MIN_N,
            "judged": len(ver), "dimensions": []}
     for key, title, fn, note in DIMS:
         g = defaultdict(list)
@@ -171,7 +198,8 @@ def main():
     a_n = h["missed_no_answer"][0] / h["missed_no_answer"][1] if h["missed_no_answer"][1] else 0
     ov["abstention"] = ab
     ov["adjusted_for_uneven_abstention"] = {"rate": adjusted(ov["met"], ov["decided"], a_m, a_n), "a_met": round(a_m, 3), "a_missed": round(a_n, 3),
-                                            "how": adjusted.__doc__.strip()}
+                                            "range95": adjusted_range(ov["met"], ov["decided"], *h["met_no_answer"], *h["missed_no_answer"]),
+                                            "how": adjusted.__doc__.strip(), "range_how": " ".join(adjusted_range.__doc__.split())}
     out["overall"] = ov
     sub = del_paggio_subset(ver, sel)
     allv = [v for v, _ in sub]
@@ -183,16 +211,28 @@ def main():
                           "which favours trials that reported, and reported well.",
                           "Ours include trials that only posted registry results and were never published.",
                           "Our filters are keyword rules over registry text; some trials will be misfiled."]}
-    for k in ("all", "palliative_pfs_primary", "palliative_os_primary"):
-        x = dp[k]
-        x["adjusted_for_uneven_abstention"] = adjusted(x["met"], x["decided"], a_m, a_n)
+    rep = [v for v in allv if REPURPOSED.search(" ".join([v["title"], v["primary_outcomes"]]))]
+    rep_missed = sum(lab(v) in MISSED for v in rep)
+    if rep:
+        dp["differences"].append(f"Our group includes {len(rep)} trials of drugs first made for other uses (such as aspirin, metformin, celecoxib, "
+                                 f"ketorolac and bone drugs; {rep_missed} did not meet their goal); Del Paggio's experimental drugs were almost all "
+                                 "chemotherapy, targeted, hormone or immune drugs.")
+    dp["repurposed_drug_trials"] = sorted(v["nct"] for v in rep)
+    # audit 2 (finding 1): the "no answer" correction is NOT applied to these groups. It assumes at least
+    # a_missed (about 21%) of trials are undecided, and these groups have far fewer undecided trials.
+    shares = [dp[k]["undecided_share"][0] for k in ("all", "palliative_pfs_primary", "palliative_os_primary")]
+    dp["no_correction_note"] = (f"The correction for uneven \"no answer\" is not applied to these groups: they have far fewer undecided trials "
+                                f"({round(100 * min(shares))}%-{round(100 * max(shares))}%) than the held-out check implies "
+                                f"(at least {round(100 * a_n)}%), so it would not be valid here.")
     out["del_paggio"] = DEL_PAGGIO
     out["ours_matched_to_del_paggio"] = dp
     (ROOT / "docs" / "data" / "dashboard.json").write_text(json.dumps(out, indent=1))
     print(json.dumps({"overall": {k: ov[k] for k in ("met", "decided", "undecided", "judged", "rate", "bounds_if_undecided_counted")},
                       "adjusted": ov["adjusted_for_uneven_abstention"]["rate"], "abstention": ab,
-                      "del_paggio": {k: (dp[k]["met"], dp[k]["decided"], dp[k]["undecided"], dp[k]["bounds_if_undecided_counted"], dp[k]["adjusted_for_uneven_abstention"])
-                                     for k in ("all", "palliative_pfs_primary", "palliative_os_primary")}}, indent=1))
+                      "adjusted_range95": ov["adjusted_for_uneven_abstention"]["range95"],
+                      "del_paggio": {k: (dp[k]["met"], dp[k]["decided"], dp[k]["undecided"], dp[k]["bounds_if_undecided_counted"], dp[k]["undecided_share"][0])
+                                     for k in ("all", "palliative_pfs_primary", "palliative_os_primary")},
+                      "repurposed": dp["repurposed_drug_trials"], "note": dp["no_correction_note"]}, indent=1))
 
 
 if __name__ == "__main__":

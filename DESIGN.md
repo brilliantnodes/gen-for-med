@@ -9,7 +9,7 @@ advice. Test GEN only; no money, no token, no trading.
 submit("NCT02429427,NCT01806259,...")      ->  per trial: state, verdict, design, quote, segment, ruling number
 get_trial("NCT02429427")                   ->  registry facts (code) + every ruling with its quote and evidence hash
 tally("endpoint_type")                     ->  {"PFS": {"MET": 61, "NOT_MET": 40, ...}, "OS": {...}}
-reopen("NCT01404260", "https://pubmed.ncbi.nlm.nih.gov/.../")   ->  only with new evidence; the old ruling stays in history
+reopen("NCT01404260", "https://pubmed.ncbi.nlm.nih.gov/.../")   ->  a new link naming the trial (weak in v2.3); the old ruling stays in history
 recorded("NCT02429427,NCT05021536")        ->  which of these the record holds (never raises)
 seal_forecast("NCT0XXXXXXX", 5800, "Del Paggio PFS base rate ...")   ->  sealed now, scored by code later
 ```
@@ -50,7 +50,11 @@ Writes:
   registry `last_update` newer than the current ruling's. Otherwise the transaction is refused and nothing is
   written. At most 2 reopens per account per trial, at most once a day per account (a per-trial limit let one account
   use it up). A new decided verdict becomes current; a new UNCLEAR or NO_EVIDENCE is kept in the history but never
-  replaces a decided verdict.
+  replaces a decided verdict. **Audit 2 limits of v2.3:** "not used before" compares the exact link text, so
+  `...?v=0` and `...?v=1` count as two new pages, and the new verdict need not rest on the new page; with fresh
+  accounts a decided verdict can be asked again (probe P1). `reopen` parses the stored record at the start and again
+  inside `_store`, which Studio is known to garble for long strings; reopen has never run on the canonical record.
+  v2.4 (in preparation, for a separate demo contract) fixes both; the record stays on v2.3.
 - `seal_forecast(nct, prob_bp, formula)`: deterministic. A probability (basis points) that the trial will be MET, with
   the formula in words, only before the trial is ruled; one per account per trial.
 
@@ -192,16 +196,19 @@ on hard cases**, on a held-out set.
 - Held-out set (60, audit H1): the same strata, a new hash salt, excluding the development set, the live tests and
   the coverage pilot (`tools/heldout.py`); labelled by two blind AI agents and an AI adjudicator (all claude-opus-5-5,
   instructions in `eval/heldout/LABELLER-INSTRUCTIONS.md`), committed and pushed before the final contract read any
-  of the 60. No rule was written from it. Honest limit: all 1,000 trials, these included, had been read by validators
-  in the v2.1/v2.2 development runs, and the v2.2 matcher fixes came from counting reason codes over those runs.
+  of the 60. No one writing a rule saw a held-out label. Honest limit: all 1,000 trials, these included, had been read by validators
+  in the v2.1/v2.2 development runs, and the v2.2 matcher fixes came from counting reason codes over those runs (10 of
+  the 60 were in the v2.2 re-run; validators 5/10 on those, 31/45 on the rest).
 - Report (`tools/accuracy.py`): the headline is met vs not met end to end (abstaining counts wrong) on the trials whose
   reference label is decided, because the plain rule can only answer met or not met; both error types (reference-MET
   trials called not met or left undecided; reference not-met trials called met); abstention by reference label;
   exact 8-class scores as secondary; run-to-run stability on the development set; validator dissent from the vote
   table (`docs/data/votes.json`).
-- Benchmarks: Del Paggio et al. 2021 (298 phase 3 RCTs in breast, colorectal and lung cancer; 58% met; PFS-primary
-  73% vs OS-primary 42%) for rates; CTO labels (MIT licence) for agreement only, never as truth. TOP/HINT labels are not
-  used (non-commercial licence). FDA approval notices: offline sensitivity check only (they contain positives only).
+- Benchmarks: Del Paggio et al. 2021 (298 phase 3 RCTs in breast, colorectal and lung cancer; 58% met, superiority
+  trials alone 153 of 272 = 56%; among palliative superiority trials, PFS-primary 84/115 = 73% vs OS-primary 28/66 =
+  42%) for rates, against a matched subset (`tools/dashboard.py`); the "no answer" correction is not applied to the
+  matched groups (too few undecided trials for it to be valid). CTO labels: not used (no comparison was run). TOP/HINT
+  labels are not used (non-commercial licence). FDA approval notices: offline sensitivity check only (they contain positives only).
 - Already visible in the frozen selection: the plain rule gives **no answer for 477 of 1,000 trials (48%)**.
 
 ## 9. Outputs

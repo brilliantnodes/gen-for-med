@@ -51,7 +51,7 @@ const GFM = {
       q = `<blockquote><span class="meta">${pre}</span><br>&ldquo;${GFM.esc(v.quote)}&rdquo;<br><span class="meta">From ${GFM.source(v)}</span>${ctx}</blockquote>`;
     }
     const why = v && v.why ? `<div class="meta">AI's one-line reason: ${GFM.esc(v.why)}</div>` : "";
-    const fine = v ? `<div class="fine">Why no verdict: ${v.code ? GFM.esc(GFM.why[v.code] || v.code) + ` <span class="mono">(${GFM.esc(v.code)}${v.model_verdict && v.model_verdict !== "UNCLEAR" ? "; the AI first said " + GFM.esc(v.model_verdict) : ""})</span>` : "-"} · record entry ${GFM.esc(v.ruling)} of ${GFM.esc(v.rulings)} for this trial · <span class="mono">${GFM.esc(lab)}</span></div>` : "";
+    const fine = v ? `<div class="fine">Why no verdict: ${v.code ? GFM.esc(GFM.why[v.code] || v.code) + ` <span class="mono">(${GFM.esc(v.code)}${v.model_verdict && v.model_verdict !== "UNCLEAR" ? "; the AI first said " + GFM.esc(v.model_verdict) : ""})</span>` : "-"} · record entry ${GFM.esc(v.ruling)} · ${GFM.esc(v.rulings)} ruling(s) for this trial · <span class="mono">${GFM.esc(lab)}</span></div>` : "";
     const fineDecided = v && decided ? `<div class="fine">Record entry ${GFM.esc(v.ruling)} · ${GFM.esc(v.rulings)} ruling(s) for this trial · <span class="mono">${GFM.esc(lab)} · ${GFM.esc(v.design)}</span></div>` : "";
     const ep = (v && v.endpoint_type) || s.endpoint_type, ph = ((v && v.phase) || s.phase || "").replace(/PHASE/g, "Phase ").replace("/", " / ");
     const facts = [ph, ep ? "main goal: " + (GFM.endpoint[ep] || ep.toLowerCase()) : "", (v && v.sponsor_class) || s.sponsor_class ? "run by " + (GFM.sponsor[(v && v.sponsor_class) || s.sponsor_class] || "other") : ""].filter(Boolean).join(" · ");

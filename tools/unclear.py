@@ -42,7 +42,7 @@ def evidence_kind(r) -> str:
         if re.match(r"^p-value", q):
             return "a registry p-value alone (the stored context shows the whole analysis)"
         if "% ci" in q:
-            return "a registry estimate with its 95% range"
+            return "a registry estimate with its confidence range"
         if re.search(r"ratio|difference|odds|risk", q):
             return "a registry estimate without its range"
         return "other registry result text"

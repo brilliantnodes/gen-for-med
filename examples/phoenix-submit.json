@@ -1,0 +1,11 @@
+{
+ "what": "PHOENIX (NCT05021536, AMX0035 phase 3 in ALS) added to the canonical record by a separate, fresh Studio account (made by the project team). Both sends are on the canonical contract; read back from Studio on 8 Dec 2026 (eth_getTransactionByHash).",
+ "contract": "0xEa6ACaB6d5d60d9629e4124fD1De3363809e3F2E",
+ "sender": "0x5842ef97e306099fc329fc1d2e4afa82caf82313",
+ "sends": [
+  {"tx": "0x63f0dff7074841d46d7bb9d713ae41349d2154356e3fe996c2069d3e917e891a", "created_utc": "2026-12-07 09:34:21", "created_dubai": "07 Dec 2026 13:34",
+   "status": "FINALIZED", "consensus": "MAJORITY_AGREE", "result": "NO_ANSWER: the leader's AI gave no answer; nothing was written (recorded: false)"},
+  {"tx": "0xdab7307889ddc0aee2b87d86dfb4374a4f24281d7546e00074f091b62703d549", "created_utc": "2026-12-08 12:04:18", "created_dubai": "08 Dec 2026 16:04",
+   "status": "FINALIZED", "consensus": "MAJORITY_AGREE", "result": "recorded as record entry (ruling) 1000: UNCLEAR (M_UNCLEAR), quote 'Overall status: UNKNOWN; results posted: no' (R.status)"}
+ ]
+}

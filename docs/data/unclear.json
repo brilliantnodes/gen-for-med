@@ -34,14 +34,14 @@
   "Q_CRITERION": 1
  },
  "met_rests_on": {
-  "a registry estimate with its 95% range": 139,
+  "a registry estimate with its confidence range": 139,
   "a registry p-value alone (the stored context shows the whole analysis)": 72,
   "a sentence from the results paper": 70,
   "other registry result text": 3
  },
  "met_total": 284,
  "decided_rests_on": {
-  "a registry estimate with its 95% range": 238,
+  "a registry estimate with its confidence range": 238,
   "a sentence from the results paper": 177,
   "a registry p-value alone (the stored context shows the whole analysis)": 172,
   "the registry's reason for stopping": 55,

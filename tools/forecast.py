@@ -4,6 +4,7 @@ presented main result, sealed on the ONE canonical record before the trial is ju
 
     /home/claude/live-venv/bin/python tools/forecast.py build   # data/forecast/board-v2.json from candidates-v2.json + the record
     /home/claude/live-venv/bin/python tools/forecast.py seal    # seal_forecast for each trial on the canonical contract
+    python3 tools/forecast.py notes                             # add the company / non-company split (changes nothing sealed)
 
 Candidates (data/forecast/candidates-v2.json) were pulled from ClinicalTrials.gov on 7 Dec 2026 by an AI agent with a
 browser (query in the file's notes: active, not recruiting; randomized phase 3 treatment trials; enrolment finished,
@@ -146,5 +147,33 @@ def seal():
     (ROOT / "docs" / "data" / "forecast.json").write_text(json.dumps(out, indent=1))
 
 
+def notes():
+    """Audit 2 (finding 14): the base rates pool company and non-company trials, but all board trials are academic.
+    Adds `academic_note` (met / with a verdict among trials NOT run by a company, same pool and groups as the base
+    rates: cancer phase 3 and phase 2/3 trials) to the board files. Nothing sealed is changed."""
+    sel = {json.loads(x)["nct"]: json.loads(x) for x in (ROOT / "data" / "selection" / "selection-v1.jsonl").read_text().splitlines() if x.strip()}
+    vj = json.loads((ROOT / "docs" / "data" / "verdicts.json").read_text())
+    nc = {}
+    for v in vj["rows"]:
+        s = sel.get(v["nct"])
+        lab = v["verdict"] if v["state"] == "RULED" else v["state"]
+        if not s or s["cohort"] != "ONCOLOGY" or lab not in DECIDED or v["sponsor_class"] == "INDUSTRY":
+            continue
+        r = nc.setdefault(GROUP.get(v.get("endpoint_type") or s["endpoint_type"], "OTHER"), [0, 0])
+        r[0] += lab in MET
+        r[1] += 1
+    for f in (ROOT / "data" / "forecast" / "board-v2.json", ROOT / "docs" / "data" / "forecast.json"):
+        out = json.loads(f.read_text())
+        groups = []
+        for b in out["board"]:
+            if b["endpoint_group"] not in [g["group"] for g in groups]:
+                groups.append({"group": b["endpoint_group"], "words": b["endpoint_words"], "non_company": nc.get(b["endpoint_group"], [0, 0]),
+                               "all": [b["base_met"], b["base_decided"]], "board_bp": b["prob_bp"]})
+        out["academic_note"] = groups
+        out["academic_note_how"] = " ".join(notes.__doc__.split())
+        f.write_text(json.dumps(out, indent=1))
+    print(json.dumps(nc))
+
+
 if __name__ == "__main__":
-    {"build": build, "seal": seal}[sys.argv[1]]()
+    {"build": build, "seal": seal, "notes": notes}[sys.argv[1]]()

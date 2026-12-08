@@ -3,7 +3,7 @@
  "version": "gen-for-med v2.3 (rulebook v2, 7 Dec 2026)",
  "sets": {
   "heldout": {
-   "title": "Held-out set (60, never used to tune the rules)",
+   "title": "Held-out set (60; labels never seen when writing rules)",
    "reference_file": "eval/heldout/handcheck-heldout-v1.csv",
    "n": 60,
    "missing_from_record": [],

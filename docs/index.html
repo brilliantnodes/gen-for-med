@@ -11,8 +11,10 @@
 
 <h2>How often does it agree with an independent check?</h2>
 <p class="headline" id="headline">Loading the numbers...</p>
-<div class="scroll"><table id="acc"><thead><tr><th>60 held-out trials (never used to tune the rules)</th><th>Gen for Med validators</th><th>simple rule: first main result p &lt; 0.05</th></tr></thead><tbody></tbody></table></div>
+<div class="scroll"><table id="acc"><thead><tr><th>60 held-out trials (labels never seen when writing rules)</th><th>Gen for Med validators</th><th>simple rule: first main result p &lt; 0.05</th></tr></thead><tbody></tbody></table></div>
 <p class="caveat"><b>Who made the reference answers:</b> AI agents, not doctors. Two AI labellers worked blind to each other and to Gen for Med, then an AI adjudicator settled disagreements, following a written rulebook. On this held-out set all three were the same AI model, so they may share blind spots with each other and with the validators. The trials over-sample hard cases (stopped early, several main goals, "not worse than" designs, ALS), so these numbers describe hard cases, not an average trial. More on the <a href="method.html">method page</a>.</p>
+<p class="caveat"><b>How "held out" they are.</b> No one writing a rule saw a held-out label. But all 1,000 trials, these included, were read by earlier development versions, and the version 2.2 matching fixes came from counting why those runs gave no answer; 10 of these 60 trials were in that re-run. On those 10 the validators scored 5 of 10, against 31 of 45 on the rest.</p>
+<p class="fine">Trials stopped for a reason unrelated to the drug count as "not met" in this table (5 held-out trials; the validators left all 5 undecided). Leaving them out instead would give the validators 36 of 50 and the simple rule 21 of 50. In the met-rates they are left out.</p>
 <p class="fine" id="devnote"></p>
 
 <form class="search" id="f"><input id="q" placeholder="Registry number, e.g. NCT02429427" aria-label="Registry number (NCT)" autocomplete="off"><button>Look up</button></form>
@@ -21,7 +23,8 @@
 <div id="out" class="cards"></div>
 
 <h2>Example: Relyvrio (AMX0035) in ALS</h2>
-<p class="lede" style="font-size:16px">The phase 2 trial CENTAUR (137 patients) led to US approval in September 2022. The phase 3 trial PHOENIX (664 patients) did not meet its primary endpoint according to the company's March 2024 announcement, and on 4 April 2024 the company announced that it would withdraw the drug (<a href="https://www.neurologylive.com/view/amylyx-pharmaceuticals-discontinues-amx0035-after-failing-primary-end-point-phase-3-phoenix-trial">NeurologyLive</a>). By 6 Dec 2026 we found no peer-reviewed PHOENIX results paper and no posted registry results, and the registry still lists its status as "unknown". Gen for Med reads only the registry, results papers and regulator pages, so its verdict for PHOENIX is shown below as the record holds it. Anyone can reopen it with new evidence.</p>
+<p class="lede" style="font-size:16px">The phase 2 trial CENTAUR (137 patients) led to US approval in September 2022. The phase 3 trial PHOENIX (664 patients) did not meet its primary endpoint according to the company's March 2024 announcement, and on 4 April 2024 the company announced that it would withdraw the drug (<a href="https://www.neurologylive.com/view/amylyx-pharmaceuticals-discontinues-amx0035-after-failing-primary-end-point-phase-3-phoenix-trial">NeurologyLive</a>). By 6 Dec 2026 we found no peer-reviewed PHOENIX results paper and no posted registry results, and the registry still lists its status as "unknown". Gen for Med reads only the registry, results papers and regulator pages, so its verdict for PHOENIX is shown below as the record holds it. PHOENIX was added to the record by a separate, fresh account on 8 Dec 2026 at 16:04 Dubai time (UTC+4).</p>
+<p class="fine">PHOENIX transaction: <a class="mono" href="https://explorer-studio.genlayer.com/tx/0xdab7307889ddc0aee2b87d86dfb4374a4f24281d7546e00074f091b62703d549">0xdab7307889ddc0aee2b87d86dfb4374a4f24281d7546e00074f091b62703d549</a>, sender <span class="mono">0x5842ef97e306099fc329fc1d2e4afa82caf82313</span>, record entry 1000. An earlier try from the same account (7 Dec, 13:34 Dubai, <span class="mono">0x63f0dff7...7e891a</span>) got no answer from the leader's AI, so nothing was written.</p>
 <div id="rely" class="cards"></div>
 
 <h2>Verdicts in the record (a sample; search for any trial)</h2>
@@ -58,7 +61,7 @@ GFM.load().then(() => {
   const v = [...GFM.ver.values()].filter((r) => GFM.sel.has(r.nct)), n = (f) => v.filter(f).length;
   document.getElementById("stats").innerHTML = [
     [GFM.sel.size, "trials in the frozen selection"], [v.length, "in the one record"],
-    [n((r) => r.state === "RULED" && r.verdict !== "UNCLEAR"), "with a verdict"],
+    [n((r) => r.state === "RULED" && r.verdict !== "UNCLEAR"), `with a verdict (${n((r) => r.state === "RULED" && !["UNCLEAR", "STOPPED_OTHER"].includes(r.verdict))} met or not met; ${n((r) => r.state === "RULED" && r.verdict === "STOPPED_OTHER")} stopped for a reason unrelated to the drug)`],
     [GFM.meta.selection.void_count, "where the simple p < 0.05 rule gives no answer"]].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${GFM.esc(s)}</span></div>`).join("");
   document.getElementById("rely").innerHTML = GFM.card("NCT03127514") + GFM.card("NCT05021536");
   const pick = v.filter((r) => r.state === "RULED" && r.verdict !== "UNCLEAR");

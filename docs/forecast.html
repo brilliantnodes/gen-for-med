@@ -6,9 +6,9 @@
 <div class="notice"><div class="wrap"><b>Not medical advice.</b> Scientific research record: it reports what trials reported about their own main goal. It does not say whether a treatment helps anyone. Talk to a doctor about any treatment.</div></div>
 <main><div class="wrap">
 <h1>Sealed forecast board</h1>
-<p class="lede" id="lede">Ongoing trials that have finished enrolling, each with a probability of meeting its main goal, sealed on the same GenLayer record before the trial is judged in it. The contract scores each one automatically once the trial is judged.</p>
-<p class="caveat"><b>No skill is claimed.</b> Every probability is a plain base rate from the open record: the share of cancer phase 3 trials with the same kind of main goal that met it, as (met + 1) / (with a verdict + 2). Nothing else is adjusted. AI models know famous outcomes, so nothing was tested on past trials. Not investment advice and not medical advice.</p>
-<p class="caveat"><b>What "sealed" means here.</b> Sealed before the trial is judged in this record, and only for trials where we found no published or presented main result (no results paper linked on the registry, no paper or meeting abstract naming the trial that reports its main result, and a start date in 2015 or later). A result could still be public somewhere we did not look. Board v1 broke this rule (three of its trials had published results years ago) and has been withdrawn; it is kept in the repository for the record.</p>
+<p class="lede" id="lede">Ongoing trials that have finished enrolling, each with a probability of meeting its main goal, sealed on the same GenLayer record before the trial is judged in it. <b>Sealed on 8 Dec 2026 at 16:10 Dubai time (UTC+4)</b>, in 5 transactions on the record. The contract scores each one automatically once the trial is judged.</p>
+<p class="caveat"><b>No skill is claimed.</b> Every probability is a plain base rate from the open record: the share of cancer phase 3 trials (including phase 2/3 trials) with the same kind of main goal that met it, as (met + 1) / (with a verdict + 2). Nothing else is adjusted. The base rates pool company and academic trials, and in this record trials not run by a company met their goal less often: <span id="acad">see below</span>. All 5 board trials are academic. AI models know famous outcomes, so nothing was tested on past trials. Not investment advice and not medical advice.</p>
+<p class="caveat"><b>What "sealed" means here.</b> Sealed before the trial is judged in this record, and only for trials where we found no published or presented main result (no results paper linked on the registry, no paper or meeting abstract naming the trial that reports its main result, and a start date in 2015 or later). Last checked for published results: 7 Dec 2026. A result could still be public somewhere we did not look. Board v1 broke this rule (three of its trials had published results years ago) and has been withdrawn; it is kept in the repository for the record.</p>
 <div class="scroll"><table id="fb"><thead><tr><th>trial</th><th>main goal</th><th>base rate</th><th>sealed probability</th><th>main goal due (registry date)</th></tr></thead><tbody><tr><td colspan="5" class="hint">loading</td></tr></tbody></table></div>
 <p class="fine" id="fbn"></p>
 <h2>Left out, and why</h2>
@@ -23,8 +23,14 @@ fetch("data/forecast.json").then((r) => r.json()).then((f) => {
   document.querySelector("#fb tbody").innerHTML = (f.board || []).map((b) => `<tr><td><a class="mono" href="https://clinicaltrials.gov/study/${GFM.esc(b.nct)}">${GFM.esc(b.nct)}</a><br>${GFM.esc(b.title)}</td>
     <td>${GFM.esc((b.primary_outcome || "").split(" | ")[0])}<br><span class="hint">${GFM.esc(b.endpoint_words || b.endpoint_group)}</span></td><td class="mono">${b.base_met} of ${b.base_decided}</td>
     <td class="mono"><b>${(b.prob_bp / 100).toFixed(0)}%</b></td><td class="mono">${GFM.esc(b.primary_completion)}</td></tr>`).join("") || '<tr><td colspan="5">Board v2 is being sealed.</td></tr>';
-  document.getElementById("fbn").textContent = `${f.version}. Sealed on the record ${f.contract || "(pending)"}; each seal transaction is in data/forecast.json. Rule: ${f.rule || ""}`;
-  document.querySelector("#ex tbody").innerHTML = (f.excluded || []).map((x) => `<tr><td class="mono">${GFM.esc(x.nct)}</td><td>${GFM.esc(x.reason)}</td></tr>`).join("");
+  const sealed = (f.board || []).map((b) => b.sealed && b.sealed.sealed_at).filter(Boolean);
+  const when = sealed.length ? new Date((Math.min(...sealed) + 240) * 60000).toISOString().slice(0, 16).replace("T", " ") : "";
+  const plain = (t) => String(t || "").replace(/ \(RESULT\/DERIVED\)/g, "").replace(/any RESULT\/DERIVED link/g, "any linked results paper")
+    .replace(/its DERIVED registry link/g, "the paper the registry links").replace(/RESULT or DERIVED paper/g, "results paper");
+  document.getElementById("fbn").textContent = `${f.version}. Sealed on ${when ? when + " Dubai time (UTC+4), as the contract stored it" : "(pending)"}, in ${sealed.length} transactions on the record ${f.contract || "(pending)"}; each seal transaction is in data/forecast.json. Rule: ${plain(f.rule)}`;
+  document.querySelector("#ex tbody").innerHTML = (f.excluded || []).map((x) => `<tr><td class="mono">${GFM.esc(x.nct)}</td><td>${GFM.esc(plain(x.reason))}</td></tr>`).join("");
+  const a = f.academic_note;
+  document.getElementById("acad").innerHTML = a ? a.map((x) => `${GFM.esc(x.words)}: ${x.non_company[0]} of ${x.non_company[1]} (board: ${(x.board_bp / 100).toFixed(0)}%)`).join("; ") : "";
 });
 </script>
 </body></html>

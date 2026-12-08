@@ -1,5 +1,6 @@
 {
- "definition": "    python3 tools/dashboard.py   # reads docs/data/verdicts.json (read back from the contract) and docs/data/accuracy.json",
+ "definition": "Met = met its main goal, or stopped early because of clear benefit. Each rate counts only trials with a verdict: undecided trials and trials stopped for reasons unrelated to the drug are left out.",
+ "definition_technical": "met = MET or STOPPED_EFFICACY. decided = MET, NOT_MET, MIXED, STOPPED_EFFICACY, STOPPED_FUTILITY, STOPPED_SAFETY.\nSTOPPED_OTHER says nothing about efficacy; UNCLEAR and NO_EVIDENCE are undecided. Group features (cancer type, endpoint,\ndrug type, sponsor, phase) are the contract's own keyword rules over the registry record (the `facts` stored on chain),\nso `tally` on the contract gives the same counts. Linked to, not caused by. Not medical advice.",
  "contract": "0xEa6ACaB6d5d60d9629e4124fD1De3363809e3F2E",
  "version": "gen-for-med v2.3 (rulebook v2, 7 Dec 2026)",
  "min_n": 20,
@@ -1099,7 +1100,12 @@
    "rate": 0.5508,
    "a_met": 0.438,
    "a_missed": 0.206,
-   "how": "The met-rate the record would show if trials that met and trials that missed were left undecided equally often:\np = p_d (1 - a_n) / (p_d (1 - a_n) + (1 - p_d)(1 - a_m)). An estimate with wide uncertainty, not a measurement."
+   "range95": [
+    0.4442,
+    0.6853
+   ],
+   "how": "The met-rate the record would show if trials that met and trials that missed were left undecided equally often:\np = p_d (1 - a_n) / (p_d (1 - a_n) + (1 - p_d)(1 - a_m)). An estimate with wide uncertainty, not a measurement.",
+   "range_how": "A 95% range for the adjusted estimate (audit 2, finding 6). Each of the three proportions (met-rate among trials with a verdict; \"no answer\" among held-out trials that met; \"no answer\" among held-out trials that missed) is drawn from its Jeffreys posterior, Beta(k + 1/2, n - k + 1/2); the 2.5th and 97.5th percentiles of the adjusted rate over 200,000 draws (fixed seed) are the range. A binomial bootstrap gives almost the same range."
   }
  },
  "del_paggio": {
@@ -1108,6 +1114,10 @@
   "met_all": [
    173,
    298
+  ],
+  "met_superiority_only": [
+   153,
+   272
   ],
   "palliative_superiority_pfs_primary": [
    84,
@@ -1140,8 +1150,7 @@
    "bounds_if_undecided_counted": [
     0.3704,
     0.5309
-   ],
-   "adjusted_for_uneven_abstention": 0.5271
+   ]
   },
   "palliative_pfs_primary": {
    "met": 29,
@@ -1162,8 +1171,7 @@
    "bounds_if_undecided_counted": [
     0.5577,
     0.7115
-   ],
-   "adjusted_for_uneven_abstention": 0.7319
+   ]
   },
   "palliative_os_primary": {
    "met": 14,
@@ -1184,13 +1192,24 @@
    "bounds_if_undecided_counted": [
     0.359,
     0.4359
-   ],
-   "adjusted_for_uneven_abstention": 0.4732
+   ]
   },
   "differences": [
    "Our trials finished (primary completion) 2010-2023; Del Paggio's were published 2010-2020 in 7 major journals, which favours trials that reported, and reported well.",
    "Ours include trials that only posted registry results and were never published.",
-   "Our filters are keyword rules over registry text; some trials will be misfiled."
-  ]
+   "Our filters are keyword rules over registry text; some trials will be misfiled.",
+   "Our group includes 8 trials of drugs first made for other uses (such as aspirin, metformin, celecoxib, ketorolac and bone drugs; 7 did not meet their goal); Del Paggio's experimental drugs were almost all chemotherapy, targeted, hormone or immune drugs."
+  ],
+  "repurposed_drug_trials": [
+   "NCT00127205",
+   "NCT01077154",
+   "NCT01101438",
+   "NCT01150045",
+   "NCT01806259",
+   "NCT02429427",
+   "NCT02467582",
+   "NCT02927249"
+  ],
+  "no_correction_note": "The correction for uneven \"no answer\" is not applied to these groups: they have far fewer undecided trials (8%-15%) than the held-out check implies (at least 21%), so it would not be valid here."
  }
 }

@@ -5,7 +5,10 @@
 
 Reference sets (labels by AI agents, not clinicians; see eval/AGREEMENT.md and eval/heldout/AGREEMENT-heldout-v1.md):
 - HELD-OUT (the headline): 60 trials drawn by tools/heldout.py with the development set's strata; labels frozen and
-  pushed (commit 55756a5, 7 Dec 06:28:49 UTC) before the final contract read any of them; no rule was written from them.
+  pushed (commit 55756a5, 7 Dec 06:28:49 UTC) before the final contract read any of them; no one writing a rule saw a
+  held-out label. Not held out from development runs: all 1,000 trials were read by contract v2.1, and 10 of these 60
+  were in the v2.2 re-run whose UNCLEAR reason codes drove the v2.2 matcher fixes (validators 5/10 on those, 31/45 on
+  the rest; audit 2, finding 4).
 - DEVELOPMENT: the first 60 trials (eval/handcheck-final-v1.csv); rulebook v2 and contract v2 to v2.2 were tuned on
   them, so their numbers flatter the validators. Shown for comparison only.
 
@@ -29,7 +32,7 @@ MET = {"MET", "STOPPED_EFFICACY"}
 NOT = {"NOT_MET", "MIXED", "STOPPED_FUTILITY", "STOPPED_SAFETY", "STOPPED_OTHER"}
 MISSED = {"NOT_MET", "MIXED", "STOPPED_FUTILITY", "STOPPED_SAFETY"}
 ABSTAIN = {"UNCLEAR", "NO_EVIDENCE", "VOID", "MISSING", "NOT_ELIGIBLE", "NOT_FOUND"}
-SETS = {"heldout": ("eval/heldout/handcheck-heldout-v1.csv", "Held-out set (60, never used to tune the rules)"),
+SETS = {"heldout": ("eval/heldout/handcheck-heldout-v1.csv", "Held-out set (60; labels never seen when writing rules)"),
         "development": ("eval/handcheck-final-v1.csv", "Development set (60, used to tune the rules)")}
 
 

@@ -44,8 +44,10 @@ primary_completion_year; `forecast_board()`; `check_preview(study_json, paper_js
 
 - `submit("NCT...,NCT...")`: 1-10 trials not yet recorded. One transaction; 2-8 minutes on Studio. Trials that are not
   finished or not on the registry, and trials the AI gave no answer for, are not written and can be sent again.
-- `reopen("NCT...", url)`: only with new evidence. Either `url` is a page on an allow-listed host that names the NCT
-  number and was not used for this trial before, or `url` is "" and the registry record changed since the last ruling.
+- `reopen("NCT...", url)`: asks again. Either `url` is a page on an allow-listed host that names the NCT number and was
+  not used for this trial before, or `url` is "" and the registry record changed since the last ruling. On the
+  record's contract (v2.3) the "not used before" check compares the exact link text, so it is weak, and reopen has
+  not been run on the live record yet; v2.4 (a separate demo contract) is stricter.
   At most 2 reopens per account per trial, once a day. An undecided result never replaces a decided verdict; every
   ruling stays in the history.
 - `seal_forecast("NCT...", prob_bp, "formula in words")`: before the trial is judged; scored by code later.

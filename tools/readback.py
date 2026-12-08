@@ -113,6 +113,27 @@ def run_summary(run: dict) -> tuple:
     return s, votes
 
 
+def retry_stats(run: dict) -> dict:
+    """Audit 2 (finding 12): how much re-sending the run needed. A trial reading with no answer from the leader's model
+    (NO_ANSWER) writes nothing and is sent again; MAJORITY_DISAGREE transactions are sent again too."""
+    from collections import Counter as _C
+    sends, no_answer, empty = _C(), 0, 0
+    for b in run["batches"]:
+        for a in b["attempts"]:
+            if a.get("status") == "SENT":
+                continue
+            for n in a.get("ncts", b["ncts"]):
+                sends[n] += 1
+            res = a.get("result")
+            if a.get("result_name") == "MAJORITY_AGREE" and isinstance(res, dict):
+                ts = res.get("trials", [])
+                no_answer += sum(1 for t in ts if t.get("state") == "NO_ANSWER")
+                empty += bool(ts) and not any(t.get("recorded") for t in ts)
+    return {"no_answer_readings_resent": no_answer, "agreed_transactions_writing_nothing": empty,
+            "retry_batches_for_no_answer": sum(1 for b in run["batches"] if b.get("why") == "no model answer"),
+            "times_each_trial_was_sent": {str(k): v for k, v in sorted(_C(sends.values()).items())}}
+
+
 def reconcile(run: dict, path: Path):
     """Attempts whose receipt the runner never saw (it stopped waiting: STUDIO_STALL, or a chunk ended: SENT) are looked
     up again, so the vote table and the totals count every transaction that was sent."""
@@ -165,6 +186,10 @@ def main():
               "finished_dubai": dub(stamps[-1] if stamps else ""), "sequential_note": "One contract; Studio executes its transactions one after another."})
     s.update({"contract": addr, "version": version, "trials": len(rows), "labels": dict(lab),
               "never_written": sorted({n for b in run["batches"] for n in (b.get("no_answer_final") or [])})})
+    s["retries"] = retry_stats(run)
+    ph = ROOT / "examples" / "phoenix-submit.json"
+    if ph.exists():
+        s["phoenix"] = json.loads(ph.read_text())
     (D / "run-summary.json").write_text(json.dumps(s, indent=1))
     (D / "votes.json").write_text(json.dumps({"contract": addr, "rows": votes}, indent=1))
     print(json.dumps({"trials": len(rows), "labels": dict(lab), "totals": totals, "tx": s["transactions"], "outcomes": s["outcomes"]}))

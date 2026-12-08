@@ -226,5 +226,47 @@
    "acronym": "NIVOPOSTOP",
    "reason": "the registry links a results paper (RESULT/DERIVED)"
   }
- ]
+ ],
+ "academic_note": [
+  {
+   "group": "PFS",
+   "words": "time before the cancer grew",
+   "non_company": [
+    8,
+    22
+   ],
+   "all": [
+    116,
+    192
+   ],
+   "board_bp": 6031
+  },
+  {
+   "group": "OS",
+   "words": "how long patients lived",
+   "non_company": [
+    2,
+    40
+   ],
+   "all": [
+    47,
+    154
+   ],
+   "board_bp": 3077
+  },
+  {
+   "group": "EFS_DFS",
+   "words": "time free of the disease coming back",
+   "non_company": [
+    7,
+    32
+   ],
+   "all": [
+    15,
+    59
+   ],
+   "board_bp": 2623
+  }
+ ],
+ "academic_note_how": "Audit 2 (finding 14): the base rates pool company and non-company trials, but all board trials are academic. Adds `academic_note` (met / with a verdict among trials NOT run by a company, same pool and groups as the base rates: cancer phase 3 and phase 2/3 trials) to the board files. Nothing sealed is changed."
 }
