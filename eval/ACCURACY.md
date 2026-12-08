@@ -87,7 +87,7 @@ Design agreement (validators, when answering): 36/37 = 97% (86-100). Why the val
 
 ## Development set (60, used to tune the rules)
 
-Reference labels: {'NOT_MET': 12, 'MIXED': 3, 'MET': 15, 'STOPPED_FUTILITY': 8, 'STOPPED_OTHER': 8, 'STOPPED_SAFETY': 2, 'UNCLEAR': 10, 'STOPPED_EFFICACY': 2}. Not in the record: ['NCT01410565', 'NCT00647296'].
+Reference labels: {'NOT_MET': 12, 'MIXED': 3, 'MET': 15, 'STOPPED_FUTILITY': 8, 'STOPPED_OTHER': 8, 'STOPPED_SAFETY': 2, 'UNCLEAR': 10, 'STOPPED_EFFICACY': 2}. Not in the record: none.
 
 | measure | validators | plain p < 0.05 rule |
 |---|---|---|
@@ -103,7 +103,7 @@ Reference labels: {'NOT_MET': 12, 'MIXED': 3, 'MET': 15, 'STOPPED_FUTILITY': 8, 
 | exact verdict (8 kinds), end to end | 40/60 = 67% (54-77) | 18/60 = 30% (20-42) |
 | exact verdict, when it answers | 30/32 = 94% (80-98) | 11/25 = 44% (27-63) |
 
-Design agreement (validators, when answering): 32/32 = 100% (89-100). Why the validators said nothing: {'Q_NOT_PRIMARY': 3, 'M_UNCLEAR': 15, 'Q_STOP_REASON': 3, 'Q_NOT_ON_PAGE': 3, 'Q_SECONDARY': 1, 'S_SCHEMA': 1}.
+Design agreement (validators, when answering): 32/32 = 100% (89-100). Why the validators said nothing: {'Q_NOT_PRIMARY': 3, 'M_UNCLEAR': 17, 'Q_STOP_REASON': 3, 'Q_NOT_ON_PAGE': 3, 'Q_SECONDARY': 1, 'S_SCHEMA': 1}.
 
 | nct | reference | validators | reason code | plain rule (p) |
 |---|---|---|---|---|
@@ -128,7 +128,7 @@ Design agreement (validators, when answering): 32/32 = 100% (89-100). Why the va
 | NCT01006252 | STOPPED_SAFETY | STOPPED_SAFETY |  | NOT_MET (0.121) |
 | NCT01117051 | NOT_MET | NOT_MET |  | NOT_MET (0.305) |
 | NCT01402908 | UNCLEAR | UNCLEAR | M_UNCLEAR | VOID () |
-| NCT01410565 | STOPPED_OTHER | MISSING |  | VOID () |
+| NCT01410565 | STOPPED_OTHER | UNCLEAR | M_UNCLEAR | VOID () |
 | NCT04237584 | STOPPED_OTHER | UNCLEAR | M_UNCLEAR | VOID () |
 | NCT04969861 | STOPPED_OTHER | STOPPED_OTHER |  | VOID () |
 | NCT02469896 | UNCLEAR | UNCLEAR | M_UNCLEAR | NOT_MET (0.602) |
@@ -160,7 +160,7 @@ Design agreement (validators, when answering): 32/32 = 100% (89-100). Why the va
 | NCT01257581 | UNCLEAR | UNCLEAR | M_UNCLEAR | VOID () |
 | NCT01492686 | MET | UNCLEAR | Q_NOT_PRIMARY | VOID () |
 | NCT04055623 | NOT_MET | UNCLEAR | M_UNCLEAR | VOID () |
-| NCT00647296 | UNCLEAR | MISSING |  | VOID () |
+| NCT00647296 | UNCLEAR | UNCLEAR | M_UNCLEAR | VOID () |
 | NCT01610284 | MET | MET |  | MET (<0.001) |
 | NCT01103323 | STOPPED_EFFICACY | MET |  | MET (0.005178) |
 | NCT02105636 | MET | MET |  | MET (0.0101) |
@@ -170,4 +170,4 @@ Design agreement (validators, when answering): 32/32 = 100% (89-100). Why the va
 
 ## Run-to-run stability (development 60)
 
-v2.2 vs v2.3: 47 of 60 identical; changed: NCT00647296, NCT00689936, NCT00976456, NCT01410565, NCT01610284, NCT02119663, NCT02383966, NCT02872116, NCT03102606, NCT03151408, NCT03361865, NCT03768414, NCT04969861.
+v2.2 vs v2.3: 49 of 60 identical; changed: NCT00689936, NCT00976456, NCT01610284, NCT02119663, NCT02383966, NCT02872116, NCT03102606, NCT03151408, NCT03361865, NCT03768414, NCT04969861.

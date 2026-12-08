@@ -3,7 +3,7 @@
  "contract": "0xEa6ACaB6d5d60d9629e4124fD1De3363809e3F2E",
  "version": "gen-for-med v2.3 (rulebook v2, 7 Dec 2026)",
  "min_n": 20,
- "judged": 899,
+ "judged": 1000,
  "dimensions": [
   {
    "key": "area",
@@ -11,263 +11,263 @@
    "note": "",
    "rows": [
     {
-     "met": 52,
-     "decided": 100,
-     "undecided": 55,
-     "judged": 164,
+     "met": 57,
+     "decided": 110,
+     "undecided": 61,
+     "judged": 180,
      "stopped_other": 9,
      "rate": [
-      0.52,
-      0.4232,
-      0.6154
+      0.5182,
+      0.4258,
+      0.6094
      ],
      "undecided_share": [
-      0.3354,
-      0.2676,
-      0.4107
+      0.3389,
+      0.2738,
+      0.4108
      ],
      "bounds_if_undecided_counted": [
-      0.3355,
-      0.6903
+      0.3333,
+      0.6901
      ],
      "group": "Blood cancers",
      "small": false
     },
     {
-     "met": 40,
-     "decided": 75,
-     "undecided": 27,
-     "judged": 105,
+     "met": 45,
+     "decided": 84,
+     "undecided": 31,
+     "judged": 118,
      "stopped_other": 3,
      "rate": [
-      0.5333,
-      0.4216,
-      0.6418
+      0.5357,
+      0.4298,
+      0.6385
      ],
      "undecided_share": [
-      0.2571,
-      0.1832,
-      0.3483
+      0.2627,
+      0.1917,
+      0.3487
      ],
      "bounds_if_undecided_counted": [
-      0.3922,
-      0.6569
+      0.3913,
+      0.6609
      ],
      "group": "Breast",
      "small": false
     },
     {
-     "met": 33,
-     "decided": 73,
-     "undecided": 20,
-     "judged": 98,
-     "stopped_other": 5,
+     "met": 38,
+     "decided": 84,
+     "undecided": 23,
+     "judged": 114,
+     "stopped_other": 7,
      "rate": [
-      0.4521,
-      0.3431,
-      0.5658
+      0.4524,
+      0.3504,
+      0.5586
      ],
      "undecided_share": [
-      0.2041,
-      0.1362,
-      0.2943
+      0.2018,
+      0.1384,
+      0.2846
      ],
      "bounds_if_undecided_counted": [
-      0.3548,
-      0.5699
+      0.3551,
+      0.5701
      ],
      "group": "Lung",
      "small": false
     },
     {
-     "met": 42,
-     "decided": 51,
-     "undecided": 39,
-     "judged": 92,
+     "met": 45,
+     "decided": 55,
+     "undecided": 42,
+     "judged": 99,
      "stopped_other": 2,
      "rate": [
-      0.8235,
-      0.6975,
-      0.9043
+      0.8182,
+      0.6967,
+      0.8981
      ],
      "undecided_share": [
-      0.4239,
-      0.328,
-      0.5259
+      0.4242,
+      0.3315,
+      0.5226
      ],
      "bounds_if_undecided_counted": [
-      0.4667,
-      0.9
+      0.4639,
+      0.8969
      ],
      "group": "Other cancers",
      "small": false
     },
     {
-     "met": 18,
-     "decided": 47,
-     "undecided": 25,
-     "judged": 73,
-     "stopped_other": 1,
+     "met": 20,
+     "decided": 55,
+     "undecided": 27,
+     "judged": 84,
+     "stopped_other": 2,
      "rate": [
-      0.383,
-      0.2579,
-      0.5257
+      0.3636,
+      0.2493,
+      0.4958
      ],
      "undecided_share": [
-      0.3425,
-      0.2439,
-      0.4567
+      0.3214,
+      0.2313,
+      0.4272
      ],
      "bounds_if_undecided_counted": [
-      0.25,
-      0.5972
+      0.2439,
+      0.5732
      ],
      "group": "Other digestive",
      "small": false
     },
     {
-     "met": 19,
-     "decided": 34,
-     "undecided": 19,
-     "judged": 54,
+     "met": 22,
+     "decided": 41,
+     "undecided": 21,
+     "judged": 63,
      "stopped_other": 1,
      "rate": [
-      0.5588,
-      0.3945,
-      0.7112
+      0.5366,
+      0.3875,
+      0.6794
      ],
      "undecided_share": [
-      0.3519,
-      0.2382,
-      0.4852
+      0.3333,
+      0.2295,
+      0.4563
      ],
      "bounds_if_undecided_counted": [
-      0.3585,
-      0.717
+      0.3548,
+      0.6935
      ],
      "group": "Womb, ovary, cervix",
      "small": false
     },
     {
      "met": 8,
-     "decided": 34,
-     "undecided": 68,
-     "judged": 103,
+     "decided": 39,
+     "undecided": 74,
+     "judged": 114,
      "stopped_other": 1,
      "rate": [
-      0.2353,
-      0.1244,
-      0.4
+      0.2051,
+      0.1078,
+      0.3553
      ],
      "undecided_share": [
-      0.6602,
-      0.5644,
-      0.7444
+      0.6491,
+      0.558,
+      0.7306
      ],
      "bounds_if_undecided_counted": [
-      0.0784,
-      0.7451
+      0.0708,
+      0.7257
      ],
      "group": "ALS",
      "small": false
     },
     {
-     "met": 13,
-     "decided": 30,
-     "undecided": 20,
-     "judged": 53,
+     "met": 15,
+     "decided": 36,
+     "undecided": 21,
+     "judged": 60,
      "stopped_other": 3,
      "rate": [
-      0.4333,
-      0.2738,
-      0.608
+      0.4167,
+      0.2714,
+      0.578
      ],
      "undecided_share": [
-      0.3774,
-      0.2594,
-      0.5119
+      0.35,
+      0.2417,
+      0.4764
      ],
      "bounds_if_undecided_counted": [
-      0.26,
-      0.66
+      0.2632,
+      0.6316
      ],
      "group": "Prostate",
      "small": false
     },
     {
-     "met": 7,
-     "decided": 25,
+     "met": 8,
+     "decided": 26,
      "undecided": 7,
-     "judged": 36,
+     "judged": 37,
      "stopped_other": 4,
      "rate": [
-      0.28,
-      0.1428,
-      0.4758
+      0.3077,
+      0.165,
+      0.4999
      ],
      "undecided_share": [
-      0.1944,
-      0.0975,
-      0.3503
+      0.1892,
+      0.0948,
+      0.342
      ],
      "bounds_if_undecided_counted": [
-      0.2188,
-      0.4375
+      0.2424,
+      0.4545
      ],
      "group": "Head and neck",
      "small": false
     },
     {
-     "met": 5,
-     "decided": 22,
-     "undecided": 14,
-     "judged": 36,
+     "met": 6,
+     "decided": 23,
+     "undecided": 16,
+     "judged": 39,
      "stopped_other": 0,
      "rate": [
-      0.2273,
-      0.1012,
-      0.4344
+      0.2609,
+      0.1255,
+      0.4647
      ],
      "undecided_share": [
-      0.3889,
-      0.2478,
-      0.5514
+      0.4103,
+      0.2708,
+      0.5658
      ],
      "bounds_if_undecided_counted": [
-      0.1389,
-      0.5278
+      0.1538,
+      0.5641
      ],
      "group": "Bowel (colorectal)",
      "small": false
     },
     {
-     "met": 8,
-     "decided": 19,
-     "undecided": 4,
-     "judged": 24,
+     "met": 10,
+     "decided": 22,
+     "undecided": 5,
+     "judged": 28,
      "stopped_other": 1,
      "rate": [
-      0.4211,
-      0.2314,
-      0.6372
+      0.4545,
+      0.2692,
+      0.6534
      ],
      "undecided_share": [
-      0.1667,
-      0.0668,
-      0.3585
+      0.1786,
+      0.0788,
+      0.3559
      ],
      "bounds_if_undecided_counted": [
-      0.3478,
-      0.5217
+      0.3704,
+      0.5556
      ],
      "group": "Skin (melanoma)",
-     "small": true
+     "small": false
     },
     {
      "met": 7,
      "decided": 18,
-     "undecided": 11,
-     "judged": 32,
+     "undecided": 12,
+     "judged": 33,
      "stopped_other": 3,
      "rate": [
       0.3889,
@@ -275,36 +275,36 @@
       0.6138
      ],
      "undecided_share": [
-      0.3438,
-      0.2041,
-      0.5169
+      0.3636,
+      0.2219,
+      0.5338
      ],
      "bounds_if_undecided_counted": [
-      0.2414,
-      0.6207
+      0.2333,
+      0.6333
      ],
      "group": "Kidney and bladder",
      "small": true
     },
     {
      "met": 0,
-     "decided": 9,
-     "undecided": 7,
-     "judged": 17,
+     "decided": 10,
+     "undecided": 8,
+     "judged": 19,
      "stopped_other": 1,
      "rate": [
       0.0,
       0,
-      0.2991
+      0.2775
      ],
      "undecided_share": [
-      0.4118,
-      0.2161,
-      0.6399
+      0.4211,
+      0.2314,
+      0.6372
      ],
      "bounds_if_undecided_counted": [
       0.0,
-      0.4375
+      0.4444
      ],
      "group": "Brain",
      "small": true
@@ -340,70 +340,70 @@
    "note": "",
    "rows": [
     {
-     "met": 245,
-     "decided": 506,
-     "undecided": 237,
-     "judged": 775,
-     "stopped_other": 32,
+     "met": 274,
+     "decided": 567,
+     "undecided": 261,
+     "judged": 861,
+     "stopped_other": 33,
      "rate": [
-      0.4842,
-      0.4409,
-      0.5277
+      0.4832,
+      0.4424,
+      0.5244
      ],
      "undecided_share": [
-      0.3058,
-      0.2744,
-      0.3391
+      0.3031,
+      0.2734,
+      0.3347
      ],
      "bounds_if_undecided_counted": [
-      0.3297,
-      0.6487
+      0.3309,
+      0.6461
      ],
      "group": "Phase 3",
      "small": false
     },
     {
      "met": 6,
-     "decided": 25,
-     "undecided": 28,
-     "judged": 55,
-     "stopped_other": 2,
+     "decided": 28,
+     "undecided": 31,
+     "judged": 63,
+     "stopped_other": 4,
      "rate": [
-      0.24,
-      0.115,
-      0.4343
+      0.2143,
+      0.1021,
+      0.3954
      ],
      "undecided_share": [
-      0.5091,
-      0.3808,
-      0.6362
+      0.4921,
+      0.3727,
+      0.6124
      ],
      "bounds_if_undecided_counted": [
-      0.1132,
-      0.6415
+      0.1017,
+      0.6271
      ],
      "group": "Phase 2 / Phase 3",
      "small": false
     },
     {
      "met": 4,
-     "decided": 14,
-     "undecided": 46,
-     "judged": 61,
+     "decided": 16,
+     "undecided": 50,
+     "judged": 67,
      "stopped_other": 1,
      "rate": [
-      0.2857,
-      0.1172,
-      0.5465
+      0.25,
+      0.1018,
+      0.495
      ],
      "undecided_share": [
-      0.7541,
-      0.6332,
-      0.8449
+      0.7463,
+      0.6307,
+      0.8351
      ],
      "bounds_if_undecided_counted": [
-      0.0667,
-      0.8333
+      0.0606,
+      0.8182
      ],
      "group": "Phase 2",
      "small": true
@@ -411,8 +411,8 @@
     {
      "met": 0,
      "decided": 0,
-     "undecided": 8,
-     "judged": 8,
+     "undecided": 9,
+     "judged": 9,
      "stopped_other": 0,
      "rate": [
       null,
@@ -421,7 +421,7 @@
      ],
      "undecided_share": [
       1.0,
-      0.6756,
+      0.7009,
       1
      ],
      "bounds_if_undecided_counted": [
@@ -439,116 +439,116 @@
    "note": "",
    "rows": [
     {
-     "met": 106,
-     "decided": 174,
-     "undecided": 44,
-     "judged": 230,
-     "stopped_other": 12,
+     "met": 116,
+     "decided": 192,
+     "undecided": 48,
+     "judged": 253,
+     "stopped_other": 13,
      "rate": [
-      0.6092,
-      0.5351,
-      0.6786
+      0.6042,
+      0.5336,
+      0.6706
      ],
      "undecided_share": [
-      0.1913,
-      0.1457,
-      0.247
+      0.1897,
+      0.1462,
+      0.2425
      ],
      "bounds_if_undecided_counted": [
-      0.4862,
-      0.6881
+      0.4833,
+      0.6833
      ],
      "group": "Time before the cancer grew (progression-free survival)",
      "small": false
     },
     {
-     "met": 77,
-     "decided": 144,
-     "undecided": 180,
-     "judged": 336,
+     "met": 84,
+     "decided": 162,
+     "undecided": 200,
+     "judged": 374,
      "stopped_other": 12,
      "rate": [
-      0.5347,
-      0.4534,
-      0.6142
+      0.5185,
+      0.442,
+      0.5941
      ],
      "undecided_share": [
-      0.5357,
-      0.4823,
-      0.5883
+      0.5348,
+      0.4841,
+      0.5847
      ],
      "bounds_if_undecided_counted": [
-      0.2377,
-      0.7932
+      0.232,
+      0.7845
      ],
      "group": "Other",
      "small": false
     },
     {
-     "met": 39,
-     "decided": 135,
-     "undecided": 42,
-     "judged": 182,
-     "stopped_other": 5,
+     "met": 47,
+     "decided": 156,
+     "undecided": 47,
+     "judged": 210,
+     "stopped_other": 7,
      "rate": [
-      0.2889,
-      0.2191,
-      0.3703
+      0.3013,
+      0.2348,
+      0.3773
      ],
      "undecided_share": [
-      0.2308,
-      0.1755,
-      0.2972
+      0.2238,
+      0.1727,
+      0.2849
      ],
      "bounds_if_undecided_counted": [
-      0.2203,
-      0.4576
+      0.2315,
+      0.4631
      ],
      "group": "How long patients lived (overall survival)",
      "small": false
     },
     {
-     "met": 12,
-     "decided": 52,
-     "undecided": 30,
-     "judged": 86,
+     "met": 15,
+     "decided": 59,
+     "undecided": 32,
+     "judged": 95,
      "stopped_other": 4,
      "rate": [
-      0.2308,
-      0.1372,
-      0.3613
+      0.2542,
+      0.1606,
+      0.378
      ],
      "undecided_share": [
-      0.3488,
-      0.2565,
-      0.4541
+      0.3368,
+      0.2498,
+      0.4366
      ],
      "bounds_if_undecided_counted": [
-      0.1463,
-      0.5122
+      0.1648,
+      0.5165
      ],
      "group": "Time free of the disease coming back (event- or disease-free survival)",
      "small": false
     },
     {
-     "met": 21,
-     "decided": 40,
-     "undecided": 23,
-     "judged": 65,
+     "met": 22,
+     "decided": 42,
+     "undecided": 24,
+     "judged": 68,
      "stopped_other": 2,
      "rate": [
-      0.525,
-      0.375,
-      0.6706
+      0.5238,
+      0.3772,
+      0.6664
      ],
      "undecided_share": [
-      0.3538,
-      0.2488,
-      0.4752
+      0.3529,
+      0.25,
+      0.4716
      ],
      "bounds_if_undecided_counted": [
       0.3333,
-      0.6984
+      0.697
      ],
      "group": "Tumour shrinkage (response)",
      "small": false
@@ -561,47 +561,47 @@
    "note": "",
    "rows": [
     {
-     "met": 187,
-     "decided": 413,
-     "undecided": 267,
-     "judged": 706,
-     "stopped_other": 26,
+     "met": 209,
+     "decided": 464,
+     "undecided": 288,
+     "judged": 780,
+     "stopped_other": 28,
      "rate": [
-      0.4528,
-      0.4054,
-      0.501
+      0.4504,
+      0.4058,
+      0.4959
      ],
      "undecided_share": [
-      0.3782,
-      0.3432,
-      0.4145
+      0.3692,
+      0.3361,
+      0.4037
      ],
      "bounds_if_undecided_counted": [
-      0.275,
-      0.6676
+      0.2779,
+      0.6609
      ],
      "group": "No marker words",
      "small": false
     },
     {
-     "met": 68,
-     "decided": 132,
-     "undecided": 52,
-     "judged": 193,
-     "stopped_other": 9,
+     "met": 75,
+     "decided": 147,
+     "undecided": 63,
+     "judged": 220,
+     "stopped_other": 10,
      "rate": [
-      0.5152,
-      0.4307,
-      0.5988
+      0.5102,
+      0.4302,
+      0.5897
      ],
      "undecided_share": [
-      0.2694,
-      0.2118,
-      0.3361
+      0.2864,
+      0.2307,
+      0.3494
      ],
      "bounds_if_undecided_counted": [
-      0.3696,
-      0.6522
+      0.3571,
+      0.6571
      ],
      "group": "Marker words",
      "small": false
@@ -614,185 +614,185 @@
    "note": "",
    "rows": [
     {
-     "met": 81,
-     "decided": 151,
-     "undecided": 158,
-     "judged": 322,
+     "met": 88,
+     "decided": 166,
+     "undecided": 173,
+     "judged": 352,
      "stopped_other": 13,
      "rate": [
-      0.5364,
-      0.457,
-      0.6141
+      0.5301,
+      0.4544,
+      0.6045
      ],
      "undecided_share": [
-      0.4907,
-      0.4365,
-      0.5451
+      0.4915,
+      0.4396,
+      0.5435
      ],
      "bounds_if_undecided_counted": [
-      0.2621,
-      0.7735
+      0.2596,
+      0.7699
      ],
      "group": "Other or not classified",
      "small": false
     },
     {
-     "met": 30,
-     "decided": 102,
-     "undecided": 45,
-     "judged": 155,
-     "stopped_other": 8,
-     "rate": [
-      0.2941,
-      0.2145,
-      0.3887
-     ],
-     "undecided_share": [
-      0.2903,
-      0.2246,
-      0.3662
-     ],
-     "bounds_if_undecided_counted": [
-      0.2041,
-      0.5102
-     ],
-     "group": "Chemotherapy",
-     "small": false
-    },
-    {
-     "met": 55,
-     "decided": 97,
-     "undecided": 41,
-     "judged": 140,
+     "met": 61,
+     "decided": 112,
+     "undecided": 43,
+     "judged": 157,
      "stopped_other": 2,
      "rate": [
-      0.567,
-      0.4677,
-      0.6612
+      0.5446,
+      0.4525,
+      0.6339
      ],
      "undecided_share": [
-      0.2929,
-      0.2238,
-      0.373
+      0.2739,
+      0.2102,
+      0.3484
      ],
      "bounds_if_undecided_counted": [
-      0.3986,
-      0.6957
+      0.3935,
+      0.671
      ],
      "group": "Other antibody",
      "small": false
     },
     {
-     "met": 30,
-     "decided": 84,
-     "undecided": 20,
-     "judged": 108,
-     "stopped_other": 4,
+     "met": 33,
+     "decided": 109,
+     "undecided": 49,
+     "judged": 168,
+     "stopped_other": 10,
      "rate": [
-      0.3571,
-      0.263,
-      0.4638
+      0.3028,
+      0.2244,
+      0.3945
      ],
      "undecided_share": [
-      0.1852,
-      0.1232,
-      0.2688
+      0.2917,
+      0.2282,
+      0.3644
      ],
      "bounds_if_undecided_counted": [
-      0.2885,
-      0.4808
+      0.2089,
+      0.519
+     ],
+     "group": "Chemotherapy",
+     "small": false
+    },
+    {
+     "met": 34,
+     "decided": 95,
+     "undecided": 24,
+     "judged": 123,
+     "stopped_other": 4,
+     "rate": [
+      0.3579,
+      0.2688,
+      0.4581
+     ],
+     "undecided_share": [
+      0.1951,
+      0.1348,
+      0.2739
+     ],
+     "bounds_if_undecided_counted": [
+      0.2857,
+      0.4874
      ],
      "group": "Immune checkpoint drug",
      "small": false
     },
     {
-     "met": 29,
-     "decided": 64,
-     "undecided": 28,
-     "judged": 97,
-     "stopped_other": 5,
+     "met": 33,
+     "decided": 73,
+     "undecided": 32,
+     "judged": 111,
+     "stopped_other": 6,
      "rate": [
-      0.4531,
-      0.3373,
-      0.5743
+      0.4521,
+      0.3431,
+      0.5658
      ],
      "undecided_share": [
-      0.2887,
-      0.2079,
-      0.3855
+      0.2883,
+      0.2122,
+      0.3785
      ],
      "bounds_if_undecided_counted": [
-      0.3152,
-      0.6196
+      0.3143,
+      0.619
      ],
      "group": "Targeted pill (kinase inhibitor)",
      "small": false
     },
     {
-     "met": 18,
-     "decided": 25,
-     "undecided": 19,
-     "judged": 46,
+     "met": 22,
+     "decided": 31,
+     "undecided": 21,
+     "judged": 54,
      "stopped_other": 2,
      "rate": [
-      0.72,
-      0.5242,
-      0.8572
+      0.7097,
+      0.5341,
+      0.839
      ],
      "undecided_share": [
-      0.413,
-      0.2829,
-      0.5566
+      0.3889,
+      0.2704,
+      0.5221
      ],
      "bounds_if_undecided_counted": [
-      0.4091,
-      0.8409
+      0.4231,
+      0.8269
      ],
      "group": "Hormone therapy",
      "small": false
     },
     {
-     "met": 9,
-     "decided": 14,
+     "met": 10,
+     "decided": 16,
      "undecided": 3,
-     "judged": 18,
+     "judged": 20,
      "stopped_other": 1,
      "rate": [
-      0.6429,
-      0.3876,
-      0.8366
+      0.625,
+      0.3864,
+      0.8152
      ],
      "undecided_share": [
-      0.1667,
-      0.0584,
-      0.3922
+      0.15,
+      0.0524,
+      0.3604
      ],
      "bounds_if_undecided_counted": [
-      0.5294,
-      0.7059
+      0.5263,
+      0.6842
      ],
      "group": "Antibody carrying a drug (ADC)",
      "small": true
     },
     {
      "met": 3,
-     "decided": 8,
-     "undecided": 4,
-     "judged": 12,
+     "decided": 9,
+     "undecided": 5,
+     "judged": 14,
      "stopped_other": 0,
      "rate": [
-      0.375,
-      0.1368,
-      0.6943
+      0.3333,
+      0.1206,
+      0.6458
      ],
      "undecided_share": [
-      0.3333,
-      0.1381,
-      0.6094
+      0.3571,
+      0.1634,
+      0.6124
      ],
      "bounds_if_undecided_counted": [
-      0.25,
-      0.5833
+      0.2143,
+      0.5714
      ],
      "group": "Cell therapy",
      "small": true
@@ -828,93 +828,93 @@
    "note": "Company-run trials had far fewer undecided trials than government or academic ones, so these rates are not like for like. The record does not say why the rates differ. Linked to, not caused by.",
    "rows": [
     {
-     "met": 227,
-     "decided": 416,
-     "undecided": 169,
-     "judged": 606,
-     "stopped_other": 21,
+     "met": 252,
+     "decided": 470,
+     "undecided": 184,
+     "judged": 678,
+     "stopped_other": 24,
      "rate": [
-      0.5457,
-      0.4976,
-      0.5929
+      0.5362,
+      0.491,
+      0.5808
      ],
      "undecided_share": [
-      0.2789,
-      0.2447,
-      0.3159
+      0.2714,
+      0.2393,
+      0.3061
      ],
      "bounds_if_undecided_counted": [
-      0.388,
-      0.6769
+      0.3853,
+      0.6667
      ],
      "group": "Company",
      "small": false
     },
     {
-     "met": 19,
-     "decided": 78,
-     "undecided": 113,
-     "judged": 204,
+     "met": 22,
+     "decided": 83,
+     "undecided": 126,
+     "judged": 222,
      "stopped_other": 13,
      "rate": [
-      0.2436,
-      0.1619,
-      0.3494
+      0.2651,
+      0.182,
+      0.3689
      ],
      "undecided_share": [
-      0.5539,
-      0.4853,
-      0.6205
+      0.5676,
+      0.5018,
+      0.631
      ],
      "bounds_if_undecided_counted": [
-      0.0995,
-      0.6911
+      0.1053,
+      0.7081
      ],
      "group": "University or hospital",
      "small": false
     },
     {
-     "met": 8,
-     "decided": 36,
-     "undecided": 23,
-     "judged": 60,
+     "met": 9,
+     "decided": 39,
+     "undecided": 24,
+     "judged": 64,
      "stopped_other": 1,
      "rate": [
-      0.2222,
-      0.1172,
-      0.3808
+      0.2308,
+      0.1265,
+      0.3834
      ],
      "undecided_share": [
-      0.3833,
-      0.2709,
-      0.5098
+      0.375,
+      0.2667,
+      0.4975
      ],
      "bounds_if_undecided_counted": [
-      0.1356,
-      0.5254
+      0.1429,
+      0.5238
      ],
      "group": "Academic network",
      "small": false
     },
     {
      "met": 1,
-     "decided": 15,
-     "undecided": 14,
-     "judged": 29,
+     "decided": 19,
+     "undecided": 17,
+     "judged": 36,
      "stopped_other": 0,
      "rate": [
-      0.0667,
-      0.0119,
-      0.2982
+      0.0526,
+      0.0094,
+      0.2464
      ],
      "undecided_share": [
-      0.4828,
-      0.3139,
-      0.6557
+      0.4722,
+      0.3199,
+      0.6299
      ],
      "bounds_if_undecided_counted": [
-      0.0345,
-      0.5172
+      0.0278,
+      0.5
      ],
      "group": "Government",
      "small": true
@@ -927,47 +927,47 @@
    "note": "",
    "rows": [
     {
-     "met": 219,
-     "decided": 493,
+     "met": 245,
+     "decided": 556,
      "undecided": 0,
-     "judged": 528,
-     "stopped_other": 35,
+     "judged": 594,
+     "stopped_other": 38,
      "rate": [
-      0.4442,
-      0.401,
-      0.4883
+      0.4406,
+      0.3999,
+      0.4822
      ],
      "undecided_share": [
       0.0,
       0,
-      0.0072
+      0.0064
      ],
      "bounds_if_undecided_counted": [
-      0.4442,
-      0.4442
+      0.4406,
+      0.4406
      ],
      "group": "Better than the comparison (superiority)",
      "small": false
     },
     {
-     "met": 36,
-     "decided": 51,
+     "met": 39,
+     "decided": 54,
      "undecided": 0,
-     "judged": 51,
+     "judged": 54,
      "stopped_other": 0,
      "rate": [
-      0.7059,
-      0.57,
-      0.8129
+      0.7222,
+      0.5911,
+      0.8238
      ],
      "undecided_share": [
       0.0,
       0,
-      0.07
+      0.0664
      ],
      "bounds_if_undecided_counted": [
-      0.7059,
-      0.7059
+      0.7222,
+      0.7222
      ],
      "group": "Not worse than the comparison (non-inferiority)",
      "small": false
@@ -1003,47 +1003,47 @@
    "note": "",
    "rows": [
     {
-     "met": 238,
-     "decided": 509,
-     "undecided": 245,
-     "judged": 785,
-     "stopped_other": 31,
+     "met": 267,
+     "decided": 573,
+     "undecided": 268,
+     "judged": 875,
+     "stopped_other": 34,
      "rate": [
-      0.4676,
-      0.4246,
-      0.511
+      0.466,
+      0.4255,
+      0.5069
      ],
      "undecided_share": [
-      0.3121,
-      0.2807,
-      0.3454
+      0.3063,
+      0.2766,
+      0.3376
      ],
      "bounds_if_undecided_counted": [
-      0.3156,
-      0.6406
+      0.3175,
+      0.6361
      ],
      "group": "Results posted on the registry",
      "small": false
     },
     {
      "met": 17,
-     "decided": 36,
-     "undecided": 74,
-     "judged": 114,
+     "decided": 38,
+     "undecided": 83,
+     "judged": 125,
      "stopped_other": 4,
      "rate": [
-      0.4722,
-      0.3199,
-      0.6299
+      0.4474,
+      0.3015,
+      0.6029
      ],
      "undecided_share": [
-      0.6491,
-      0.558,
-      0.7306
+      0.664,
+      0.5774,
+      0.7408
      ],
      "bounds_if_undecided_counted": [
-      0.1545,
-      0.8273
+      0.1405,
+      0.8264
      ],
      "group": "Paper only",
      "small": false
@@ -1052,24 +1052,24 @@
   }
  ],
  "overall": {
-  "met": 255,
-  "decided": 545,
-  "undecided": 319,
-  "judged": 899,
-  "stopped_other": 35,
+  "met": 284,
+  "decided": 611,
+  "undecided": 351,
+  "judged": 1000,
+  "stopped_other": 38,
   "rate": [
-   0.4679,
-   0.4264,
-   0.5099
+   0.4648,
+   0.4256,
+   0.5045
   ],
   "undecided_share": [
-   0.3548,
-   0.3242,
-   0.3867
+   0.351,
+   0.322,
+   0.3811
   ],
   "bounds_if_undecided_counted": [
-   0.2951,
-   0.6644
+   0.2952,
+   0.6601
   ],
   "abstention": {
    "heldout": {
@@ -1092,11 +1092,11 @@
      7,
      25
     ],
-    "complete": false
+    "complete": true
    }
   },
   "adjusted_for_uneven_abstention": {
-   "rate": 0.5538,
+   "rate": 0.5508,
    "a_met": 0.438,
    "a_missed": 0.206,
    "how": "The met-rate the record would show if trials that met and trials that missed were left undecided equally often:\np = p_d (1 - a_n) / (p_d (1 - a_n) + (1 - p_d)(1 - a_m)). An estimate with wide uncertainty, not a measurement."
@@ -1122,70 +1122,70 @@
  "ours_matched_to_del_paggio": {
   "scope": "Matched as far as the registry allows: phase 3 only; breast, colorectal or NON-small cell lung cancer; anticancer\nefficacy as the main goal (survival, progression, response, disease-free); no supportive-care, biosimilar or\npharmacokinetic trials; no non-inferiority wording; for PFS and OS, advanced-disease (palliative) trials only.",
   "all": {
-   "met": 51,
-   "decided": 118,
-   "undecided": 23,
-   "judged": 146,
-   "stopped_other": 5,
+   "met": 60,
+   "decided": 136,
+   "undecided": 26,
+   "judged": 168,
+   "stopped_other": 6,
    "rate": [
-    0.4322,
-    0.3464,
-    0.5223
+    0.4412,
+    0.3605,
+    0.5251
    ],
    "undecided_share": [
-    0.1575,
-    0.1073,
-    0.2253
+    0.1548,
+    0.1079,
+    0.2171
    ],
    "bounds_if_undecided_counted": [
-    0.3617,
-    0.5248
+    0.3704,
+    0.5309
    ],
-   "adjusted_for_uneven_abstention": 0.518
+   "adjusted_for_uneven_abstention": 0.5271
   },
   "palliative_pfs_primary": {
-   "met": 28,
-   "decided": 40,
-   "undecided": 6,
-   "judged": 48,
+   "met": 29,
+   "decided": 44,
+   "undecided": 8,
+   "judged": 54,
    "stopped_other": 2,
    "rate": [
-    0.7,
-    0.5457,
-    0.8193
+    0.6591,
+    0.5114,
+    0.7812
    ],
    "undecided_share": [
-    0.125,
-    0.0586,
-    0.247
+    0.1481,
+    0.077,
+    0.266
    ],
    "bounds_if_undecided_counted": [
-    0.6087,
-    0.7391
+    0.5577,
+    0.7115
    ],
-   "adjusted_for_uneven_abstention": 0.7671
+   "adjusted_for_uneven_abstention": 0.7319
   },
   "palliative_os_primary": {
-   "met": 10,
-   "decided": 28,
+   "met": 14,
+   "decided": 36,
    "undecided": 3,
-   "judged": 32,
+   "judged": 40,
    "stopped_other": 1,
    "rate": [
-    0.3571,
-    0.2071,
-    0.5417
+    0.3889,
+    0.2478,
+    0.5514
    ],
    "undecided_share": [
-    0.0938,
-    0.0324,
-    0.2422
+    0.075,
+    0.0258,
+    0.1986
    ],
    "bounds_if_undecided_counted": [
-    0.3226,
-    0.4194
+    0.359,
+    0.4359
    ],
-   "adjusted_for_uneven_abstention": 0.4396
+   "adjusted_for_uneven_abstention": 0.4732
   },
   "differences": [
    "Our trials finished (primary completion) 2010-2023; Del Paggio's were published 2010-2020 in 7 major journals, which favours trials that reported, and reported well.",

@@ -1,27 +1,27 @@
 {
  "version": "forecast board v2",
- "built_from": "the canonical record None (contract v2.3)",
- "contract": null,
+ "built_from": "the canonical record 0xEa6ACaB6d5d60d9629e4124fD1De3363809e3F2E (contract v2.3)",
+ "contract": "0xEa6ACaB6d5d60d9629e4124fD1De3363809e3F2E",
  "rates": {
   "OS": [
    47,
-   156
+   154
   ],
   "OTHER": [
-   78,
-   131
+   76,
+   125
   ],
   "EFS_DFS": [
-   17,
+   15,
    59
   ],
   "PFS": [
-   115,
+   116,
    192
   ],
   "RESPONSE": [
-   23,
-   44
+   22,
+   42
   ]
  },
  "rule": "1. no RESULT or DERIVED paper linked on the registry (even when the linked paper looks like another study);\n  2. no published or presented main result found (checker said \"no\");\n  3. started in 2015 or later;\n  4. an anticancer efficacy main goal (survival, progression, recurrence or disease-free, response);\n  5. not run by a company in substance (a company-named sponsor is excluded even if the registry class says OTHER).",
@@ -40,11 +40,18 @@
    "primary_outcome": "Progression free survival",
    "endpoint_group": "PFS",
    "endpoint_words": "time before the cancer grew",
-   "base_met": 115,
+   "base_met": 116,
    "base_decided": 192,
-   "prob_bp": 5979,
+   "prob_bp": 6031,
    "note": "",
-   "formula": "Gen for Med v2.3 base rate: decided cancer phase 3 trials in the record with a PFS main goal met 115/192; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v2.3 base rate: decided cancer phase 3 trials in the record with a PFS main goal met 116/192; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0x6ccde9e66c52d2bc3bddca9fb6332f8f5078aa29ffdf307a95fed4e4189b6143",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT05869227",
+    "prob_bp": 6031,
+    "sealed_at": 29945530
+   }
   },
   {
    "nct": "NCT02301286",
@@ -58,10 +65,17 @@
    "endpoint_group": "OS",
    "endpoint_words": "how long patients lived",
    "base_met": 47,
-   "base_decided": 156,
-   "prob_bp": 3038,
+   "base_decided": 154,
+   "prob_bp": 3077,
    "note": "",
-   "formula": "Gen for Med v2.3 base rate: decided cancer phase 3 trials in the record with a OS main goal met 47/156; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v2.3 base rate: decided cancer phase 3 trials in the record with a OS main goal met 47/154; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0xfb5e4098d82a71fd509c57170f84c71bd9ebda7cf4661cd3feda64111f270117",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT02301286",
+    "prob_bp": 3077,
+    "sealed_at": 29945530
+   }
   },
   {
    "nct": "NCT03464305",
@@ -75,10 +89,17 @@
    "endpoint_group": "OS",
    "endpoint_words": "how long patients lived",
    "base_met": 47,
-   "base_decided": 156,
-   "prob_bp": 3038,
+   "base_decided": 154,
+   "prob_bp": 3077,
    "note": "",
-   "formula": "Gen for Med v2.3 base rate: decided cancer phase 3 trials in the record with a OS main goal met 47/156; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v2.3 base rate: decided cancer phase 3 trials in the record with a OS main goal met 47/154; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0x736b7d186fddb517478745a1ca0bb77f4bb04552e89504cbc59908f97619e4c7",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT03464305",
+    "prob_bp": 3077,
+    "sealed_at": 29945530
+   }
   },
   {
    "nct": "NCT04540692",
@@ -91,11 +112,18 @@
    "primary_outcome": "Invasive disease-free survival (IDFS)",
    "endpoint_group": "EFS_DFS",
    "endpoint_words": "time free of the disease coming back",
-   "base_met": 17,
+   "base_met": 15,
    "base_decided": 59,
-   "prob_bp": 2951,
+   "prob_bp": 2623,
    "note": "NEOSAMBA: kept; the published results the checker found are from an earlier phase 2 study, not this trial",
-   "formula": "Gen for Med v2.3 base rate: decided cancer phase 3 trials in the record with a EFS_DFS main goal met 17/59; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v2.3 base rate: decided cancer phase 3 trials in the record with a EFS_DFS main goal met 15/59; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0xed3019c472058be1e55a6c33fead202dd96b55c54eacc63b79858d3f588ee4ff",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT04540692",
+    "prob_bp": 2623,
+    "sealed_at": 29945530
+   }
   },
   {
    "nct": "NCT03574571",
@@ -109,10 +137,17 @@
    "endpoint_group": "OS",
    "endpoint_words": "how long patients lived",
    "base_met": 47,
-   "base_decided": 156,
-   "prob_bp": 3038,
+   "base_decided": 154,
+   "prob_bp": 3077,
    "note": "kept, with a warning: its overall-survival readout is expected around the end of 2026, so this may resolve soon",
-   "formula": "Gen for Med v2.3 base rate: decided cancer phase 3 trials in the record with a OS main goal met 47/156; p=(k+1)/(d+2). No adjustment, no skill claimed."
+   "formula": "Gen for Med v2.3 base rate: decided cancer phase 3 trials in the record with a OS main goal met 47/154; p=(k+1)/(d+2). No adjustment, no skill claimed.",
+   "seal_tx": "0x0b763dc8a9ae3dd4f7e2960def64762574f8ae0dbdca32b4dbf300fc60e798b1",
+   "seal_status": "ACCEPTED",
+   "sealed": {
+    "nct": "NCT03574571",
+    "prob_bp": 3077,
+    "sealed_at": 29945530
+   }
   }
  ],
  "excluded": [

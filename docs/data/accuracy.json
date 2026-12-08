@@ -923,10 +923,7 @@
    "title": "Development set (60, used to tune the rules)",
    "reference_file": "eval/handcheck-final-v1.csv",
    "n": 60,
-   "missing_from_record": [
-    "NCT01410565",
-    "NCT00647296"
-   ],
+   "missing_from_record": [],
    "reference_labels": {
     "NOT_MET": 12,
     "MIXED": 3,
@@ -1171,7 +1168,7 @@
    "plain_rule_differs_on_chain": [],
    "unclear_codes": {
     "Q_NOT_PRIMARY": 3,
-    "M_UNCLEAR": 15,
+    "M_UNCLEAR": 17,
     "Q_STOP_REASON": 3,
     "Q_NOT_ON_PAGE": 3,
     "Q_SECONDARY": 1,
@@ -1413,12 +1410,12 @@
      "nct": "NCT01410565",
      "ref": "STOPPED_OTHER",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "SUPERIORITY",
+     "code": "M_UNCLEAR",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT04237584",
@@ -1765,12 +1762,12 @@
      "nct": "NCT00647296",
      "ref": "UNCLEAR",
      "ref_design": "OTHER",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "OTHER",
+     "code": "M_UNCLEAR",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT01610284",
@@ -1843,12 +1840,10 @@
  },
  "stability": {
   "compared": 60,
-  "identical": 47,
+  "identical": 49,
   "changed": [
-   "NCT00647296",
    "NCT00689936",
    "NCT00976456",
-   "NCT01410565",
    "NCT01610284",
    "NCT02119663",
    "NCT02383966",

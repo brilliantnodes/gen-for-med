@@ -78,3 +78,4 @@ details.tech summary { cursor: pointer; color: var(--muted); }
   .cards { grid-template-columns: 1fr; }
   .search { flex-wrap: wrap; }
 }
+.card, .card blockquote, .headline, .caveat, .fine { overflow-wrap: anywhere; min-width: 0; }

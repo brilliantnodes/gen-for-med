@@ -91,18 +91,21 @@ def run_summary(run: dict) -> tuple:
                 continue
             txs += 1
             ok = a.get("result_name") == "MAJORITY_AGREE" and a.get("status") in ("ACCEPTED", "FINALIZED") and isinstance(a.get("result"), dict)
-            outcomes["agreement" if ok else (a.get("result_name") or a.get("status") or "unknown")] += 1
+            dup = a.get("result_name") == "MAJORITY_AGREE" and isinstance(a.get("result"), str) and "already recorded" in a["result"]
+            outcomes["agreement" if ok else ("duplicate send refused by the contract (nothing written)" if dup else
+                                             (a.get("result_name") or a.get("status") or "unknown"))] += 1
             if a.get("seconds"):
                 secs.append(a["seconds"])
             v = Counter((a.get("votes") or {}).values())
             votes.append({"tx": a["tx"], "batch": b["i"], "ncts": a.get("ncts", b["ncts"]), "status": a.get("status"), "outcome": a.get("result_name"),
                           "decision": a.get("decision"), "rounds": a.get("rounds"), "rotations": a.get("rotations"), "leader": a.get("leader", ""),
                           "leader_model": a.get("leader_model", ""), "agree": v.get("agree", 0), "disagree": v.get("disagree", 0),
-                          "timeout": v.get("timeout", 0), "idle": v.get("idle", 0), "votes": a.get("votes") or {}})
+                          "timeout": v.get("timeout", 0), "idle": v.get("idle", 0), "counted": ok, "votes": a.get("votes") or {}})
     secs.sort()
-    agreed = [x for x in votes if x["outcome"] == "MAJORITY_AGREE"]
+    agreed = [x for x in votes if x["counted"]]
     s = {"transactions": txs, "outcomes": dict(outcomes),
-         "no_agreement": sum(v for k, v in outcomes.items() if k != "agreement"),
+         "no_agreement": sum(v for k, v in outcomes.items() if k not in ("agreement", "duplicate send refused by the contract (nothing written)")),
+         "duplicate_sends": outcomes.get("duplicate send refused by the contract (nothing written)", 0),
          "agreed_with_a_dissent": sum(1 for x in agreed if x["disagree"] > 0),
          "agreed_transactions": len(agreed),
          "agree_votes_per_agreed_tx": dict(Counter(x["agree"] for x in agreed)),

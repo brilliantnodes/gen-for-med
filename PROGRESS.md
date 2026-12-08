@@ -75,6 +75,65 @@ Project week: Mon 7 Dec 04:00 to Mon 14 Dec 03:59. Build by Tue 8 Dec; trial run
 - 02:30 Forecast board v1 sealed: 18 trials on 0x61F9010a7b3ccCAAF0134Bfd91475b21BD6dd3f0, probabilities 30% (OS,
   EFS/DFS main goals) to 60% (PFS, other), from our own met-rates; seal transactions in `data/forecast/board-v1.json`.
 
+## Monday 7 Dec: independent audit, contract v2.3 and one record
+
+An independent audit of commit cd93cc9 (7 Dec) found the project NOT READY: 2 critical, 9 high, 10 medium and 8 low
+findings. What was done about each one, in the order of the audit:
+
+- **C1, no single record.** The v2.1/v2.2 verdicts sat on 33 throwaway contracts merged by our script. Now ONE
+  contract of the final version holds every verdict: `0xEa6ACaB6d5d60d9629e4124fD1De3363809e3F2E` (deployed 7 Dec 10:14 Dubai; a first deploy four
+  minutes earlier held 0 trials and was replaced because the runner's read-back needed a `recorded` view). The site,
+  the CLI (`lookup`, `rates`) and `docs/data/` read only that contract (`tools/readback.py`). The old contracts are
+  listed in `data/dev-runs/`.
+- **C1 / H3, the runner.** `tools/run_canonical.py` counts a transaction only if `result_name` is MAJORITY_AGREE; the
+  old runner counted any FINALIZED status (three batches without agreement had slipped through). Contract v2.3 never
+  writes a failed AI call: the trial is NO_ANSWER and can be sent again.
+- **C2, forecast board.** Board v1 is withdrawn (ATLAS, ALTERNATE and PCS IV had published results years ago). Board
+  v2: 5 trials (from 20 candidates checked on 7 Dec; 15 excluded by a fixed rule, each with its reason), sealed on the canonical contract on 8 Dec at 16:10 Dubai with base rates from the final record. Early submission can no longer block scoring (unfinished trials are not written; reopen with new
+  evidence works for anyone).
+- **H1, development vs held-out.** A held-out set of 60 (same strata, new hash) was drawn at 10:00, labelled by two
+  blind AI agents and an AI adjudicator (all claude-opus-5-5), committed and pushed at 10:28:49 (55756a5) before the
+  final contract read any of them. "Hand-checked" wording was replaced everywhere with an accurate description.
+- **H2, the "..." quotes and aliases.** One sentence, at most 80 characters skipped, no negation in the gap; OS alias
+  needs "death from any cause" and never counts with progression words; quote context at most two sentences. The
+  auditor's probes A1-A3 are now tests that must fail to reproduce; mutations M1, M10, M13 are killed.
+- **H4, version mix.** One pass of v2.3 over all 1,000 (+ the held-out 60, which are part of the 1,000).
+- **H5, H6, uneven abstention and fair comparisons.** Headline is met vs not met end to end; both error types shown;
+  STOPPED_OTHER is not counted as a missed goal; rates show bounds and an abstention-adjusted estimate; the Del Paggio
+  comparison uses a matched subset and labels its PFS/OS figures as palliative superiority trials.
+- **H7, bare numbers.** Every verdict stores its quote in place (the whole posted analysis or the paper sentence);
+  a registry hazard ratio above 1 with no stated direction can no longer support MET (Q_DIRECTION). Of 284 MET verdicts, 72 rest on a registry p-value alone (the card shows the whole analysis); 2 trials were left undecided by the direction check.
+- **H8, reopen.** New evidence required; 2 reopens per account; UNCLEAR never replaces a decided verdict.
+- **H9, live.** `docs/` is ready for GitHub Pages (`.nojekyll`, favicon, relative links); the owner switches Pages on.
+  Bradbury: no funded key, so the record stays on Studio (said on every page).
+- **Mediums and lows.** Vote table published and consensus wording corrected (M1); stale text fixed (M2); "AI labels,
+  not clinicians" everywhere (M3); "What works" renamed (M4); plain words with codes in small print (M5); dashboard
+  uses the contract's own facts and the plain rule reads all analyses (M6); no sideways scrolling at 390 px (M7);
+  forecast details (M8); run-to-run stability reported (M9); each reason code has its own label (M10); FREEZE.json
+  restored with amendments in a separate file (L1); internal names removed (L2); LICENSE and LICENSE-DATA (L3);
+  Relyvrio withdrawal wording (L4); favicon (L5); check_preview month rule (L6); stored context (L7); sponsor caveat (L8).
+
+The run, honestly: Studio executes one contract's transactions strictly one after another. The final run started
+7 Dec 10:14 and ended 8 Dec 15:56 Dubai time (296 transactions; 13 without agreement, all re-sent). Gaps (all in
+`runlogs`, summarised here): the workspace restarted at about 13:03, 17:22-17:29 and 22:24-22:50 on 7 Dec, and the
+runner was stopped from about 03:41 to 10:35 on 8 Dec (about 7 hours with the contract idle); after each restart the
+in-flight transactions were polled, never re-sent. Two transactions were re-sent by a runner bug (a local-time slip)
+before it was fixed; the contract refused both ("already recorded", nothing written). For one hour (15:47-16:47 on 7 Dec)
+unsent work was split into batches of 3 to cut leader rotations; it was slower per trial, so it went back to 5. Every
+batch with a held-out trial was sent after the held-out labels were pushed (first held-out send 8 Dec 10:56).
+
+Final numbers (from the one contract, read back 8 Dec):
+- 1,000 trials: MET 281, NOT_MET 259, MIXED 31, STOPPED_EFFICACY 3, STOPPED_FUTILITY 29, STOPPED_SAFETY 8,
+  STOPPED_OTHER 38, UNCLEAR 328, NO_EVIDENCE 23. Met-rate 284/611 = 46% (43-50); 351 undecided; bounds 30%-66%;
+  abstention-adjusted estimate 55%.
+- Held-out (55 decided reference labels): validators 36/55 = 66% (52-77) vs simple rule 21/55 = 38% (26-51), met vs not
+  met end to end. Validators called 0/39 not-met trials met and 0/16 met trials not met; no answer on 7/16 met vs 12/39
+  not-met. Simple rule called 7/39 not-met trials met.
+- Development (tuned on): 31/50 vs 18/50. Run to run (v2.2 vs v2.3): 49/60 identical.
+- Consensus: 281 of 296 submit transactions agreed (13 without agreement, 2 refused duplicates); 119 of the 281 had at
+  least one dissenting validator.
+- Tests: 314 pass; mutation testing 33/33 killed.
+
 ## Estimate for the 1,000 (100 batches of 10, written before the run)
 
 - Time per batch of 10 on Studio: 32 to 326 s over 8 runs (median about 120 s). One contract runs its transactions one at a time:
@@ -85,7 +144,7 @@ Project week: Mon 7 Dec 04:00 to Mon 14 Dec 03:59. Build by Tue 8 Dec; trial run
 
 ## Next
 
-1. Freeze the prompt and contract (v1) and deploy one production contract per 25 batches; run the 1,000.
-2. Blind labelling of the 60 hand-check trials (two passes, kappa), then the accuracy tables.
-3. Forecast board: 15-20 ongoing trials that finished enrolling, with met-rate base rates (Del Paggio).
-4. Enable GitHub Pages on `docs/` (project owner), Medium article, X post, video and thumbnail.
+1. Switch on GitHub Pages on `docs/` (project owner), then put the site address in the README and the portal.
+2. A clinician spot-check of 20 reference labels.
+3. Bradbury: deploy the same contract there if a funded testnet key becomes available.
+4. Medium article, X post, video and thumbnail.

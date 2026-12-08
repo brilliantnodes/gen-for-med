@@ -8,24 +8,24 @@
  "code_sha256": "aae53915185d36aa41f124a3bca28a527baf06430152daa9adbf7b5c5df22e98",
  "run": "canonical-v23",
  "totals": {
-  "batches": 219,
-  "forecasts": 0,
-  "rulings": 904,
+  "batches": 283,
+  "forecasts": 5,
+  "rulings": 1001,
   "states": {
    "NO_EVIDENCE": 23,
-   "RULED": 881
+   "RULED": 978
   },
-  "trials": 904,
+  "trials": 1001,
   "verdicts": {
-   "MET": 253,
-   "MIXED": 29,
-   "NOT_MET": 234,
+   "MET": 281,
+   "MIXED": 31,
+   "NOT_MET": 259,
    "STOPPED_EFFICACY": 3,
-   "STOPPED_FUTILITY": 24,
-   "STOPPED_OTHER": 35,
-   "STOPPED_SAFETY": 6,
-   "UNCLEAR": 297
+   "STOPPED_FUTILITY": 29,
+   "STOPPED_OTHER": 38,
+   "STOPPED_SAFETY": 8,
+   "UNCLEAR": 329
   }
  },
- "read_back_trials": 899
+ "read_back_trials": 1001
 }
