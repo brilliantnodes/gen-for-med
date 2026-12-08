@@ -1,37 +1,37 @@
 {
- "transactions": 183,
+ "transactions": 229,
  "outcomes": {
-  "agreement": 166,
+  "agreement": 210,
   "STUDIO_STALL": 5,
   "MAJORITY_AGREE": 2,
-  "MAJORITY_DISAGREE": 10
+  "MAJORITY_DISAGREE": 12
  },
- "no_agreement": 17,
- "agreed_with_a_dissent": 79,
- "agreed_transactions": 168,
+ "no_agreement": 19,
+ "agreed_with_a_dissent": 97,
+ "agreed_transactions": 212,
  "agree_votes_per_agreed_tx": {
-  "3": 168
+  "3": 212
  },
- "seconds_median": 791,
- "test_gen_spent_estimate": 18.4,
+ "seconds_median": 764,
+ "test_gen_spent_estimate": 23.0,
  "started_utc": "2026-12-07 06:14:23",
- "finished_utc": "2026-12-07 22:38:01",
+ "finished_utc": "2026-12-08 09:38:33",
  "started_dubai": "07 Dec 2026 10:14",
- "finished_dubai": "08 Dec 2026 02:38",
+ "finished_dubai": "08 Dec 2026 13:38",
  "sequential_note": "One contract; Studio executes its transactions one after another.",
  "contract": "0xEa6ACaB6d5d60d9629e4124fD1De3363809e3F2E",
  "version": "gen-for-med v2.3 (rulebook v2, 7 Dec 2026)",
- "trials": 728,
+ "trials": 899,
  "labels": {
-  "UNCLEAR": 239,
-  "NOT_MET": 188,
-  "MET": 214,
+  "UNCLEAR": 296,
+  "NOT_MET": 233,
+  "MET": 252,
   "STOPPED_SAFETY": 6,
-  "STOPPED_OTHER": 31,
+  "STOPPED_OTHER": 35,
   "STOPPED_EFFICACY": 3,
-  "NO_EVIDENCE": 13,
-  "STOPPED_FUTILITY": 15,
-  "MIXED": 19
+  "NO_EVIDENCE": 23,
+  "STOPPED_FUTILITY": 24,
+  "MIXED": 27
  },
  "never_written": []
 }

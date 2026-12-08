@@ -113,12 +113,20 @@ def recorded(addr, ncts) -> set:
             time.sleep(10)
 
 
+HELDOUT = set()
+
+
 def next_batch(st, busy):
+    """The next open batch; batches holding held-out trials go first once they are queued (so the headline set is
+    complete as early as possible), then everything else in list order."""
     with LOCK:
-        for b in st.d["batches"]:
-            if not b["done"] and not b["gave_up"] and b["i"] not in busy:
-                busy.add(b["i"])
-                return b
+        if not HELDOUT and st.d.get("heldout_added"):
+            HELDOUT.update(heldout())
+        cands = [b for b in st.d["batches"] if not b["done"] and not b["gave_up"] and b["i"] not in busy]
+        cands.sort(key=lambda b: (not (set(b["ncts"]) & HELDOUT), 0))
+        if cands:
+            busy.add(cands[0]["i"])
+            return cands[0]
     return None
 
 

@@ -6,68 +6,7 @@
    "title": "Held-out set (60, never used to tune the rules)",
    "reference_file": "eval/heldout/handcheck-heldout-v1.csv",
    "n": 60,
-   "missing_from_record": [
-    "NCT01073865",
-    "NCT00796445",
-    "NCT03682224",
-    "NCT04024462",
-    "NCT01763645",
-    "NCT00600340",
-    "NCT01165281",
-    "NCT00078949",
-    "NCT01964378",
-    "NCT02073682",
-    "NCT03447769",
-    "NCT04931862",
-    "NCT00626548",
-    "NCT01077518",
-    "NCT01798485",
-    "NCT04163900",
-    "NCT04551066",
-    "NCT01077154",
-    "NCT05128773",
-    "NCT01339910",
-    "NCT01901302",
-    "NCT02807181",
-    "NCT01439347",
-    "NCT01023308",
-    "NCT01096368",
-    "NCT03635983",
-    "NCT01193244",
-    "NCT01854294",
-    "NCT03875092",
-    "NCT00718549",
-    "NCT01160211",
-    "NCT01905657",
-    "NCT00151242",
-    "NCT02055781",
-    "NCT02741570",
-    "NCT02256436",
-    "NCT01387269",
-    "NCT02726581",
-    "NCT00103506",
-    "NCT00952588",
-    "NCT04924062",
-    "NCT00617981",
-    "NCT01718873",
-    "NCT03039673",
-    "NCT00640471",
-    "NCT00284258",
-    "NCT00676507",
-    "NCT01480869",
-    "NCT01709149",
-    "NCT00035815",
-    "NCT05053035",
-    "NCT02496767",
-    "NCT00330681",
-    "NCT02623699",
-    "NCT03285490",
-    "NCT01007942",
-    "NCT01345682",
-    "NCT01000025",
-    "NCT02545075",
-    "NCT00820248"
-   ],
+   "missing_from_record": [],
    "reference_labels": {
     "MET": 15,
     "NOT_MET": 22,
@@ -80,35 +19,39 @@
    },
    "validators": {
     "met_vs_not_end_to_end": {
-     "k": 0,
+     "k": 36,
      "n": 55,
      "wilson": [
-      0.0,
-      0,
-      0.065
+      0.655,
+      0.523,
+      0.766
      ]
     },
     "met_vs_not_when_answering": {
-     "k": 0,
-     "n": 0,
-     "wilson": null
+     "k": 36,
+     "n": 36,
+     "wilson": [
+      1.0,
+      0.904,
+      1
+     ]
     },
     "coverage": {
-     "k": 0,
+     "k": 37,
      "n": 60,
      "wilson": [
-      0.0,
-      0,
-      0.06
+      0.617,
+      0.49,
+      0.729
      ]
     },
     "ref_met_called_met": {
-     "k": 0,
+     "k": 9,
      "n": 16,
      "wilson": [
-      0.0,
-      0,
-      0.194
+      0.562,
+      0.332,
+      0.769
      ]
     },
     "ref_met_called_not_met": {
@@ -121,12 +64,12 @@
      ]
     },
     "ref_met_no_answer": {
-     "k": 16,
+     "k": 7,
      "n": 16,
      "wilson": [
-      1.0,
-      0.806,
-      1
+      0.438,
+      0.231,
+      0.668
      ]
     },
     "ref_not_met_called_met": {
@@ -139,21 +82,21 @@
      ]
     },
     "ref_not_met_called_not_met": {
-     "k": 0,
+     "k": 27,
      "n": 39,
      "wilson": [
-      0.0,
-      0,
-      0.09
+      0.692,
+      0.536,
+      0.814
      ]
     },
     "ref_not_met_no_answer": {
-     "k": 39,
+     "k": 12,
      "n": 39,
      "wilson": [
-      1.0,
-      0.91,
-      1
+      0.308,
+      0.186,
+      0.464
      ]
     },
     "missed_goal_called_met": {
@@ -165,20 +108,24 @@
       0.102
      ]
     },
-    "missed_goal_answered": 0,
+    "missed_goal_answered": 27,
     "exact_8_class_end_to_end": {
-     "k": 5,
+     "k": 36,
      "n": 60,
      "wilson": [
-      0.083,
-      0.036,
-      0.181
+      0.6,
+      0.474,
+      0.714
      ]
     },
     "exact_when_answering": {
-     "k": 0,
-     "n": 0,
-     "wilson": null
+     "k": 32,
+     "n": 37,
+     "wilson": [
+      0.865,
+      0.72,
+      0.941
+     ]
     }
    },
    "plain_rule": {
@@ -293,672 +240,682 @@
     }
    },
    "design_agreement_when_answering": {
-    "k": 0,
-    "n": 0,
-    "wilson": null
+    "k": 36,
+    "n": 37,
+    "wilson": [
+     0.973,
+     0.862,
+     0.995
+    ]
    },
    "plain_rule_differs_on_chain": [],
-   "unclear_codes": {},
+   "unclear_codes": {
+    "M_UNCLEAR": 12,
+    "Q_NOT_PRIMARY": 4,
+    "S_SCHEMA": 2,
+    "Q_SECONDARY": 1,
+    "Q_NOT_ON_PAGE": 3
+   },
    "rows": [
     {
      "nct": "NCT01073865",
      "ref": "MET",
      "ref_design": "NON_INFERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "MET",
+     "validators_design": "NON_INFERIORITY",
      "code": "",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT00796445",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "STOPPED_FUTILITY",
+     "validators_design": "NON_INFERIORITY",
      "code": "",
      "plain": "NOT_MET",
      "plain_p": "0.8566",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT03682224",
      "ref": "UNCLEAR",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "SUPERIORITY",
+     "code": "M_UNCLEAR",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT04024462",
      "ref": "MET",
      "ref_design": "NON_INFERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "MET",
+     "validators_design": "NON_INFERIORITY",
      "code": "",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT01763645",
      "ref": "MET",
      "ref_design": "NON_INFERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "NON_INFERIORITY",
+     "code": "Q_NOT_PRIMARY",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT00600340",
      "ref": "MET",
      "ref_design": "NON_INFERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "NON_INFERIORITY",
+     "code": "Q_NOT_PRIMARY",
      "plain": "NOT_MET",
      "plain_p": "0.1983",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT01165281",
      "ref": "MET",
      "ref_design": "NON_INFERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "OTHER",
+     "code": "S_SCHEMA",
      "plain": "NOT_MET",
      "plain_p": "0.786",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT00078949",
      "ref": "MIXED",
      "ref_design": "NON_INFERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "OTHER",
+     "code": "S_SCHEMA",
      "plain": "MET",
      "plain_p": "0.005",
-     "chain_plain": ""
+     "chain_plain": "MET"
     },
     {
      "nct": "NCT01964378",
      "ref": "MET",
      "ref_design": "NON_INFERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "NON_INFERIORITY",
+     "code": "Q_SECONDARY",
      "plain": "MET",
      "plain_p": "< 0.0001",
-     "chain_plain": ""
+     "chain_plain": "MET"
     },
     {
      "nct": "NCT02073682",
      "ref": "MET",
      "ref_design": "NON_INFERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "NON_INFERIORITY",
+     "code": "Q_NOT_PRIMARY",
      "plain": "MET",
      "plain_p": "0.0056",
-     "chain_plain": ""
+     "chain_plain": "MET"
     },
     {
      "nct": "NCT03447769",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "NOT_MET",
      "plain_p": "0.258",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT04931862",
      "ref": "STOPPED_FUTILITY",
      "ref_design": "OTHER",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "OTHER",
+     "code": "M_UNCLEAR",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT00626548",
      "ref": "STOPPED_FUTILITY",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "STOPPED_FUTILITY",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT01077518",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "NOT_MET",
      "plain_p": "0.1390",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT01798485",
      "ref": "STOPPED_FUTILITY",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "STOPPED_FUTILITY",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "NOT_MET",
      "plain_p": "0.3293",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT04163900",
      "ref": "STOPPED_FUTILITY",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "STOPPED_FUTILITY",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT04551066",
      "ref": "STOPPED_FUTILITY",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "NOT_MET",
      "plain_p": "0.4224",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT01077154",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "NOT_MET",
      "plain_p": "0.70",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT05128773",
      "ref": "STOPPED_OTHER",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "SUPERIORITY",
+     "code": "M_UNCLEAR",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT01339910",
      "ref": "STOPPED_SAFETY",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "NOT_MET",
      "plain_p": "0.07",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT01901302",
      "ref": "STOPPED_OTHER",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "OTHER",
+     "code": "M_UNCLEAR",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT02807181",
      "ref": "STOPPED_OTHER",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "OTHER",
+     "code": "M_UNCLEAR",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT01439347",
      "ref": "STOPPED_OTHER",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "OTHER",
+     "code": "M_UNCLEAR",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT01023308",
      "ref": "MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "SUPERIORITY",
+     "code": "M_UNCLEAR",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT01096368",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "NOT_MET",
      "plain_p": "0.229",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT03635983",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "MET",
      "plain_p": "0.0311",
-     "chain_plain": ""
+     "chain_plain": "MET"
     },
     {
      "nct": "NCT01193244",
      "ref": "MIXED",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "MIXED",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "MET",
      "plain_p": "<0.00001",
-     "chain_plain": ""
+     "chain_plain": "MET"
     },
     {
      "nct": "NCT01854294",
      "ref": "UNCLEAR",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
+     "validators": "NO_EVIDENCE",
      "validators_design": "",
      "code": "",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT03875092",
      "ref": "UNCLEAR",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT00718549",
      "ref": "MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "SUPERIORITY",
+     "code": "M_UNCLEAR",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT01160211",
      "ref": "MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "MET",
      "plain_p": "0.0063",
-     "chain_plain": ""
+     "chain_plain": "MET"
     },
     {
      "nct": "NCT01905657",
      "ref": "MIXED",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "SUPERIORITY",
+     "code": "Q_NOT_ON_PAGE",
      "plain": "MET",
      "plain_p": "0.00024",
-     "chain_plain": ""
+     "chain_plain": "MET"
     },
     {
      "nct": "NCT00151242",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT02055781",
      "ref": "MIXED",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "MIXED",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "MET",
      "plain_p": "0.0011",
-     "chain_plain": ""
+     "chain_plain": "MET"
     },
     {
      "nct": "NCT02741570",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "MET",
      "plain_p": "0.0469",
-     "chain_plain": ""
+     "chain_plain": "MET"
     },
     {
      "nct": "NCT02256436",
      "ref": "MIXED",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "MIXED",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "NOT_MET",
      "plain_p": "0.41648",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT01387269",
      "ref": "MIXED",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "MIXED",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "MET",
      "plain_p": "< 0.0001",
-     "chain_plain": ""
+     "chain_plain": "MET"
     },
     {
      "nct": "NCT02726581",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT00103506",
      "ref": "STOPPED_EFFICACY",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT00952588",
      "ref": "UNCLEAR",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "SUPERIORITY",
+     "code": "M_UNCLEAR",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT04924062",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT00617981",
      "ref": "UNCLEAR",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "SUPERIORITY",
+     "code": "M_UNCLEAR",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT01718873",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT03039673",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT00640471",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT00284258",
      "ref": "MET",
      "ref_design": "NON_INFERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "MET",
+     "validators_design": "NON_INFERIORITY",
      "code": "",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT00676507",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "SUPERIORITY",
+     "code": "M_UNCLEAR",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT01480869",
      "ref": "MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT01709149",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "NOT_MET",
      "plain_p": "0.1140",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT00035815",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "NOT_MET",
      "plain_p": "0.529",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT05053035",
      "ref": "STOPPED_OTHER",
      "ref_design": "OTHER",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "OTHER",
+     "code": "M_UNCLEAR",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT02496767",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "NOT_MET",
      "plain_p": "0.3782",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT00330681",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "SUPERIORITY",
+     "code": "Q_NOT_ON_PAGE",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT02623699",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "OTHER",
+     "code": "Q_NOT_ON_PAGE",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT03285490",
      "ref": "MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "MET",
      "plain_p": "<0.0001",
-     "chain_plain": ""
+     "chain_plain": "MET"
     },
     {
      "nct": "NCT01007942",
      "ref": "MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "MET",
      "plain_p": "0.0067",
-     "chain_plain": ""
+     "chain_plain": "MET"
     },
     {
      "nct": "NCT01345682",
      "ref": "MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "MET",
      "plain_p": "0.0257",
-     "chain_plain": ""
+     "chain_plain": "MET"
     },
     {
      "nct": "NCT01000025",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "NOT_MET",
      "plain_p": "0.506",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT02545075",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "NOT_MET",
      "plain_p": "0.5059",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT00820248",
      "ref": "NOT_MET",
      "ref_design": "NON_INFERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
-     "code": "",
+     "validators": "UNCLEAR",
+     "validators_design": "NON_INFERIORITY",
+     "code": "Q_NOT_PRIMARY",
      "plain": "NOT_MET",
      "plain_p": "0.83",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     }
    ]
   },
@@ -967,13 +924,8 @@
    "reference_file": "eval/handcheck-final-v1.csv",
    "n": 60,
    "missing_from_record": [
-    "NCT00976456",
-    "NCT01767857",
     "NCT01410565",
-    "NCT01419197",
-    "NCT03520959",
-    "NCT00647296",
-    "NCT03414983"
+    "NCT00647296"
    ],
    "reference_labels": {
     "NOT_MET": 12,
@@ -987,30 +939,30 @@
    },
    "validators": {
     "met_vs_not_end_to_end": {
-     "k": 27,
+     "k": 31,
      "n": 50,
      "wilson": [
-      0.54,
-      0.404,
-      0.67
+      0.62,
+      0.482,
+      0.741
      ]
     },
     "met_vs_not_when_answering": {
-     "k": 27,
-     "n": 27,
+     "k": 31,
+     "n": 32,
      "wilson": [
-      1.0,
-      0.875,
-      1.0
+      0.969,
+      0.843,
+      0.994
      ]
     },
     "coverage": {
-     "k": 27,
+     "k": 32,
      "n": 60,
      "wilson": [
-      0.45,
-      0.331,
-      0.575
+      0.533,
+      0.409,
+      0.654
      ]
     },
     "ref_met_called_met": {
@@ -1023,21 +975,21 @@
      ]
     },
     "ref_met_called_not_met": {
-     "k": 0,
+     "k": 1,
      "n": 17,
      "wilson": [
-      0.0,
-      0,
-      0.184
+      0.059,
+      0.01,
+      0.27
      ]
     },
     "ref_met_no_answer": {
-     "k": 8,
+     "k": 7,
      "n": 17,
      "wilson": [
-      0.471,
-      0.262,
-      0.69
+      0.412,
+      0.216,
+      0.64
      ]
     },
     "ref_not_met_called_met": {
@@ -1050,21 +1002,21 @@
      ]
     },
     "ref_not_met_called_not_met": {
-     "k": 18,
+     "k": 22,
      "n": 33,
      "wilson": [
-      0.545,
-      0.38,
-      0.702
+      0.667,
+      0.496,
+      0.802
      ]
     },
     "ref_not_met_no_answer": {
-     "k": 15,
+     "k": 11,
      "n": 33,
      "wilson": [
-      0.455,
-      0.298,
-      0.62
+      0.333,
+      0.198,
+      0.504
      ]
     },
     "missed_goal_called_met": {
@@ -1076,23 +1028,23 @@
       0.133
      ]
     },
-    "missed_goal_answered": 15,
+    "missed_goal_answered": 18,
     "exact_8_class_end_to_end": {
-     "k": 36,
+     "k": 40,
      "n": 60,
      "wilson": [
-      0.6,
-      0.474,
-      0.714
+      0.667,
+      0.541,
+      0.773
      ]
     },
     "exact_when_answering": {
-     "k": 26,
-     "n": 27,
+     "k": 30,
+     "n": 32,
      "wilson": [
-      0.963,
-      0.817,
-      0.993
+      0.938,
+      0.799,
+      0.983
      ]
     }
    },
@@ -1208,12 +1160,12 @@
     }
    },
    "design_agreement_when_answering": {
-    "k": 27,
-    "n": 27,
+    "k": 32,
+    "n": 32,
     "wilson": [
      1.0,
-     0.875,
-     1.0
+     0.893,
+     1
     ]
    },
    "plain_rule_differs_on_chain": [],
@@ -1285,12 +1237,12 @@
      "nct": "NCT00976456",
      "ref": "NOT_MET",
      "ref_design": "NON_INFERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "NON_INFERIORITY",
      "code": "",
      "plain": "NOT_MET",
      "plain_p": "0.0583",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT01761266",
@@ -1384,12 +1336,12 @@
      "nct": "NCT01767857",
      "ref": "STOPPED_FUTILITY",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "STOPPED_FUTILITY",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "NOT_MET",
      "plain_p": "0.613",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT03498716",
@@ -1538,23 +1490,23 @@
      "nct": "NCT01419197",
      "ref": "STOPPED_EFFICACY",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "MIXED",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "MET",
      "plain_p": "<0.0001",
-     "chain_plain": ""
+     "chain_plain": "MET"
     },
     {
      "nct": "NCT03520959",
      "ref": "STOPPED_OTHER",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "STOPPED_OTHER",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "VOID",
      "plain_p": "",
-     "chain_plain": ""
+     "chain_plain": "VOID"
     },
     {
      "nct": "NCT02872116",
@@ -1857,12 +1809,12 @@
      "nct": "NCT03414983",
      "ref": "NOT_MET",
      "ref_design": "SUPERIORITY",
-     "validators": "MISSING",
-     "validators_design": "",
+     "validators": "NOT_MET",
+     "validators_design": "SUPERIORITY",
      "code": "",
      "plain": "NOT_MET",
      "plain_p": "0.3022",
-     "chain_plain": ""
+     "chain_plain": "NOT_MET"
     },
     {
      "nct": "NCT02752035",
@@ -1891,23 +1843,19 @@
  },
  "stability": {
   "compared": 60,
-  "identical": 43,
+  "identical": 47,
   "changed": [
    "NCT00647296",
    "NCT00689936",
    "NCT00976456",
    "NCT01410565",
-   "NCT01419197",
    "NCT01610284",
-   "NCT01767857",
    "NCT02119663",
    "NCT02383966",
    "NCT02872116",
    "NCT03102606",
    "NCT03151408",
    "NCT03361865",
-   "NCT03414983",
-   "NCT03520959",
    "NCT03768414",
    "NCT04969861"
   ],
