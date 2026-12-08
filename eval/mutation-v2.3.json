@@ -1,4 +1,5 @@
 {
+ "contract": "contracts/gen_for_med.py",
  "contract_sha256": "aae53915185d36aa41f124a3bca28a527baf06430152daa9adbf7b5c5df22e98",
  "rows": [
   {
