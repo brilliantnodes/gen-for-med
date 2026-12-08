@@ -123,7 +123,7 @@ def test_context_holds_the_quoted_sentence_of_a_paper(C):
     ("1.45", "1.12", "1.88", None, "Q_DIRECTION"),                                     # whole interval above 1, no direction stated
     ("1.45", "1.12", "1.88", "A hazard ratio above 1 favors exampletinib.", ""),        # direction stated
     ("0.71", "0.58", "0.86", None, ""),
-    ("1.45", "0.98", "1.88", None, ""),                                                 # interval crosses 1: the p-value check governs
+    ("1.45", "0.98", "1.88", None, "Q_RANGE" if IS_V24 else ""),                        # interval crosses 1: v2.3 lets the p-value govern; v2.4 refuses
 ])
 def test_hazard_ratio_direction(C, value, lo, hi, comment, code):
     a = analysis(p="0.004", value=value, lo=lo, hi=hi, groupDescription=comment)

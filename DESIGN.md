@@ -54,7 +54,28 @@ Writes:
   `...?v=0` and `...?v=1` count as two new pages, and the new verdict need not rest on the new page; with fresh
   accounts a decided verdict can be asked again (probe P1). `reopen` parses the stored record at the start and again
   inside `_store`, which Studio is known to garble for long strings; reopen has never run on the canonical record.
-  v2.4 (in preparation, for a separate demo contract) fixes both; the record stays on v2.3.
+  v2.4 fixes both; the record stays on v2.3 (see "Contract v2.4" below).
+
+**Contract v2.4** (`contracts/gen_for_med_v24.py`; demo contract `0xD68512bA12d375fc67e8d6350CBCd93AF1de73dA`, run in
+`examples/demo-v24.json`). Changes from v2.3, all from the second audit (8 Dec 2026):
+- *Read once.* `reopen` parses the stored record and the current ruling once and passes the record to `_store`;
+  `forecast_board` caches each parsed trial per call (Studio can garble a long storage string read twice in one call).
+- *Page identity.* `url_key`: no fragment, no query string, host and path lower-cased, percent-escapes decoded,
+  repeated and trailing slashes dropped. The page is fetched as given minus the fragment (`fetch_url`), but "used
+  before" compares keys, so `...?v=0` and `...?v=1` are one page.
+- *New substance.* A decided reopen ruling becomes current only if (url route) its quote is on `X.extra` and on no other
+  segment of the fetched record (`rests_on_new_page`; the leader's `new_source` flag is re-checked by code on every
+  validator's own evidence), or (registry route) it rests on a segment that did not exist at the current ruling, or on
+  the current ruling's segment with changed text. Otherwise the ruling is kept in history with `kept_why` and the
+  current verdict stays (fails safe). The model prompt asks it to quote `[X.extra]` when the page reports the primary
+  result.
+- *Quote checks.* `Q_DEFINITION`: MET / NOT_MET / MIXED cannot rest on `R.primary.*`, `R.title`, `R.status` or `R.design`.
+  `Q_RANGE`: a superiority MET is UNCLEAR when the quote (plus, for a posted analysis, its estimate) gives at least one
+  95%-or-wider interval with a named measure and every such interval includes the null (1 for ratios, 0 for
+  differences; a bound equal to the null counts as including it).
+- *Forecasts.* At most 50 per account (`MAX_FORECASTS_PER_ACCOUNT`); the whole board may hold 20,000.
+- Not changed: `X.extra` still counts as a paper segment (audit finding 18 suggested its own kind and a peer-review or
+  regulator requirement for a MET resting on it alone).
 - `seal_forecast(nct, prob_bp, formula)`: deterministic. A probability (basis points) that the trial will be MET, with
   the formula in words, only before the trial is ruled; one per account per trial.
 

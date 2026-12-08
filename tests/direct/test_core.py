@@ -407,9 +407,10 @@ def test_paper_quote_by_distinctive_word(C):
 
 def test_title_quote_is_not_a_result(C):
     r = chk(C, ans(segment="R.title", quote="A Randomized Phase 3 Study of Exampletinib Versus Placebo"))
-    assert (r["code"], r["segment"]) == ("Q_NOT_PRIMARY", "R.title")
+    assert (r["code"], r["segment"]) == ("Q_DEFINITION" if IS_V24 else "Q_NOT_PRIMARY", "R.title")
 
 
+@v23_only
 def test_registered_primary_segment_counts_as_primary(C):
     r = chk(C, ans(verdict="NOT_MET", segment="R.primary.1", quote="Time from randomization to death from any cause."))
     assert r["verdict"] == "NOT_MET"
@@ -622,7 +623,7 @@ def stop(C, why, verdict, **kw):
 
 
 def test_v2_version_constant(C):
-    assert C.VERSION.startswith("gen-for-med v2.3") and "rulebook v2" in C.build_prompt(["x"])
+    assert C.VERSION.startswith(("gen-for-med v2.4" if IS_V24 else "gen-for-med v2.3")) and "rulebook v2" in C.build_prompt(["x"])
 
 
 @pytest.mark.parametrize("why,verdict,code", [

@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Mutation testing for the contract: apply one textual change at a time to a copy of contracts/gen_for_med.py and run
-the direct-mode suite against it (tests/direct/common.py reads GFM_CONTRACT). A mutation is KILLED when at least one
-test fails. M1 to M15 are the independent auditor's 15 mutations of 7 Dec 2026 (rewritten for v2.3 where the code
-moved); M16 onwards pin the v2.3 fixes.
+"""Mutation testing for the contract: apply one textual change at a time to a copy of the contract and run the
+direct-mode suite against it (tests/direct/common.py reads GFM_CONTRACT). A mutation is KILLED when at least one test
+fails. M1 to M15 are the independent auditor's 15 mutations of 7 Dec 2026 (rewritten for v2.3 where the code moved);
+M16 to M31 pin the v2.3 fixes; M32 onwards pin the v2.4 fixes (second audit, 8 Dec 2026).
 
-    /home/claude/settlement-calendar/.venv/bin/python tools/mutate.py            # all
-    /home/claude/settlement-calendar/.venv/bin/python tools/mutate.py M1 M13     # some
+    python tools/mutate.py                       # all, on contracts/gen_for_med_v24.py -> eval/mutation-v2.4.json
+    GFM_MUT_CONTRACT=contracts/gen_for_med.py python tools/mutate.py    # on v2.3 -> eval/mutation-v2.3.json
+    python tools/mutate.py M1 M13                # some (nothing written)
+
+Resumable: each result is appended to eval/mutation-<version>.partial.jsonl as it finishes, and a restarted full run
+skips the mutations already there (same contract hash). The final JSON is written when every mutation has run.
 """
+import hashlib
 import json
 import os
 import subprocess
@@ -15,7 +20,12 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = (ROOT / "contracts" / "gen_for_med.py").read_text()
+CONTRACT = Path(os.environ.get("GFM_MUT_CONTRACT", str(ROOT / "contracts" / "gen_for_med_v24.py")))
+if not CONTRACT.is_absolute():
+    CONTRACT = ROOT / CONTRACT
+SRC = CONTRACT.read_text()
+V24 = 'VERSION = "gen-for-med v2.4' in SRC
+TAG = "v2.4" if V24 else "v2.3"
 PY = os.environ.get("GFM_PY", sys.executable)
 
 MUTS = [
@@ -67,31 +77,86 @@ MUTS = [
     ("M31 plain rule reads only 3 analyses", "        for a in (pres[0].get(\"analyses\") or []):  # v2.3", "        for a in (pres[0].get(\"analyses\") or [])[:3]:  # v2.3"),
 ]
 
+# v2.4 moved the code of three v2.3 mutations: the same mutation, the new text
+V24_SAME = {
+    "M22": ("        kept = (decided_now and not decided_new) or (decided_new and bool(keep_why))", "        kept = (decided_new and bool(keep_why))"),
+    "M23": ("        elif not str(t[\"facts\"].get(\"last_update\", \"\")) > str(cur.get(\"registry_last_update\", \"\")):", "        elif False:"),
+    "M26": ("        if extra_url and key in rec.get(\"urls\", []):", "        if False:"),
+}
+V24_MUTS = [
+    ("M32 reopen link keeps its query string", "    u = url.split(\"#\")[0].split(\"?\")[0]", "    u = url.split(\"#\")[0]"),
+    ("M33 reopen link keeps its fragment", "    u = url.split(\"#\")[0].split(\"?\")[0]", "    u = url.split(\"?\")[0]"),
+    ("M34 reopen link case matters", "    return \"https://\" + host.lower() + path.lower()", "    return \"https://\" + host.lower() + path"),
+    ("M35 reopen link trailing slash matters", "    path = re.sub(r\"/+\", \"/\", \"/\" + path).rstrip(\"/\")", "    path = re.sub(r\"/+\", \"/\", \"/\" + path)"),
+    ("M36 used-page check compares the raw link", "        if extra_url and key in rec.get(\"urls\", []):", "        if extra_url and extra_url in rec.get(\"urls\", []):"),
+    ("M37 fetch drops the query string too", "    return url.split(\"#\")[0] if isinstance(url, str) else \"\"", "    return url.split(\"#\")[0].split(\"?\")[0] if isinstance(url, str) else \"\""),
+    ("M38 a reopen page need not carry the new reading", "            if extra_url and not t.get(\"new_source\"):", "            if False:"),
+    ("M39 new page counts even when its words are already in the record",
+     "    return locate(t.get(\"quote\", \"\"), \"\", [sg for sg in segs if sg[0] != \"X.extra\"]) is None", "    return True"),
+    ("M40 validators do not check the new-page flag",
+     "            if lt[\"state\"] == \"RULED\" and lt.get(\"new_source\", False) != rests_on_new_page(lt, own[\"segs\"]):", "            if False:"),
+    ("M41 registry reopen on unchanged text replaces the verdict", "                if not (fresh or changed):", "                if False:"),
+    ("M42 _store ignores 'no new substance'", "        kept = (decided_now and not decided_new) or (decided_new and bool(keep_why))", "        kept = decided_now and not decided_new"),
+    ("M43 reopen reads the stored record twice", "self._store(t, \"REOPEN\", now, fetched_url, rec=rec, keep_why=why, page_key=key)",
+     "self._store(t, \"REOPEN\", now, fetched_url, keep_why=why, page_key=key)"),
+    ("M44 forecast board reads a trial once per forecast", "                if f[\"nct\"] not in seen:", "                if True:"),
+    ("M45 drop Q_DEFINITION", "    if kind in (\"PRIMARY_REGISTERED\", \"TITLE\", \"STATUS\", \"DESIGN\") and v in (\"MET\", \"NOT_MET\", \"MIXED\"):", "    if False:"),
+    ("M46 drop Q_RANGE", "    if v == \"MET\" and dsg == \"SUPERIORITY\" and range_includes_null(seg, q, segs):", "    if False:"),
+    ("M47 range check fires when any interval includes no difference", "    return bool(iv) and all(lo <= null <= hi for lo, hi, null in iv)",
+     "    return bool(iv) and any(lo <= null <= hi for lo, hi, null in iv)"),
+    ("M48 a bound equal to no difference counts as excluding it", "    return bool(iv) and all(lo <= null <= hi for lo, hi, null in iv)",
+     "    return bool(iv) and all(lo < null < hi for lo, hi, null in iv)"),
+    ("M49 range check reads 90% intervals", "        if float(m.group(1)) < 95:", "        if float(m.group(1)) < 0:"),
+    ("M50 range check ignores the registry estimate", "        text += \" ; \" + next((sg[2] for sg in segs if sg[0] == fam + \".estimate\"), \"\")", "        text += \"\""),
+    ("M51 differences use 1 as no difference", "        null = 1.0 if (max(r) if r else -1) > (max(d) if d else -1) else 0.0", "        null = 1.0"),
+    ("M52 drop the per-account forecast cap", "        if mine >= MAX_FORECASTS_PER_ACCOUNT:", "        if False:"),
+    ("M53 forecasts per account never counted", "        self.forecasters[me] = u256(mine + 1)", "        self.forecasters[me] = u256(mine)"),
+]
+if V24:
+    MUTS = [(name, *V24_SAME[name.split()[0]]) if name.split()[0] in V24_SAME else (name, old, new) for name, old, new in MUTS] + V24_MUTS
+
 
 def main():
     only = sys.argv[1:]
+    sha = hashlib.sha256(SRC.encode()).hexdigest()
+    part = ROOT / "eval" / f"mutation-{TAG}.partial.jsonl"
+    done = {}
+    if not only and part.exists():
+        for line in part.read_text().splitlines():
+            x = json.loads(line)
+            if x.get("contract_sha256") == sha:
+                done[x["mutation"]] = x
     rows = []
     tmp = Path(tempfile.mkdtemp(prefix="gfm-mut-"))
     for name, old, new in MUTS:
         tag = name.split()[0]
         if only and tag not in only:
             continue
+        if name in done:
+            rows.append({k: v for k, v in done[name].items() if k != "contract_sha256"})
+            print("already done:", rows[-1], flush=True)
+            continue
         n = SRC.count(old)
         if n != 1:
-            rows.append({"mutation": name, "result": f"SKIP (pattern found {n} times)"})
-            print(rows[-1], flush=True)
-            continue
-        p = tmp / f"{tag}.py"
-        p.write_text(SRC.replace(old, new))
-        env = dict(os.environ, GFM_CONTRACT=str(p))
-        r = subprocess.run([PY, "-m", "pytest", "tests/direct", "-q", "-x", "--no-header"], cwd=ROOT, env=env, capture_output=True, text=True)
-        failed = [line.split(" ")[1] for line in r.stdout.splitlines() if line.startswith("FAILED")]
-        rows.append({"mutation": name, "result": "KILLED" if r.returncode else "SURVIVED", "killed_by": failed[0] if failed else ""})
-        print(rows[-1], flush=True)
-    out = ROOT / "eval" / "mutation-v2.3.json"
+            row = {"mutation": name, "result": f"SKIP (pattern found {n} times)"}
+        else:
+            p = tmp / f"{tag}.py"
+            p.write_text(SRC.replace(old, new))
+            env = dict(os.environ, GFM_CONTRACT=str(p))
+            r = subprocess.run([PY, "-m", "pytest", "tests/direct", "-q", "-x", "--no-header"], cwd=ROOT, env=env,
+                               capture_output=True, text=True)
+            failed = [line.split(" ")[1] for line in r.stdout.splitlines() if line.startswith("FAILED")]
+            row = {"mutation": name, "result": "KILLED" if r.returncode else "SURVIVED", "killed_by": failed[0] if failed else ""}
+        rows.append(row)
+        print(row, flush=True)
+        if not only:
+            with open(part, "a") as fh:
+                fh.write(json.dumps(dict(row, contract_sha256=sha)) + "\n")
+    out = ROOT / "eval" / f"mutation-{TAG}.json"
     if not only:
-        out.write_text(json.dumps({"contract_sha256": __import__("hashlib").sha256(SRC.encode()).hexdigest(), "rows": rows,
+        out.write_text(json.dumps({"contract": str(CONTRACT.relative_to(ROOT)), "contract_sha256": sha, "rows": rows,
                                    "killed": sum(r["result"] == "KILLED" for r in rows), "total": len(rows)}, indent=1))
+        part.unlink()
     print(sum(r["result"] == "KILLED" for r in rows), "of", len(rows), "killed")
 
 

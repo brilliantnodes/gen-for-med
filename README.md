@@ -86,7 +86,7 @@ anyone can add a trial without asking us; every ruling stays in the public histo
 reopen needs a page not used before that names the trial, or a newer registry record. In v2.3, the record's contract,
 this is a weak check: today any new link that names the trial counts as new evidence, so a decided verdict could be
 asked again from new accounts. Reopen has also never been run on the live record, and it reads the stored record twice
-in one call, a known Studio risk; v2.4 fixes both (see "Contract versions" below). In the final run, 281 of 296
+in one call, a known Studio risk; v2.4 fixes both and was run live on a separate demo contract (see "Contract versions" below). In the final run, 281 of 296
 transactions reached agreement and 13 did not (sent again); in 119 of the agreed ones at least one validator disagreed.
 131 trial readings got no answer from the leader's AI (nothing written) and were sent again; 5 trials were sent 5 times.
 
@@ -99,10 +99,26 @@ off-chain science, published with the data.
 
 - **v2.3** (`contracts/gen_for_med.py`; its hash is in `docs/data/contract.json`): the one record of 1,000 trials plus
   PHOENIX, and the forecast board. A deployed contract cannot be changed, so the record stays on v2.3.
-- **v2.4** (in preparation, for a separate demo contract): reads each stored record once per call; ignores anything after
-  `?` or `#` in a reopen link; lets a new reading replace a different verdict only when it rests on the new page or on
-  changed registry text; refuses quotes that are only a goal's registered definition; refuses a superiority "met" whose
-  95% range includes "no difference"; caps forecasts per account.
+- **v2.4** (`contracts/gen_for_med_v24.py`), on a separate demo contract,
+  `0xD68512bA12d375fc67e8d6350CBCd93AF1de73dA` (https://explorer-studio.genlayer.com/address/0xD68512bA12d375fc67e8d6350CBCd93AF1de73dA).
+  It reads each stored record once per call; ignores anything after `?` or `#` in a reopen link when deciding whether
+  the page is new; lets a new reading replace the current verdict only when it rests on words that are on the new page
+  and nowhere else in the record (or, with no link, on registry text that changed); refuses quotes that are only a
+  goal's registered definition (`Q_DEFINITION`); refuses a superiority "met" when every quoted 95% range includes "no
+  difference" (`Q_RANGE`); caps forecasts at 50 per account. Applied to the record, the two new checks would have left
+  4 of its 649 verdicts undecided (`eval/v24-would-change.json`).
+- **The v2.4 demo** (8 Dec 2026, Dubai time; `examples/demo-v24.json`), 3 trials on the demo contract:
+  - deploy `0x2b26f210d98bba78a6683b2024d65f6855d775fdb4c011bf498d4c278bd7eb46` (22:42);
+  - submit `0x9deb652f910afc2b261cc3570492d35988ef486bb0b0b1d73e183a0fa42bbab1` (22:48): VISION (NCT03511664) met,
+    NCT02252042 undecided by the new range check, NCT02420821 mixed (an earlier try at 22:43 got no AI answer and wrote nothing);
+  - **genuine reopen** `0x891833489651dbadb0232c91b28535c37a569ff5d1b74ea09260ba39f5bdd21e` (22:52), from a fresh
+    account: VISION read again with its NEJM 2021 results paper (NCBI's BioC text of PubMed 34161051), which the record
+    had not read; the new reading rests on the paper's sentence and became current (met, as before). An earlier try at
+    22:50 was refused because the leader's copy of the page did not load;
+  - **query-string trick, refused** `0x5e76203496cf4a99e8bb046584065a7da6b70a20f00bf3f185233aa855722b36` (22:53), from
+    another fresh account: the same page with `?v=1`, refused as "already used".
+  - PubMed's own pages answer GenLayer nodes with a robot check (HTTP 203), so they cannot serve as reopen pages
+    (`examples/probe-reopen-pages.json`).
 
 ## How it works (short)
 
@@ -133,11 +149,15 @@ Run the tests and the mutation check:
 
 ```
 python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
-.venv/bin/python -m pytest tests/direct -q
-.venv/bin/python tools/mutate.py
+.venv/bin/python -m pytest tests/direct -q                                            # on v2.4
+GFM_CONTRACT=contracts/gen_for_med.py .venv/bin/python -m pytest tests/direct -q      # on v2.3, the record's code
+.venv/bin/python tools/mutate.py                                                       # mutations of v2.4
 ```
 
-33 of 33 mutations of the contract are caught by the tests (`eval/mutation-v2.3.json`), including the three the audit found uncaught.
+On v2.4: 356 tests pass, plus the second audit's two probes, which must now fail and do (strict expected failures);
+1 v2.3-only test is skipped. On v2.3: 316 pass (both audit probes pass there, showing the weaknesses v2.4 fixes) and
+the 43 v2.4-only tests are skipped. Mutation testing: 55 of 55 mutations of v2.4 are caught (`eval/mutation-v2.4.json`),
+and 33 of 33 of v2.3 (`eval/mutation-v2.3.json`).
 
 ## Prior art, with credit
 
@@ -162,11 +182,13 @@ Settlement Calendar (Brilliant Nodes) supplied the repository layout, test harne
   more often than trials that missed it, which pushes the plain met-rate down (`docs/rates.html` shows bounds and a
   corrected estimate).
 - Of 284 "met" verdicts, 72 rest on a registry p-value alone; the card shows the whole posted analysis next to it, and a registry hazard ratio above 1 with no stated direction cannot support "met" (2 such trials were left undecided).
-- A true quote can sit beside a wrong verdict; the code checks narrow this and the reference sets measure it. Two known
-  cases in the record: NCT02420821 (MIXED) rests on the registered outcome definition, not a result, and NCT02252042
-  (superiority MET) rests on a hazard ratio whose 95% range includes "no difference" (0.82, 0.67 to 1.01). v2.4 refuses
-  both kinds; the record's contract (v2.3) cannot be changed.
-- Reopen (asking again with new evidence) is tested in direct mode only; it has never been run on the live record.
+- A true quote can sit beside a wrong verdict; the code checks narrow this and the reference sets measure it. Four known
+  cases in the record (`eval/v24-would-change.json`): NCT02420821 (MIXED) rests on the registered outcome definition,
+  not a result; NCT02252042, NCT00002784 and NCT00960440 (superiority MET) rest on results whose 95% range includes or
+  touches "no difference" (for example HR 0.82, 0.67 to 1.01). v2.4 refuses both kinds; the record's contract (v2.3)
+  cannot be changed.
+- Reopen (asking again with new evidence) has never been run on the live record (v2.3); it ran live only on the v2.4
+  demo contract.
 - AI models remember famous trials; the quote must still be on the fetched page. Forecasts are never tested on the past.
 - Rates come from a sample of trials that told the registry something; that bias is reported.
 

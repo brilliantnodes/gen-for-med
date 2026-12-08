@@ -366,5 +366,5 @@ def test_lapsed_registry_status_with_no_text_is_no_evidence(env):
 
 def test_rulings_record_the_contract_version(env):
     submit(env, [study(1)], model(ans(1)))
-    assert env.c.get_trial(nct(1))["rulings"][0]["version"].startswith("gen-for-med v2.3")
-    assert env.c.version().startswith("gen-for-med v2.3")
+    assert env.c.get_trial(nct(1))["rulings"][0]["version"].startswith(("gen-for-med v2.4" if IS_V24 else "gen-for-med v2.3"))
+    assert env.c.version().startswith(("gen-for-med v2.4" if IS_V24 else "gen-for-med v2.3"))

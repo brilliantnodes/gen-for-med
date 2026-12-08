@@ -47,7 +47,10 @@ primary_completion_year; `forecast_board()`; `check_preview(study_json, paper_js
 - `reopen("NCT...", url)`: asks again. Either `url` is a page on an allow-listed host that names the NCT number and was
   not used for this trial before, or `url` is "" and the registry record changed since the last ruling. On the
   record's contract (v2.3) the "not used before" check compares the exact link text, so it is weak, and reopen has
-  not been run on the live record yet; v2.4 (a separate demo contract) is stricter.
+  not been run on the live record yet; v2.4 (demo contract `0xD68512bA12d375fc67e8d6350CBCd93AF1de73dA`) ignores
+  anything after `?` or `#` and replaces the verdict only when the new reading rests on the new page. PubMed article
+  pages answer GenLayer nodes with a robot check; for a paper, give NCBI's BioC text link,
+  `https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pubmed.cgi/BioC_json/<PMID>/unicode` (it must name the NCT number).
   At most 2 reopens per account per trial, once a day. An undecided result never replaces a decided verdict; every
   ruling stays in the history.
 - `seal_forecast("NCT...", prob_bp, "formula in words")`: before the trial is judged; scored by code later.

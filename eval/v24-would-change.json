@@ -1,0 +1,70 @@
+{
+ "what": "Which current verdicts in the 1,000-trial record (contract v2.3) the two new v2.4 quote checks would have left undecided. The record itself cannot change; this list is published so readers can see the size of the effect.",
+ "how": "Q_DEFINITION: a met / not met / mixed verdict resting on the registered outcome definition, the title, the status or the design line. Q_RANGE: a superiority MET whose quoted 95%-or-wider intervals all include \"no difference\" (for a posted registry analysis, the stored context holds that analysis's estimate). Uses the v2.4 contract's own functions.",
+ "record": "0xEa6ACaB6d5d60d9629e4124fD1De3363809e3F2E (contract v2.3)",
+ "decided_verdicts": 649,
+ "would_change": 4,
+ "rows": [
+  {
+   "nct": "NCT00002784",
+   "verdict": "MET",
+   "would_be": "UNCLEAR",
+   "code": "Q_RANGE",
+   "segment": "P19468030.abstract",
+   "quote": "patients assigned DI-EC had a significantly better DFS compared with those assigned SD-CT [8-year DFS percent 47% and 37%, respectively, hazard ratio (HR) 0.76; 95% confidence interval 0.58-1.00; P = 0.05]",
+   "intervals": [
+    [
+     0.58,
+     1.0,
+     1.0
+    ]
+   ],
+   "in_selection": true
+  },
+  {
+   "nct": "NCT00960440",
+   "verdict": "MET",
+   "would_be": "UNCLEAR",
+   "code": "Q_RANGE",
+   "segment": "R.result.3.analysis.2",
+   "quote": "p-value 0.0496",
+   "intervals": [
+    [
+     0.0,
+     10.1,
+     0.0
+    ]
+   ],
+   "in_selection": true
+  },
+  {
+   "nct": "NCT02252042",
+   "verdict": "MET",
+   "would_be": "UNCLEAR",
+   "code": "Q_RANGE",
+   "segment": "R.result.1.analysis.1.estimate",
+   "quote": "Hazard Ratio (HR) 0.82 (95% CI 0.67 to 1.01)",
+   "intervals": [
+    [
+     0.67,
+     1.01,
+     1.0
+    ],
+    [
+     0.67,
+     1.01,
+     1.0
+    ]
+   ],
+   "in_selection": true
+  },
+  {
+   "nct": "NCT02420821",
+   "verdict": "MIXED",
+   "would_be": "UNCLEAR",
+   "code": "Q_DEFINITION",
+   "segment": "R.primary.2",
+   "quote": "PFS was defined as the time from randomization to PD, as determined by the investigator per RECIST v1.1, or death from any cause, whichever occurred first."
+  }
+ ]
+}

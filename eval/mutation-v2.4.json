@@ -1,0 +1,283 @@
+{
+ "contract": "contracts/gen_for_med_v24.py",
+ "contract_sha256": "553aeeb9da4088270e11aa7ad5757c2aa688a3f801274258a39fd762ddb22029",
+ "rows": [
+  {
+   "mutation": "M1 ellipsis pieces may be 1 word",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v23.py::test_kill_M1_one_word_pieces_refused"
+  },
+  {
+   "mutation": "M2 ellipsis pieces in any order",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_core.py::test_v22_ellipsis_pieces_in_order"
+  },
+  {
+   "mutation": "M2b sentence finder ignores piece order",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v23.py::test_kill_M2_sentence_finder_keeps_piece_order"
+  },
+  {
+   "mutation": "M3 quote words as a bag, not a sequence",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_core.py::test_quote_match_ignores_punctuation_not_words"
+  },
+  {
+   "mutation": "M4 drop Q_HEDGE on the quote's sentence",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_core.py::test_v22_sentence_that_is_secondary_or_hedged"
+  },
+  {
+   "mutation": "M5 drop C_REGISTRY_CONFLICT",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_core.py::test_trap_non_inferiority_met_despite_superiority_p"
+  },
+  {
+   "mutation": "M6 drop Q_SECONDARY",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_contract.py::test_secondary_trap_end_to_end"
+  },
+  {
+   "mutation": "M7 validators accept any verdict with the same design",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_consensus.py::test_validator_other_verdict_rejects"
+  },
+  {
+   "mutation": "M8 leader quote never re-checked",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_consensus.py::test_lying_leader_rejected[<lambda>1]"
+  },
+  {
+   "mutation": "M9 family joins all analyses of a result",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_core.py::test_v22_quote_across_one_rendered_analysis"
+  },
+  {
+   "mutation": "M10 sentence window 6 sentences",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v23.py::test_kill_M10_sentence_context_is_at_most_two_sentences"
+  },
+  {
+   "mutation": "M10b sentence window 3 sentences",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v23.py::test_kill_M10_sentence_context_is_at_most_two_sentences"
+  },
+  {
+   "mutation": "M11 drop Q_VALUES_ONLY",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_core.py::test_group_values_alone_decide_nothing[MET-SUPERIORITY-Q_VALUES_ONLY]"
+  },
+  {
+   "mutation": "M12 minimum quote length 1",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_core.py::test_quote_length[p-value]"
+  },
+  {
+   "mutation": "M13 OS alias back to any 'hazard ratio ... death'",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v23.py::test_kill_M13_os_alias_needs_death_from_any_cause"
+  },
+  {
+   "mutation": "M14 any paper sentence counts as primary",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_core.py::test_results_paragraphs"
+  },
+  {
+   "mutation": "M15 validators reject a leader FETCH_FAILED",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_consensus.py::test_leader_fetch_failed_accepted"
+  },
+  {
+   "mutation": "M16 ellipsis gap unlimited",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v23.py::test_ellipsis_gap_limit[120-False]"
+  },
+  {
+   "mutation": "M17 ellipsis gap may hold a negation",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v23.py::test_A2_ellipsis_cannot_hide_a_not"
+  },
+  {
+   "mutation": "M18 ellipsis pieces across sentences",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_core.py::test_v22_ellipsis_pieces_in_order"
+  },
+  {
+   "mutation": "M19 progression words do not block the weak survival aliases",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v23.py::test_kill_M19_progression_words_block_the_weak_aliases"
+  },
+  {
+   "mutation": "M20 a failed model call is written as UNCLEAR again",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_contract.py::test_model_omits_a_trial"
+  },
+  {
+   "mutation": "M21 NOT_ELIGIBLE / NOT_FOUND / NO_ANSWER written",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_contract.py::test_not_found"
+  },
+  {
+   "mutation": "M22 an UNCLEAR reopen replaces a decided verdict",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v23.py::test_unclear_reopen_never_replaces_a_decided_verdict"
+  },
+  {
+   "mutation": "M23 reopen needs no new registry update",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v23.py::test_A4_reopen_without_new_evidence_is_refused"
+  },
+  {
+   "mutation": "M24 reopen page need not name the trial",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_contract.py::test_extra_page_that_does_not_name_the_trial_is_ignored"
+  },
+  {
+   "mutation": "M25 reopen limit per trial, not per account",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_contract.py::test_reopen_needs_a_day"
+  },
+  {
+   "mutation": "M26 the same page may be used twice",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v23.py::test_reopen_with_the_same_page_twice_is_refused"
+  },
+  {
+   "mutation": "M27 drop the hazard-ratio direction check",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v23.py::test_hazard_ratio_direction[1.45-1.12-1.88-None-Q_DIRECTION]"
+  },
+  {
+   "mutation": "M28 validators ignore the stored context",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v23.py::test_validator_rejects_a_leader_with_a_forged_context"
+  },
+  {
+   "mutation": "M29 a validator without an answer confirms anything",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_consensus.py::test_validator_model_error_rejects_a_verdict"
+  },
+  {
+   "mutation": "M30 check_preview ignores the month",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v23.py::test_L6_check_preview_uses_the_month_rule"
+  },
+  {
+   "mutation": "M31 plain rule reads only 3 analyses",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v23.py::test_M6_plain_rule_reads_every_analysis_of_the_first_primary"
+  },
+  {
+   "mutation": "M32 reopen link keeps its query string",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v24.py::test_url_key_treats_variants_as_one_page[https://pubmed.ncbi.nlm.nih.gov/31000001/?v=0-https://pubmed.ncbi.nlm.nih.gov/31000001/?v=1]"
+  },
+  {
+   "mutation": "M33 reopen link keeps its fragment",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v24.py::test_url_key_treats_variants_as_one_page[https://pubmed.ncbi.nlm.nih.gov/31000001/#abstract-https://pubmed.ncbi.nlm.nih.gov/31000001/]"
+  },
+  {
+   "mutation": "M34 reopen link case matters",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v24.py::test_url_key_treats_variants_as_one_page[https://pmc.ncbi.nlm.nih.gov/articles/PMC123/-https://pmc.ncbi.nlm.nih.gov/articles/pmc123]"
+  },
+  {
+   "mutation": "M35 reopen link trailing slash matters",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v24.py::test_url_key_treats_variants_as_one_page[https://pubmed.ncbi.nlm.nih.gov/31000001/-https://pubmed.ncbi.nlm.nih.gov/31000001]"
+  },
+  {
+   "mutation": "M36 used-page check compares the raw link",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v23.py::test_reopen_with_the_same_page_twice_is_refused"
+  },
+  {
+   "mutation": "M37 fetch drops the query string too",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v24.py::test_fetch_url_drops_only_the_fragment"
+  },
+  {
+   "mutation": "M38 a reopen page need not carry the new reading",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v24.py::test_audit_probe_P1_query_string_trick_no_longer_flips_a_verdict"
+  },
+  {
+   "mutation": "M39 new page counts even when its words are already in the record",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v24.py::test_page_that_repeats_a_paper_already_read_is_not_new_substance"
+  },
+  {
+   "mutation": "M40 validators do not check the new-page flag",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v24.py::test_validator_rejects_a_forged_new_source_flag"
+  },
+  {
+   "mutation": "M41 registry reopen on unchanged text replaces the verdict",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v24.py::test_registry_route_unchanged_text_does_not_flip"
+  },
+  {
+   "mutation": "M42 _store ignores 'no new substance'",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v24.py::test_audit_probe_P1_query_string_trick_no_longer_flips_a_verdict"
+  },
+  {
+   "mutation": "M43 reopen reads the stored record twice",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v24.py::test_reopen_reads_the_stored_record_once"
+  },
+  {
+   "mutation": "M44 forecast board reads a trial once per forecast",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v24.py::test_forecast_board_reads_each_trial_once"
+  },
+  {
+   "mutation": "M45 drop Q_DEFINITION",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_audit2_probes.py::test_P2_decided_verdict_may_rest_on_the_registered_outcome_definition"
+  },
+  {
+   "mutation": "M46 drop Q_RANGE",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v23.py::test_hazard_ratio_direction[1.45-0.98-1.88-None-Q_RANGE]"
+  },
+  {
+   "mutation": "M47 range check fires when any interval includes no difference",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v24.py::test_paper_range_check[abstract2-quote2-]"
+  },
+  {
+   "mutation": "M48 a bound equal to no difference counts as excluding it",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v24.py::test_registry_range_touching_one_counts_as_including_it"
+  },
+  {
+   "mutation": "M49 range check reads 90% intervals",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v24.py::test_intervals_unit"
+  },
+  {
+   "mutation": "M50 range check ignores the registry estimate",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v23.py::test_hazard_ratio_direction[1.45-0.98-1.88-None-Q_RANGE]"
+  },
+  {
+   "mutation": "M51 differences use 1 as no difference",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v24.py::test_intervals_unit"
+  },
+  {
+   "mutation": "M52 drop the per-account forecast cap",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v24.py::test_forecast_cap_is_per_account"
+  },
+  {
+   "mutation": "M53 forecasts per account never counted",
+   "result": "KILLED",
+   "killed_by": "tests/direct/test_v24.py::test_forecast_cap_is_per_account"
+  }
+ ],
+ "killed": 55,
+ "total": 55
+}

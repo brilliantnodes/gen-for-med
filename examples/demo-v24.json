@@ -1,0 +1,677 @@
+{
+ "what": "Live demo of contract v2.4 on GenLayer Studio, on a throwaway contract of its own (the 1,000-trial record stays on\nv2.3, 0xEa6ACaB6d5d60d9629e4124fD1De3363809e3F2E, and nothing is sent to it).",
+ "steps": {
+  "deploy": {
+   "tx": "0x2b26f210d98bba78a6683b2024d65f6855d775fdb4c011bf498d4c278bd7eb46",
+   "contract": "0xD68512bA12d375fc67e8d6350CBCd93AF1de73dA",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": null,
+   "done": true,
+   "sent_utc": "2026-12-08 18:42:27",
+   "sent_dubai": "08 Dec 2026 22:42"
+  },
+  "submit": {
+   "tx": "0x9deb652f910afc2b261cc3570492d35988ef486bb0b0b1d73e183a0fa42bbab1",
+   "fn": "submit",
+   "args": [
+    "NCT03511664,NCT02252042,NCT02420821"
+   ],
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "batch": "OK",
+    "trials": [
+     {
+      "code": "",
+      "current_kept": false,
+      "design": "SUPERIORITY",
+      "kept_why": "",
+      "nct": "NCT03511664",
+      "new_source": false,
+      "quote": "p-value < 0.001",
+      "recorded": true,
+      "ruling": 0,
+      "segment": "R.result.1.analysis.1",
+      "state": "RULED",
+      "verdict": "MET"
+     },
+     {
+      "code": "Q_RANGE",
+      "current_kept": false,
+      "design": "SUPERIORITY",
+      "kept_why": "",
+      "nct": "NCT02252042",
+      "new_source": false,
+      "quote": "p-value 0.03160",
+      "recorded": true,
+      "ruling": 1,
+      "segment": "R.result.1.analysis.1",
+      "state": "RULED",
+      "verdict": "UNCLEAR"
+     },
+     {
+      "code": "",
+      "current_kept": false,
+      "design": "SUPERIORITY",
+      "kept_why": "",
+      "nct": "NCT02420821",
+      "new_source": false,
+      "quote": "p-value 0.2675",
+      "recorded": true,
+      "ruling": 2,
+      "segment": "R.result.4.analysis.1",
+      "state": "RULED",
+      "verdict": "MIXED"
+     }
+    ]
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "disagree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "done": true,
+   "sent_utc": "2026-12-08 18:48:30",
+   "sent_dubai": "08 Dec 2026 22:48"
+  },
+  "reopen_genuine": {
+   "tx": "0x891833489651dbadb0232c91b28535c37a569ff5d1b74ea09260ba39f5bdd21e",
+   "fn": "reopen",
+   "args": [
+    "NCT03511664",
+    "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pubmed.cgi/BioC_json/34161051/unicode"
+   ],
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "batch": "OK",
+    "trials": [
+     {
+      "code": "",
+      "current_kept": false,
+      "design": "SUPERIORITY",
+      "kept_why": "",
+      "nct": "NCT03511664",
+      "new_source": true,
+      "quote": "both imaging-based progression-free survival (median, 8.7 vs. 3.4 months; hazard ratio for progression or death, 0.40; 99.2% confidence interval [CI], 0.29 to 0.57; P<0.001) and overall survival (median, 15.3 vs. 11.3 months; hazard ratio for death, 0.62; 95% CI, 0.52 to 0.74; P<0.001).",
+      "recorded": true,
+      "ruling": 3,
+      "segment": "X.extra",
+      "state": "RULED",
+      "verdict": "MET"
+     }
+    ]
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "disagree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "disagree"
+   },
+   "done": true,
+   "sent_utc": "2026-12-08 18:52:06",
+   "sent_dubai": "08 Dec 2026 22:52"
+  },
+  "reopen_query_string_trick": {
+   "tx": "0x5e76203496cf4a99e8bb046584065a7da6b70a20f00bf3f185233aa855722b36",
+   "fn": "reopen",
+   "args": [
+    "NCT03511664",
+    "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pubmed.cgi/BioC_json/34161051/unicode?v=1"
+   ],
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "this page was already used for this trial (anything after ? or # is ignored); reopen needs new evidence",
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "done": true,
+   "refused": true,
+   "sent_utc": "2026-12-08 18:53:08",
+   "sent_dubai": "08 Dec 2026 22:53"
+  }
+ },
+ "accounts": {
+  "deployer": "0xd9630E7d58D631969c7C58f922A5C42E8b6b0875",
+  "reopener": "0x54A9C95180542528b0b1A0C174B21648815433ba",
+  "trickster": "0x51dD60428f29EC4FAD01314Ca35EE505970650bf"
+ },
+ "contract": "0xD68512bA12d375fc67e8d6350CBCd93AF1de73dA",
+ "earlier_tries": [
+  {
+   "tx": "0x5b1b3f2834b9f6aadea6b9dfe6cdc2b086146573ee58b013e90badc27c0e5802",
+   "fn": "submit",
+   "args": [
+    "NCT03511664,NCT02252042,NCT02420821"
+   ],
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "batch": "OK",
+    "trials": [
+     {
+      "code": "",
+      "design": "",
+      "nct": "NCT03511664",
+      "quote": "",
+      "recorded": false,
+      "ruling": -1,
+      "segment": "",
+      "state": "NO_ANSWER",
+      "verdict": ""
+     },
+     {
+      "code": "",
+      "design": "",
+      "nct": "NCT02252042",
+      "quote": "",
+      "recorded": false,
+      "ruling": -1,
+      "segment": "",
+      "state": "NO_ANSWER",
+      "verdict": ""
+     },
+     {
+      "code": "",
+      "design": "",
+      "nct": "NCT02420821",
+      "quote": "",
+      "recorded": false,
+      "ruling": -1,
+      "segment": "",
+      "state": "NO_ANSWER",
+      "verdict": ""
+     }
+    ]
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+   },
+   "done": false,
+   "sent_utc": "2026-12-08 18:43:08",
+   "sent_dubai": "08 Dec 2026 22:43",
+   "step": "submit"
+  },
+  {
+   "tx": "0xa8e8de43005530da771874f5f02749c1d54d534f81f335f32f1e03c74bb35d26",
+   "fn": "reopen",
+   "args": [
+    "NCT03511664",
+    "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pubmed.cgi/BioC_json/34161051/unicode"
+   ],
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "the page did not load or does not name NCT03511664: no new evidence",
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "done": false,
+   "sent_utc": "2026-12-08 18:50:32",
+   "sent_dubai": "08 Dec 2026 22:50",
+   "step": "reopen_genuine"
+  }
+ ],
+ "read_back": {
+  "NCT03511664": {
+   "by": "0xd9630e7d58d631969c7c58f922a5c42e8b6b0875",
+   "current": 3,
+   "design": "SUPERIORITY",
+   "facts": {
+    "acronym": "VISION",
+    "allocation": "RANDOMIZED",
+    "area": "PROSTATE",
+    "arms": 2,
+    "biomarker_words": 0,
+    "conditions": [
+     "Prostate Cancer"
+    ],
+    "derived_pmids": [
+     "41979224",
+     "33189510"
+    ],
+    "endpoint_type": "PFS",
+    "enrollment": 861,
+    "enrollment_band": "300-999",
+    "has_results": 1,
+    "intervention_types": [
+     "DRUG",
+     "OTHER"
+    ],
+    "last_update": "2025-01-13",
+    "masking": "NONE",
+    "modality": "OTHER",
+    "n_primary": 2,
+    "naive": "MET",
+    "naive_p": "< 0.001",
+    "nct": "NCT03511664",
+    "ni_type": "SUPERIORITY",
+    "ni_words": 0,
+    "phase": "PHASE3",
+    "primary_completion": "2021-01",
+    "primary_completion_year": "2021",
+    "primary_outcomes": [
+     "Radiographic Progression-free Survival (rPFS)",
+     "Overall Survival (OS)"
+    ],
+    "primary_p": [
+     "< 0.001",
+     "<0.001"
+    ],
+    "result_pmids": [
+     "31595044",
+     "38534939",
+     "37269841"
+    ],
+    "sponsor": "Endocyte",
+    "sponsor_class": "INDUSTRY",
+    "start": "2018-05",
+    "status": "COMPLETED",
+    "study_type": "INTERVENTIONAL",
+    "title": "Study of 177Lu-PSMA-617 In Metastatic Castrate-Resistant Prostate Cancer",
+    "why_stopped": ""
+   },
+   "first_at": 29945928,
+   "history": [
+    0,
+    3
+   ],
+   "nct": "NCT03511664",
+   "reopeners": {
+    "0x54a9c95180542528b0b1a0c174b21648815433ba": [
+     1,
+     29945932
+    ]
+   },
+   "reopens": 1,
+   "rulings": [
+    {
+     "at": 29945928,
+     "by": "0xd9630e7d58d631969c7c58f922a5c42e8b6b0875",
+     "code": "",
+     "context": "p-value < 0.001 Hazard Ratio (HR) 0.40 (99.2% CI 0.29 to 0.57) method Log Rank; hypothesis SUPERIORITY",
+     "design": "SUPERIORITY",
+     "evidence_sha256": "bdb8402e99e68acf6e052999ab3e14524af2a095e9daa72e1a4fae3c8215f420",
+     "extra_url": "",
+     "facts_sha256": "71d42b8f8963f52d49dbf95fd777cdad01080807be0520d04b9d4ed441d13b1b",
+     "kind": "SUBMIT",
+     "model_verdict": "MET",
+     "nct": "NCT03511664",
+     "paper": {
+      "journal": "Prostate cancer and prostatic diseases",
+      "pmid": "31595044",
+      "title": "Lutetium-177 prostate-specific membrane antigen (PSMA) theranostics: practical nuances and intricacies.",
+      "year": "2020"
+     },
+     "quote": "p-value < 0.001",
+     "registry_last_update": "2025-01-13",
+     "segment": "R.result.1.analysis.1",
+     "segment_ids": [
+      "R.title",
+      "R.status",
+      "R.design",
+      "R.primary.1",
+      "R.primary.2",
+      "R.result.1",
+      "R.result.1.value.1",
+      "R.result.1.value.2",
+      "R.result.1.analysis.1",
+      "R.result.1.analysis.1.estimate",
+      "R.result.1.analysis.1.method",
+      "R.result.2",
+      "R.result.2.value.1",
+      "R.result.2.value.2",
+      "R.result.2.analysis.1",
+      "R.result.2.analysis.1.estimate",
+      "R.result.2.analysis.1.method",
+      "R.result.2.analysis.1.comment",
+      "R.result.2.analysis.2.estimate",
+      "R.result.2.analysis.2.method",
+      "R.result.2.analysis.2.comment",
+      "P31595044.title",
+      "P31595044.abstract"
+     ],
+     "seq": 0,
+     "state": "RULED",
+     "verdict": "MET",
+     "version": "gen-for-med v2.4 (rulebook v2, 8 Dec 2026)",
+     "why": "Every primary endpoint met its prespecified success criterion."
+    },
+    {
+     "at": 29945932,
+     "by": "0x54a9c95180542528b0b1a0c174b21648815433ba",
+     "code": "",
+     "context": "[{\"source\": \"PubMed\", \"date\": \"20260516\", \"key\": \"collection.key\", \"infons\": {}, \"documents\": [{\"bioctype\": \"BioCDocument\", \"id\": \"34161051\", \"infons\": {}, \"passages\": [{\"bioctype\": \"BioCPassage\", \"offset\": 0, \"infons\": {\"type\": \"title\"}, \"text\": \"Lutetium-177-PSMA-617 for Metastatic Castration-Resistant Prostate Cancer.\", \"sentences\": [], \"annotations\": [], \"relations\": []}, {\"bioctype\": \"BioCPassage\", \"offset\": 75, \"infons\": {\"type\": \"abstract\"}, \"text\": \"BACKGROUND: Metastatic castration-resistant prostate cancer remains fatal despite recent advances. Prostate-specific membrane antigen (PSM",
+     "design": "SUPERIORITY",
+     "evidence_sha256": "7533838baea82f3ff0514f8393ccaf03542a7591d16054fc7cd0a7b48535bd3a",
+     "extra_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pubmed.cgi/BioC_json/34161051/unicode",
+     "facts_sha256": "71d42b8f8963f52d49dbf95fd777cdad01080807be0520d04b9d4ed441d13b1b",
+     "kind": "REOPEN",
+     "model_verdict": "MET",
+     "nct": "NCT03511664",
+     "paper": {
+      "journal": "Prostate cancer and prostatic diseases",
+      "pmid": "31595044",
+      "title": "Lutetium-177 prostate-specific membrane antigen (PSMA) theranostics: practical nuances and intricacies.",
+      "year": "2020"
+     },
+     "quote": "both imaging-based progression-free survival (median, 8.7 vs. 3.4 months; hazard ratio for progression or death, 0.40; 99.2% confidence interval [CI], 0.29 to 0.57; P<0.001) and overall survival (median, 15.3 vs. 11.3 months; hazard ratio for death, 0.62; 95% CI, 0.52 to 0.74; P<0.001).",
+     "registry_last_update": "2025-01-13",
+     "segment": "X.extra",
+     "segment_ids": [
+      "R.title",
+      "R.status",
+      "R.design",
+      "R.primary.1",
+      "R.primary.2",
+      "R.result.1",
+      "R.result.1.value.1",
+      "R.result.1.value.2",
+      "R.result.1.analysis.1",
+      "R.result.1.analysis.1.estimate",
+      "R.result.1.analysis.1.method",
+      "R.result.2",
+      "R.result.2.value.1",
+      "R.result.2.value.2",
+      "R.result.2.analysis.1",
+      "R.result.2.analysis.1.estimate",
+      "R.result.2.analysis.1.method",
+      "R.result.2.analysis.1.comment",
+      "R.result.2.analysis.2.estimate",
+      "R.result.2.analysis.2.method",
+      "R.result.2.analysis.2.comment",
+      "P31595044.title",
+      "P31595044.abstract",
+      "X.extra"
+     ],
+     "seq": 3,
+     "state": "RULED",
+     "verdict": "MET",
+     "version": "gen-for-med v2.4 (rulebook v2, 8 Dec 2026)",
+     "why": "Both primary endpoints, radiographic progression-free survival and overall survival, significantly favored 177Lu-PSMA-617 plus standard care."
+    }
+   ],
+   "state": "RULED",
+   "urls": [
+    "https://www.ncbi.nlm.nih.gov/research/bionlp/restful/pubmed.cgi/bioc_json/34161051/unicode"
+   ],
+   "verdict": "MET"
+  },
+  "NCT02252042": {
+   "by": "0xd9630e7d58d631969c7c58f922a5c42e8b6b0875",
+   "current": 1,
+   "design": "SUPERIORITY",
+   "facts": {
+    "acronym": "",
+    "allocation": "RANDOMIZED",
+    "area": "HEAD_NECK",
+    "arms": 2,
+    "biomarker_words": 1,
+    "conditions": [
+     "Head and Neck Squamous Cell Cancer"
+    ],
+    "derived_pmids": [
+     "33371020",
+     "33239737",
+     "30944020"
+    ],
+    "endpoint_type": "OS",
+    "enrollment": 495,
+    "enrollment_band": "300-999",
+    "has_results": 1,
+    "intervention_types": [
+     "BIOLOGICAL",
+     "DRUG"
+    ],
+    "last_update": "2023-07-17",
+    "masking": "NONE",
+    "modality": "CHECKPOINT",
+    "n_primary": 2,
+    "naive": "MET",
+    "naive_p": "0.03160",
+    "nct": "NCT02252042",
+    "ni_type": "SUPERIORITY",
+    "ni_words": 0,
+    "phase": "PHASE3",
+    "primary_completion": "2017-05",
+    "primary_completion_year": "2017",
+    "primary_outcomes": [
+     "Initial Overall Survival (OS) for All Participants",
+     "Updated Final OS for All Participants"
+    ],
+    "primary_p": [
+     "0.03160",
+     "0.01605"
+    ],
+    "result_pmids": [],
+    "sponsor": "Merck Sharp & Dohme LLC",
+    "sponsor_class": "INDUSTRY",
+    "start": "2014-11",
+    "status": "COMPLETED",
+    "study_type": "INTERVENTIONAL",
+    "title": "Pembrolizumab (MK-3475) Versus Standard Treatment for Recurrent or Metastatic Head and Neck Cancer (MK-3475-040/KEYNOTE-040)",
+    "why_stopped": ""
+   },
+   "first_at": 29945928,
+   "history": [
+    1
+   ],
+   "nct": "NCT02252042",
+   "reopeners": {},
+   "reopens": 0,
+   "rulings": [
+    {
+     "at": 29945928,
+     "by": "0xd9630e7d58d631969c7c58f922a5c42e8b6b0875",
+     "code": "Q_RANGE",
+     "context": "p-value 0.03160 Hazard Ratio (HR) 0.82 (95% CI 0.67 to 1.01) method Log Rank; hypothesis SUPERIORITY Cox regression model with treatment as a covariate stratified by ECOG PS (0 vs. 1), HPV status (Positive vs. Negative) \\& PD-L1 status (Strongly Positive, Not Strongly Positive)",
+     "design": "SUPERIORITY",
+     "evidence_sha256": "7f5dd589ca293f654accdf556c771b158349660e416e74b0d6b132c7ec753973",
+     "extra_url": "",
+     "facts_sha256": "b42b7f7f34ced6bdfa8ef027376d4d4cfa98a84bfa5407a77766049f3fbe55be",
+     "kind": "SUBMIT",
+     "model_verdict": "MET",
+     "nct": "NCT02252042",
+     "paper": {
+      "journal": "Modern pathology : an official journal of the United States and Canadian Academy of Pathology, Inc",
+      "pmid": "33239737",
+      "title": "Comparing programmed death ligand 1 scores for predicting pembrolizumab efficacy in head and neck cancer.",
+      "year": "2021"
+     },
+     "quote": "p-value 0.03160",
+     "registry_last_update": "2023-07-17",
+     "segment": "R.result.1.analysis.1",
+     "segment_ids": [
+      "R.title",
+      "R.status",
+      "R.design",
+      "R.primary.1",
+      "R.primary.2",
+      "R.result.1",
+      "R.result.1.value.1",
+      "R.result.1.value.2",
+      "R.result.1.analysis.1",
+      "R.result.1.analysis.1.estimate",
+      "R.result.1.analysis.1.method",
+      "R.result.1.analysis.1.comment",
+      "R.result.2",
+      "R.result.2.value.1",
+      "R.result.2.value.2",
+      "R.result.2.analysis.1",
+      "R.result.2.analysis.1.estimate",
+      "R.result.2.analysis.1.method",
+      "R.result.2.analysis.1.comment",
+      "P33239737.title",
+      "P33239737.abstract"
+     ],
+     "seq": 1,
+     "state": "RULED",
+     "verdict": "UNCLEAR",
+     "version": "gen-for-med v2.4 (rulebook v2, 8 Dec 2026)",
+     "why": "Every primary endpoint met its prespecified success criterion."
+    }
+   ],
+   "state": "RULED",
+   "urls": [],
+   "verdict": "UNCLEAR"
+  },
+  "NCT02420821": {
+   "by": "0xd9630e7d58d631969c7c58f922a5c42e8b6b0875",
+   "current": 2,
+   "design": "SUPERIORITY",
+   "facts": {
+    "acronym": "IMmotion151",
+    "allocation": "RANDOMIZED",
+    "area": "GENITOURINARY",
+    "arms": 2,
+    "biomarker_words": 1,
+    "conditions": [
+     "Renal Cell Carcinoma"
+    ],
+    "derived_pmids": [
+     "41969229",
+     "37146227",
+     "34940781"
+    ],
+    "endpoint_type": "SURVIVAL_OTHER",
+    "enrollment": 915,
+    "enrollment_band": "300-999",
+    "has_results": 1,
+    "intervention_types": [
+     "DRUG"
+    ],
+    "last_update": "2023-01-30",
+    "masking": "NONE",
+    "modality": "CHECKPOINT",
+    "n_primary": 4,
+    "naive": "VOID",
+    "naive_p": "",
+    "nct": "NCT02420821",
+    "ni_type": "",
+    "ni_words": 0,
+    "phase": "PHASE3",
+    "primary_completion": "2020-02",
+    "primary_completion_year": "2020",
+    "primary_outcomes": [
+     "Percentage of Participants With Disease Progression as Determined by the Investigator According to Response Evaluation Criteria in Solid Tumors Version 1.1 (RECIST v1.1) or Death From Any Cause in Pro",
+     "Progression-Free Survival (PFS) as Determined by the Investigator According to RECIST v1.1 in PD-L1-Selected Population",
+     "Percentage of Participants Who Died of Any Cause in ITT Population"
+    ],
+    "primary_p": [
+     "0.0205",
+     "0.2675"
+    ],
+    "result_pmids": [],
+    "sponsor": "Hoffmann-La Roche",
+    "sponsor_class": "INDUSTRY",
+    "start": "2015-05",
+    "status": "COMPLETED",
+    "study_type": "INTERVENTIONAL",
+    "title": "A Study of Atezolizumab in Combination With Bevacizumab Versus Sunitinib in Participants With Untreated Advanced Renal Cell Carcinoma (RCC)",
+    "why_stopped": ""
+   },
+   "first_at": 29945928,
+   "history": [
+    2
+   ],
+   "nct": "NCT02420821",
+   "reopeners": {},
+   "reopens": 0,
+   "rulings": [
+    {
+     "at": 29945928,
+     "by": "0xd9630e7d58d631969c7c58f922a5c42e8b6b0875",
+     "code": "",
+     "context": "p-value 0.2675 Hazard Ratio (HR) 0.91 (95% CI 0.76 to 1.08) method Log Rank; hypothesis SUPERIORITY Stratified Analysis: Strata were presence of liver metastases, Motzer score, PD-L1 level per interactive voice/web response system (IxRS). Hazard ratio was estimated by Cox regression.",
+     "design": "SUPERIORITY",
+     "evidence_sha256": "f4a22ae36c8c785a7d10c4205f30f5575008afe4b16e085283d04f3b8d7ed0f5",
+     "extra_url": "",
+     "facts_sha256": "f3fea2756e6deccc01c024771ee135c9b3331112a3e121bfa151b7366badc5c4",
+     "kind": "SUBMIT",
+     "model_verdict": "MIXED",
+     "nct": "NCT02420821",
+     "paper": {
+      "journal": "JAMA oncology",
+      "pmid": "34940781",
+      "title": "Final Overall Survival and Molecular Analysis in IMmotion151, a Phase 3 Trial Comparing Atezolizumab Plus Bevacizumab vs",
+      "year": "2022"
+     },
+     "quote": "p-value 0.2675",
+     "registry_last_update": "2023-01-30",
+     "segment": "R.result.4.analysis.1",
+     "segment_ids": [
+      "R.title",
+      "R.status",
+      "R.design",
+      "R.primary.1",
+      "R.primary.2",
+      "R.primary.3",
+      "R.primary.4",
+      "R.result.1",
+      "R.result.1.value.1",
+      "R.result.1.value.2",
+      "R.result.2",
+      "R.result.2.value.1",
+      "R.result.2.value.2",
+      "R.result.2.analysis.1",
+      "R.result.2.analysis.1.estimate",
+      "R.result.2.analysis.1.method",
+      "R.result.2.analysis.1.comment",
+      "R.result.3",
+      "R.result.3.value.1",
+      "R.result.3.value.2",
+      "R.result.4",
+      "R.result.4.value.1",
+      "R.result.4.value.2",
+      "R.result.4.analysis.1",
+      "R.result.4.analysis.1.estimate",
+      "R.result.4.analysis.1.method",
+      "R.result.4.analysis.1.comment",
+      "P34940781.title",
+      "P34940781.abstract"
+     ],
+     "seq": 2,
+     "state": "RULED",
+     "verdict": "MIXED",
+     "version": "gen-for-med v2.4 (rulebook v2, 8 Dec 2026)",
+     "why": "Some primary endpoints met and others did not."
+    }
+   ],
+   "state": "RULED",
+   "urls": [],
+   "verdict": "MIXED"
+  }
+ },
+ "totals": {
+  "batches": 2,
+  "forecasts": 0,
+  "rulings": 4,
+  "states": {
+   "RULED": 3
+  },
+  "trials": 3,
+  "verdicts": {
+   "MET": 1,
+   "MIXED": 1,
+   "UNCLEAR": 1
+  }
+ },
+ "version": "gen-for-med v2.4 (rulebook v2, 8 Dec 2026)",
+ "read_utc": "2026-12-08 18:53:29",
+ "read_dubai": "08 Dec 2026 22:53"
+}

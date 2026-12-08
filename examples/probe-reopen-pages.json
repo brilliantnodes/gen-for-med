@@ -1,0 +1,35 @@
+{
+ "what": "What a GenVM node on GenLayer Studio sees when it fetches candidate reopen pages, checked with a throwaway leader-only probe contract before the v2.4 demo (8 Dec 2026). Not part of the record.",
+ "probe_contract": "0x3224765d8b04e088eeA729d9cBE17944A3768Abe",
+ "probe_deploy_tx": "0xe649aeed38442b75c1c56608fc2df43e5d158bc1deba08097dce31e45dd5bf92",
+ "probe_tx": "0x1a598abf91487708f0f1b3877e00f51c298b9ab3c1067171f01ffceeff607c6c",
+ "probe_utc": "2026-12-08 18:43:23",
+ "probe_dubai": "08 Dec 2026 22:43",
+ "findings": [
+  "PubMed article pages (https://pubmed.ncbi.nlm.nih.gov/<pmid>/, with or without ?format=pubmed) answer GenVM with HTTP 203 and a proof-of-work challenge page, so they cannot serve as reopen evidence from Studio.",
+  "NCBI's BioC text service (https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pubmed.cgi/BioC_json/<pmid>/unicode) answers HTTP 200 with the title and abstract (3,202 characters for PubMed 34161051, naming NCT03511664 at character 3,092, inside the contract's 6,000-character limit)."
+ ],
+ "pages": [
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34161051/?format=pubmed",
+   "status": 203,
+   "chars_after_cleaning": 5165,
+   "nct_at": -1,
+   "start": "#ncbi-pow-wait { visibility: visible !important; width: 100%; max-width: 60em; max-height: 100%; left: 50%; top: 50%; transform: translate(-50%, -50%); position: absolute; box-sizing: border-box; padd"
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pubmed.cgi/BioC_json/34161051/unicode",
+   "status": 200,
+   "chars_after_cleaning": 3202,
+   "nct_at": 3092,
+   "start": "[{\"source\": \"PubMed\", \"date\": \"20260516\", \"key\": \"collection.key\", \"infons\": {}, \"documents\": [{\"bioctype\": \"BioCDocument\", \"id\": \"34161051\", \"infons\": {}, \"passages\": [{\"bioctype\": \"BioCPassage\", \"of"
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34161051/",
+   "status": 203,
+   "chars_after_cleaning": 5165,
+   "nct_at": -1,
+   "start": "#ncbi-pow-wait { visibility: visible !important; width: 100%; max-width: 60em; max-height: 100%; left: 50%; top: 50%; transform: translate(-50%, -50%); position: absolute; box-sizing: border-box; padd"
+  }
+ ]
+}

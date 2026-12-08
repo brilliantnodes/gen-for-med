@@ -29,6 +29,8 @@ CAUSE = {
     "Q_NO_THRESHOLD": "One-group trial with no target rate stated",
     "C_REGISTRY_CONFLICT": "The registry's own main p-values were all 0.05 or higher",
     "Q_DIRECTION": "The registry number alone cannot show which group it favours",
+    "Q_DEFINITION": "The quote was the registered description of the goal, not a result (v2.4)",
+    "Q_RANGE": "The quoted range includes no difference (v2.4)",
 }
 
 

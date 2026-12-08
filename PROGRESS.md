@@ -136,7 +136,8 @@ Final numbers (from the one contract, read back 8 Dec):
 - Development (tuned on): 31/50 vs 18/50. Run to run (v2.2 vs v2.3): 49/60 identical.
 - Consensus: 281 of 296 submit transactions agreed (13 without agreement, 2 refused duplicates); 119 of the 281 had at
   least one dissenting validator.
-- Tests: 314 pass; mutation testing 33/33 killed.
+- Tests: 314 pass; mutation testing 33/33 killed. (After the second audit: v2.3 316 pass, v2.4 356 pass plus 2 strict
+  expected failures; mutations 55/55 on v2.4.)
 
 ## Tuesday 8 Dec: second independent audit (b0d6901, 22:07 Dubai)
 
@@ -164,6 +165,35 @@ held-out labels were frozen before the final contract read them, 314 tests and 3
 - Small fixes: stale Pages text, "record entry 1000 of 1", 649 vs 611 defined, a plain definition instead of a shell
   command on the rates page, interval label in `unclear.json`, a footnote on how "stopped for another reason" is
   counted, plain words in the forecast exclusion table, DESIGN.md benchmark scope and CTO line.
+
+### Contract v2.4 and its live demo (8 Dec, 22:42-22:53 Dubai)
+
+The record stays on v2.3; nothing was sent to it. v2.4 (`contracts/gen_for_med_v24.py`) reads each stored record once
+per call in `reopen` and `forecast_board`; compares reopen pages without query string or fragment (`url_key`); lets a
+decided reopen ruling replace the current verdict only when it rests on new substance (its quote on the new page and
+nowhere else in the record, re-checked by every validator in code; or changed registry text); adds `Q_DEFINITION`
+(no verdict on a registered definition, case NCT02420821) and `Q_RANGE` (no superiority MET when every quoted 95%
+range includes no difference, case NCT02252042); and caps forecasts at 50 per account. Tests: on v2.4 356 pass plus the
+audit's two probes as strict expected failures (they must fail on v2.4, and do); on v2.3 316 pass (the probes pass
+there). Mutation testing: 55 of 55 killed on v2.4 (`eval/mutation-v2.4.json`, run in the background with a resumable
+log). Applied to the record, the two new checks would have left 4 of 649 verdicts undecided (`eval/v24-would-change.json`).
+
+Demo on its own throwaway contract `0xD68512bA12d375fc67e8d6350CBCd93AF1de73dA` (`examples/demo-v24.json`):
+- 22:42 deploy `0x2b26f210d98bba78a6683b2024d65f6855d775fdb4c011bf498d4c278bd7eb46`.
+- 22:43 submit of VISION (NCT03511664), NCT02252042 and NCT02420821: no answer from the leader's AI for all three
+  (`0x5b1b3f2834b9f6aadea6b9dfe6cdc2b086146573ee58b013e90badc27c0e5802`), nothing written; sent again at 22:48
+  (`0x9deb652f910afc2b261cc3570492d35988ef486bb0b0b1d73e183a0fa42bbab1`): VISION MET (registry p-value), NCT02252042
+  UNCLEAR by the new `Q_RANGE` check, NCT02420821 MIXED (3 agree, 1 disagree, 1 idle).
+- 22:50 genuine reopen of VISION from a fresh account with NCBI's BioC text of its NEJM 2021 paper (PubMed 34161051),
+  not in the evidence the record read: refused ("the page did not load or does not name"), most likely a failed fetch
+  on the leader (`0xa8e8de43005530da771874f5f02749c1d54d534f81f335f32f1e03c74bb35d26`). Sent again at 22:52
+  (`0x891833489651dbadb0232c91b28535c37a569ff5d1b74ea09260ba39f5bdd21e`): MET resting on the paper's sentence
+  (`X.extra`, `new_source: true`), now current; 3 agree, 2 disagree.
+- 22:53 query-string trick from another fresh account, the same page with `?v=1`
+  (`0x5e76203496cf4a99e8bb046584065a7da6b70a20f00bf3f185233aa855722b36`): refused, "this page was already used for
+  this trial (anything after ? or # is ignored)".
+- Before the demo, a throwaway probe contract (`examples/probe-reopen-pages.json`) showed that PubMed article pages
+  answer GenVM with a robot check (HTTP 203), so they cannot serve as reopen pages; NCBI's BioC text service works.
 
 ## Estimate for the 1,000 (100 batches of 10, written before the run)
 
