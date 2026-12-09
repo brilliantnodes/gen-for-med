@@ -133,8 +133,8 @@ off-chain science, published with the data.
   Changes from v2.4, all from the third audit (9 Dec 2026) and its own demo:
   - a reopen link's `.` and `..` parts are resolved, and the known addresses of one paper (PubMed, NCBI's BioC text,
     Europe PMC, PMC copies) count as one page per PubMed or PMC number;
-  - a reopen reading whose quote repeats words already used for the trial (from an earlier reopen page) does not
-    replace the verdict;
+  - a reopen reading whose quote contains, or is contained in, words already used for the trial (from an earlier
+    reopen page) does not replace the verdict; a quote that only partly overlaps earlier words is not blocked;
   - the definition check also covers the results header (`R.result.N`, which repeats the outcome's title and definition);
   - the range check also reads intervals written without "CI" before the numbers, "95 percent", and "CI" after the
     numbers; it applies to "stopped early for clear benefit"; and a superiority "met" is refused when the first posted

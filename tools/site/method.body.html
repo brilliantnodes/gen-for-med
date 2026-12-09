@@ -34,7 +34,7 @@
 <p>Its demo (Dubai time, UTC+4): a genuine reopen of VISION (NCT03511664) with its results paper (NEJM 2021), which the record had not read, became the current verdict (22:52); the same page with "?v=1" from a second fresh account was refused (22:53); and NCT02252042 was left undecided by the range check (22:48).</p>
 <p><b>Version 2.4.1</b> (<a href="https://explorer-studio.genlayer.com/address/0x3dEe32102D8ee41DF872D92f6fFa0C2eB7e0bAC5">demo contract</a>, 9 Dec 2026), the newest code, closes more of the gaps a third independent check found:</p>
 <ul><li>Two addresses that are the same page ("x/../" in the middle, or the same paper at another known address of the US National Library of Medicine or Europe PMC) count as one page.</li>
-<li>A new reading does not replace the verdict if its quote repeats words already used for this trial from an earlier reopen page.</li>
+<li>A new reading does not replace the verdict if its quote contains, or is contained in, words already used for this trial from an earlier reopen page. A quote that only partly overlaps those words is not blocked.</li>
 <li>The definition check also covers the results header, which repeats the goal's registered wording.</li>
 <li>The range check reads more ways of writing a range, applies to trials stopped early for clear benefit, and refuses a "met" when any main result's first posted analysis has a range that includes "no difference". A "met" cannot rest on an analysis the registry itself calls "nominal".</li>
 <li>A trial can be reopened at most 10 times in all, so many fresh accounts cannot fill the record with one trial.</li>
