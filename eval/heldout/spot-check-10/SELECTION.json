@@ -1,0 +1,17 @@
+{
+ "seed": "gen-for-med human spot check, 9 Dec 2026",
+ "method": "sha256(seed+NCT) ascending over the 36 held-out trials the validators answered; first 10",
+ "made": "2026-12-09T16:22+04:00",
+ "pick": [
+  "NCT03285490",
+  "NCT01077154",
+  "NCT00640471",
+  "NCT00626548",
+  "NCT01709149",
+  "NCT01096368",
+  "NCT02545075",
+  "NCT01193244",
+  "NCT01007942",
+  "NCT04024462"
+ ]
+}
