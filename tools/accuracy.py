@@ -79,6 +79,20 @@ def score(rows, get):
     }
 
 
+def paired(rows) -> dict:
+    """Audit 3 (finding 12): on the same trials (decided reference label), how often the validators were right where the
+    plain rule was wrong, and the reverse; exact two-sided McNemar test (binomial on the discordant pairs, p = 1/2)."""
+    dec = [r for r in rows if b(r["ref"])]
+    v_only = sum(b(r["validators"]) == b(r["ref"]) and b(r["plain"]) != b(r["ref"]) for r in dec)
+    p_only = sum(b(r["plain"]) == b(r["ref"]) and b(r["validators"]) != b(r["ref"]) for r in dec)
+    n, k = v_only + p_only, min(v_only, p_only)
+    pv = min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n) if n else 1.0
+    return {"trials": len(dec), "validators_right_rule_wrong": v_only, "rule_right_validators_wrong": p_only,
+            "both_right": sum(b(r["validators"]) == b(r["ref"]) and b(r["plain"]) == b(r["ref"]) for r in dec),
+            "both_wrong": sum(b(r["validators"]) != b(r["ref"]) and b(r["plain"]) != b(r["ref"]) for r in dec),
+            "exact_mcnemar_p": round(pv, 4)}
+
+
 def one_set(key, ver, sel):
     path, title = SETS[key]
     ref = list(csv.DictReader(open(ROOT / path)))
@@ -98,7 +112,7 @@ def one_set(key, ver, sel):
             "design_agreement_when_answering": R(sum(r["validators_design"] == r["ref_design"] for r in dec_val), len(dec_val)),
             "plain_rule_differs_on_chain": [r["nct"] for r in rows if r["chain_plain"] and r["chain_plain"] != r["plain"]],
             "unclear_codes": dict(Counter(r["code"] for r in rows if r["validators"] == "UNCLEAR")),
-            "rows": rows}
+            "paired": paired(rows), "rows": rows}
 
 
 def stability(ver):
@@ -144,6 +158,8 @@ def main():
               f"| trials that missed their goal called met (of those it answered: validators {v['missed_goal_answered']}, plain {p['missed_goal_answered']}) | {pct(v['missed_goal_called_met'])} | {pct(p['missed_goal_called_met'])} |",
               f"| exact verdict (8 kinds), end to end | {pct(v['exact_8_class_end_to_end'])} | {pct(p['exact_8_class_end_to_end'])} |",
               f"| exact verdict, when it answers | {pct(v['exact_when_answering'])} | {pct(p['exact_when_answering'])} |", "",
+              f"Paired, on the same {s['paired']['trials']} trials: validators right and plain rule wrong {s['paired']['validators_right_rule_wrong']} times, "
+              f"the reverse {s['paired']['rule_right_validators_wrong']} times (exact McNemar p = {s['paired']['exact_mcnemar_p']}).", "",
               f"Design agreement (validators, when answering): {pct(s['design_agreement_when_answering'])}. "
               f"Why the validators said nothing: {s['unclear_codes']}.", "",
               "| nct | reference | validators | reason code | plain rule (p) |", "|---|---|---|---|---|"]
@@ -154,7 +170,7 @@ def main():
         L += ["## Run-to-run stability (development 60)", "", f"v2.2 vs v2.3: {st['identical']} of {st['compared']} identical; changed: {', '.join(st['changed'])}.", ""]
     (ROOT / "eval" / "ACCURACY.md").write_text("\n".join(L))
     for k, s in out["sets"].items():
-        print(k, "validators", pct(s["validators"]["met_vs_not_end_to_end"]), "plain", pct(s["plain_rule"]["met_vs_not_end_to_end"]),
+        print(k, s["paired"], "validators", pct(s["validators"]["met_vs_not_end_to_end"]), "plain", pct(s["plain_rule"]["met_vs_not_end_to_end"]),
               "| abstain MET", pct(s["validators"]["ref_met_no_answer"]), "not-met", pct(s["validators"]["ref_not_met_no_answer"]))
 
 

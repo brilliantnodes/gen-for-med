@@ -1,0 +1,441 @@
+{
+ "what": "Trials in the frozen cancer cohort that are not cancer trials: the registry's 'neoplasms' search reaches beyond cancer. They stay in the record (the list was frozen before any run); this list labels them.",
+ "rule": "Why there are any: step 1 of the selection rule (data/selection/RULE.md) is the registry's condition search \"neoplasms\". The registry expands that search well beyond cancer, so the frozen list also holds trials of psoriasis, myasthenia gravis, uterine fibroids, polycystic ovary syndrome and other conditions. The list was frozen before any run, so they stay in the record; this file only labels them.",
+ "count": 86,
+ "groups": {
+  "not a cancer or tumour condition": 53,
+  "benign or pre-cancerous growth": 33
+ },
+ "rows": [
+  {
+   "nct": "NCT00133705",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Leiomyoma"
+  },
+  {
+   "nct": "NCT00414648",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Lymphangioleiomyomatosis"
+  },
+  {
+   "nct": "NCT00421174",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Pneumonia; Idiopathic Pneumonia Syndrome"
+  },
+  {
+   "nct": "NCT00719186",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Pregnancy; Polycystic Ovary Syndrome"
+  },
+  {
+   "nct": "NCT00980174",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Low Bone Mass; Low Bone Mineral Density; Males With Osteoporosis; Osteopenia"
+  },
+  {
+   "nct": "NCT01056341",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Infantile Hemangioma"
+  },
+  {
+   "nct": "NCT01137682",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Acromegaly"
+  },
+  {
+   "nct": "NCT01151410",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Hypertension"
+  },
+  {
+   "nct": "NCT01185704",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Polycystic Ovarian Syndrome"
+  },
+  {
+   "nct": "NCT01186744",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Psoriasis"
+  },
+  {
+   "nct": "NCT01241591",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Psoriasis"
+  },
+  {
+   "nct": "NCT01276639",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Psoriasis"
+  },
+  {
+   "nct": "NCT01294644",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Moderate or Severe Submental Fullness"
+  },
+  {
+   "nct": "NCT01309737",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Psoriasis"
+  },
+  {
+   "nct": "NCT01313221",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Psoriasis"
+  },
+  {
+   "nct": "NCT01350804",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Rheumatoid Arthritis"
+  },
+  {
+   "nct": "NCT01369329",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Crohn's Disease; IBD; Colitis; Inflammatory Bowel Disease"
+  },
+  {
+   "nct": "NCT01377922",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Lambert Eaton Myasthenic Syndrome"
+  },
+  {
+   "nct": "NCT01385826",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Uveitis; Juvenile Arthritis"
+  },
+  {
+   "nct": "NCT01416181",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Secondary Progressive Multiple Sclerosis"
+  },
+  {
+   "nct": "NCT01475071",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Actinic Keratoses"
+  },
+  {
+   "nct": "NCT01482286",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Polycystic Ovary Syndrome"
+  },
+  {
+   "nct": "NCT01519089",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Psoriasis"
+  },
+  {
+   "nct": "NCT01541553",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Actinic Keratosis"
+  },
+  {
+   "nct": "NCT01542034",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Moderate or Severe Submental Fullness"
+  },
+  {
+   "nct": "NCT01581814",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Polycystic Ovary Syndrome"
+  },
+  {
+   "nct": "NCT01629563",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Uterine Fibroids"
+  },
+  {
+   "nct": "NCT01653743",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Anovulation; Oligo-ovulation; Hypothalamic-pituitary Dysfunction; Polycystic Ovarian Syndrome"
+  },
+  {
+   "nct": "NCT01696643",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Opioid-Induced Constipation"
+  },
+  {
+   "nct": "NCT01721044",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Rheumatoid Arthritis"
+  },
+  {
+   "nct": "NCT01788215",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Polycystic Ovarian Syndrome (PCOS); Irregular Menstrual Cycles; Androgen Excess"
+  },
+  {
+   "nct": "NCT01901302",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Opioid-Induced Constipation"
+  },
+  {
+   "nct": "NCT01901341",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Opioid-Induced Constipation"
+  },
+  {
+   "nct": "NCT01906866",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Sleep Disorders"
+  },
+  {
+   "nct": "NCT01962987",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Actinic Keratosis"
+  },
+  {
+   "nct": "NCT02007434",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Moderate or Severe Submental Fullness"
+  },
+  {
+   "nct": "NCT02022007",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Polycystic Ovary Syndrome; Disorder of Glucose Regulation"
+  },
+  {
+   "nct": "NCT02093663",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Ulcerative Colitis"
+  },
+  {
+   "nct": "NCT02120898",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Actinic Keratosis"
+  },
+  {
+   "nct": "NCT02147158",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Leiomyoma; Uterine Hemorrhage"
+  },
+  {
+   "nct": "NCT02147197",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Leiomyoma; Uterine Hemorrhage"
+  },
+  {
+   "nct": "NCT02163759",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Ulcerative Colitis"
+  },
+  {
+   "nct": "NCT02210689",
+   "group": "not a cancer or tumour condition",
+   "conditions": "BACTERIAL VAGINOSIS; Signs and Symptoms to be Evaluated and Recorded Include; Vaginal Discharge Color, Odor, and Consist"
+  },
+  {
+   "nct": "NCT02328404",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Polycystic Ovary Syndrome; Hypovitaminosis D"
+  },
+  {
+   "nct": "NCT02342275",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Hemangioma"
+  },
+  {
+   "nct": "NCT02487225",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Acute Pancreatitis (AP); Gallstone Pancreatitis; Alcoholic Pancreatitis; Trauma Acute Pancreatitis"
+  },
+  {
+   "nct": "NCT02499783",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Crohn's Disease"
+  },
+  {
+   "nct": "NCT02544763",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Tuberous Sclerosis Complex; Seizures"
+  },
+  {
+   "nct": "NCT02549339",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Actinic Keratosis"
+  },
+  {
+   "nct": "NCT02549352",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Actinic Keratosis"
+  },
+  {
+   "nct": "NCT02616601",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Actinic Keratosis"
+  },
+  {
+   "nct": "NCT02654769",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Actinic Keratosis"
+  },
+  {
+   "nct": "NCT02655224",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Uterine Fibroids"
+  },
+  {
+   "nct": "NCT02655237",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Uterine Fibroids"
+  },
+  {
+   "nct": "NCT02691494",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Uterine Fibroids; Heavy Menstrual Bleeding"
+  },
+  {
+   "nct": "NCT02760433",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Rheumatoid Arthritis"
+  },
+  {
+   "nct": "NCT02893254",
+   "group": "not a cancer or tumour condition",
+   "conditions": "AS"
+  },
+  {
+   "nct": "NCT02925494",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Uterine Fibroids; Heavy Menstrual Bleeding"
+  },
+  {
+   "nct": "NCT02939079",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Multiple Sclerosis"
+  },
+  {
+   "nct": "NCT02950155",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Generalized Myasthenia Gravis"
+  },
+  {
+   "nct": "NCT02970162",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Lambert-Eaton Myasthenic Syndrome"
+  },
+  {
+   "nct": "NCT03037541",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Actinic Keratosis"
+  },
+  {
+   "nct": "NCT03049735",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Heavy Menstrual Bleeding; Uterine Fibroid"
+  },
+  {
+   "nct": "NCT03093207",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Residual Disease; Aggressive Periodontitis"
+  },
+  {
+   "nct": "NCT03103087",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Heavy Menstrual Bleeding; Uterine Fibroid"
+  },
+  {
+   "nct": "NCT03116698",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Actinic Keratosis (AK)"
+  },
+  {
+   "nct": "NCT03120949",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Rheumatoid Arthritis"
+  },
+  {
+   "nct": "NCT03162796",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Arthritis, Psoriatic"
+  },
+  {
+   "nct": "NCT03194646",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Uterine Fibroids"
+  },
+  {
+   "nct": "NCT03271918",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Pituitary Adenoma; Nonfunctioning Pituitary Adenoma"
+  },
+  {
+   "nct": "NCT03285490",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Actinic Keratosis"
+  },
+  {
+   "nct": "NCT03400956",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Uterine Fibroids"
+  },
+  {
+   "nct": "NCT03480022",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Pre Diabetes; Polycystic Ovary Syndrome; Obesity Android"
+  },
+  {
+   "nct": "NCT03687372",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Common Wart"
+  },
+  {
+   "nct": "NCT03691831",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Common Wart"
+  },
+  {
+   "nct": "NCT03710564",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Age-Related Macular Degeneration"
+  },
+  {
+   "nct": "NCT03721978",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Cervical Dysplasia; Cervical High Grade Squamous Intraepithelial Lesion; HSIL"
+  },
+  {
+   "nct": "NCT03751124",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Uterine Leiomyoma; Uterine Fibroids"
+  },
+  {
+   "nct": "NCT03829618",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Bronchiectasis Adult; Mediastinal Lymphadenopathy; Pneumonia; Chest--Diseases"
+  },
+  {
+   "nct": "NCT03920293",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Generalized Myasthenia Gravis"
+  },
+  {
+   "nct": "NCT03993288",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Mild and Moderate Iron-deficiency Anaemia"
+  },
+  {
+   "nct": "NCT04085367",
+   "group": "benign or pre-cancerous growth",
+   "conditions": "Actinic Keratoses"
+  },
+  {
+   "nct": "NCT04115293",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Myasthenia Gravis, Generalized"
+  },
+  {
+   "nct": "NCT04124965",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Generalized Myasthenia Gravis"
+  },
+  {
+   "nct": "NCT04980495",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Generalized Myasthenia Gravis; MG - Myasthenia Gravis; gMG"
+  },
+  {
+   "nct": "NCT05132569",
+   "group": "not a cancer or tumour condition",
+   "conditions": "Myasthenia Gravis"
+  }
+ ]
+}

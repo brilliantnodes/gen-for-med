@@ -54,7 +54,10 @@ Writes:
   `...?v=0` and `...?v=1` count as two new pages, and the new verdict need not rest on the new page; with fresh
   accounts a decided verdict can be asked again (probe P1). `reopen` parses the stored record at the start and again
   inside `_store`, which Studio is known to garble for long strings; reopen has never run on the canonical record.
-  v2.4 fixes both; the record stays on v2.3 (see "Contract v2.4" below).
+  v2.4 reads the record once and closes the query-string trick; the record stays on v2.3 (see "Contract v2.4" below).
+  v2.4 compares text, not meaning: the same paper under another address, or a page restating numbers already read,
+  still counts as new, so it makes re-asking harder but does not end it. The agreement of independent validators is
+  the real guard, and every ruling stays in the public history.
 
 **Contract v2.4** (`contracts/gen_for_med_v24.py`; demo contract `0xD68512bA12d375fc67e8d6350CBCd93AF1de73dA`, run in
 `examples/demo-v24.json`). Changes from v2.3, all from the second audit (8 Dec 2026):
@@ -182,6 +185,9 @@ time, before any validator run, from ClinicalTrials.gov API v2.0.5 (data timesta
 - ALS: "amyotrophic lateral sclerosis", interventional, randomized, phase 2 or 3, completed or terminated, primary
   completion up to 2023, a drug/biologic/genetic/combination/supplement intervention: 114 eligible (all kept);
 - order: sha256("gen-for-med|v1|" + NCT) ascending; ALS up to 150, cancer fills to 1,000: **886 cancer + 114 ALS**.
+  (Audit 3: 86 of the 886 are not cancer trials, because the "neoplasms" search reaches beyond cancer; they are
+  labelled by a fixed word rule in `tools/noncancer.py` / `data/selection/non-cancer-v1.csv`, and rates are shown with
+  and without them.)
 
 The plan was 850 + 150; only 114 ALS trials exist under the rule, so the gap went to cancer (said openly in RULE.md).
 

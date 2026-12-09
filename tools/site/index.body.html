@@ -8,10 +8,11 @@
 <p class="caveat"><b>Who made the reference answers:</b> AI agents, not doctors. Two AI labellers worked blind to each other and to Gen for Med, then an AI adjudicator settled disagreements, following a written rulebook. On this held-out set all three were the same AI model, so they may share blind spots with each other and with the validators. The trials over-sample hard cases (stopped early, several main goals, "not worse than" designs, ALS), so these numbers describe hard cases, not an average trial. More on the <a href="method.html">method page</a>.</p>
 <p class="caveat"><b>How "held out" they are.</b> No one writing a rule saw a held-out label. But all 1,000 trials, these included, were read by earlier development versions, and the version 2.2 matching fixes came from counting why those runs gave no answer; 10 of these 60 trials were in that re-run. On those 10 the validators scored 5 of 10, against 31 of 45 on the rest.</p>
 <p class="fine">Trials stopped for a reason unrelated to the drug count as "not met" in this table (5 held-out trials; the validators left all 5 undecided). Leaving them out instead would give the validators 36 of 50 and the simple rule 21 of 50. In the met-rates they are left out.</p>
+<p class="fine">The "0 wrongly called met" is for the held-out set. The full record has at least one known wrong "met": KEYNOTE-040 (NCT02252042), whose sponsor announced that it did not meet its main goal. It is not in the held-out or development sets, so the numbers above do not include it. See the <a href="method.html">method page</a>.</p>
 <p class="fine" id="devnote"></p>
 
 <form class="search" id="f"><input id="q" placeholder="Registry number, e.g. NCT02429427" aria-label="Registry number (NCT)" autocomplete="off"><button>Look up</button></form>
-<p class="hint">1,000 trials in the frozen selection (886 cancer phase 3, 114 ALS), all judged in the one record below.</p>
+<p class="hint">1,000 trials in the frozen selection: 886 phase 3 trials from the registry's "neoplasms" search and all 114 ALS trials, all judged in the one record below. <span id="ncnote">86 of the 886 turned out not to be cancer trials</span> (for example psoriasis, myasthenia gravis, uterine fibroids), because that search reaches beyond cancer. They stay in, because the list was frozen before any run; their cards say so, and the <a href="rates.html">rates page</a> shows every rate with and without them.</p>
 <div class="stats" id="stats"></div>
 <div id="out" class="cards"></div>
 
@@ -32,7 +33,7 @@ fetch("data/accuracy.json").then((r) => r.json()).then((a) => {
     return;
   }
   const e = v.met_vs_not_end_to_end, ep = p.met_vs_not_end_to_end;
-  document.getElementById("headline").innerHTML = `On ${e.n} held-out trials with a clear reference answer, the validators said correctly whether the trial met its main goal for <b>${e.k}</b> (${GFM.pc(e.wilson[0])}); the simple p &lt; 0.05 rule for <b>${ep.k}</b> (${GFM.pc(ep.wilson[0])}). Saying nothing counts as wrong for both.`;
+  document.getElementById("headline").innerHTML = `On ${e.n} held-out trials with a clear reference answer, the validators said correctly whether the trial met its main goal for <b>${e.k}</b> (${GFM.pc(e.wilson[0])}); the simple p &lt; 0.05 rule for <b>${ep.k}</b> (${GFM.pc(ep.wilson[0])}). Saying nothing counts as wrong for both.${h.paired ? ` On the same trials, the validators were right where the simple rule was wrong <b>${h.paired.validators_right_rule_wrong}</b> times, and the reverse <b>${h.paired.rule_right_validators_wrong}</b> times (each of those ${h.paired.rule_right_validators_wrong} was a trial the validators left undecided). <span class="hint">Exact McNemar test on those ${h.paired.validators_right_rule_wrong + h.paired.rule_right_validators_wrong} pairs: p = ${h.paired.exact_mcnemar_p}.</span>` : ""}`;
   const rows = [
     ["Said correctly whether it met its main goal (no answer counts as wrong)", "met_vs_not_end_to_end"],
     ["Gave an answer at all", "coverage"],
@@ -53,7 +54,7 @@ GFM.load().then(() => {
     [n((r) => r.state === "RULED" && r.verdict !== "UNCLEAR"), `with a verdict (${n((r) => r.state === "RULED" && !["UNCLEAR", "STOPPED_OTHER"].includes(r.verdict))} met or not met; ${n((r) => r.state === "RULED" && r.verdict === "STOPPED_OTHER")} stopped for a reason unrelated to the drug)`],
     [GFM.meta.selection.void_count, "where the simple p < 0.05 rule gives no answer"]].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${GFM.esc(s)}</span></div>`).join("");
   document.getElementById("rely").innerHTML = GFM.card("NCT03127514") + GFM.card("NCT05021536");
-  const pick = v.filter((r) => r.state === "RULED" && r.verdict !== "UNCLEAR");
+  const pick = v.filter((r) => r.state === "RULED" && r.verdict !== "UNCLEAR" && !GFM.nonCancer.has(r.nct));  // samples: cancer and ALS trials only
   document.getElementById("ruled").innerHTML = pick.filter((_, i) => i % Math.max(1, Math.floor(pick.length / 30)) === 0).slice(0, 30).map((r) => GFM.card(r.nct)).join("");
   const show = (id) => { id = id.trim().toUpperCase(); document.getElementById("out").innerHTML = /^NCT\d{8}$/.test(id) ? GFM.card(id) : '<p class="hint">Type a registry number: NCT followed by 8 digits.</p>'; };
   document.getElementById("f").addEventListener("submit", (e) => { e.preventDefault(); show(document.getElementById("q").value); history.replaceState(null, "", "#" + document.getElementById("q").value.trim()); });

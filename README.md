@@ -49,6 +49,11 @@ re-run). On those 10 the validators scored 5/10, against 31/45 on the rest.
 | trials that did not meet it: no answer | 12/39 = 31% (19-46) | 17/39 = 44% (29-59) |
 | trials that missed their goal called met (of those answered: 27 / 22) | 0/34 = 0% (0-10) | 7/34 = 21% (10-37) |
 
+Paired, on the same 55 trials: the validators were right where the simple rule was wrong 18 times, and the reverse 3
+times (all 3 were trials the validators left undecided); exact McNemar test p = 0.0015. The 0/39 "wrongly called met"
+is for the held-out set: the full record has at least one known wrong "met", KEYNOTE-040 (see Limits), which is in
+neither reference set.
+
 Trials stopped for a reason unrelated to the drug count as "not met" in this table (5 held-out trials, all left
 undecided by the validators). Leaving them out would give 36/50 vs 21/50. In the met-rates below they are left out.
 
@@ -67,8 +72,9 @@ Why "met vs not met": the simple rule can only answer met or not met, so an exac
 ## How often trials met their main goal (all 1,000; `docs/rates.html`)
 
 - 284 of 611 trials met their main goal (46%, 95% range 43%-50%). "611" counts trials with a met / not-met verdict; 649 trials have a verdict of some kind, and the other 38 were stopped for a reason unrelated to the drug, which says nothing either way. 351 of 1000 stayed undecided. If every undecided trial had not met / had met, the rate would be 30% / 66%.
-- Uneven "no answer": on the held-out check the validators gave no answer for 7 of 16 trials that met their goal and 7 of 34 that missed it. Corrected for that one effect, the estimate is about 55% (rough range 44%-69%; it rests on 16 and 34 held-out trials). The range comes from 200,000 draws of the three proportions from their Jeffreys posteriors (`tools/dashboard.py`, `adjusted_range`).
+- Uneven "no answer": on the held-out check the validators gave no answer for 7 of 16 trials that met their goal and 7 of 34 that missed it. Corrected for that one effect, the estimate is about 55% (rough range 44%-69%; it rests on 16 and 34 held-out trials). The range comes from 200,000 draws of the three proportions from their Jeffreys posteriors (`tools/dashboard.py`, `adjusted_range`). It also assumes that the held-out trials, which over-sample hard cases, are left undecided as often as other trials that met or missed their goal.
 - Del Paggio et al. 2021 found 173 of 298 (58%) in phase 3 drug trials in breast, bowel and non-small cell lung cancer published in seven major journals; that includes "not worse than" trials. Their superiority trials alone: 153 of 272 (56%), the fairer figure for our group, which leaves "not worse than" trials out. Our closest matched group (phase 3, the same three cancers, anticancer efficacy goals, no supportive-care, biosimilar or non-inferiority trials): 60 of 136 (44%; 26 undecided; bounds 37%-53%). Advanced-cancer trials with "time before the cancer grew" as the main goal: 29 of 44 (Del Paggio 84 of 115, 73%); with "how long patients lived": 14 of 36 (Del Paggio 28 of 66, 42%). Del Paggio's two figures are for palliative superiority trials only. The "no answer" correction is not applied to these groups: they have far fewer undecided trials (8%-15%) than the held-out check implies (at least 21%), so it would not be valid. Differences remain (publication years and journals, registry-only trials, keyword filters, and 8 trials of drugs first made for other uses, such as aspirin and metformin, 7 of which did not meet their goal), so read this as a rough check, not a replication.
+- **Not all 886 "cancer" trials are cancer trials.** The registry's "neoplasms" search, step 1 of the frozen rule, also returned 86 trials of other conditions (psoriasis, myasthenia gravis, Crohn's disease, uterine fibroids, polycystic ovary syndrome and others; 53 not tumour conditions at all, 33 benign or pre-cancerous growths). A fixed word rule picks them out: no cancer word in the registry's conditions or title (`tools/noncancer.py`; the list with the reason for each is `data/selection/non-cancer-v1.csv`). They stay in, because the list was frozen before any run, but they met their goal far more often (43 of 51 with a verdict). Without them, 241 of 560 trials met their main goal (43%, 95% range 39%-47%), against 284 of 611 (46%); cancer trials alone (also leaving out ALS): 233 of 521 (45%). The forecast base rates and the Del Paggio matched group contain none of them, so both are unchanged. On the rates page they have their own row in the disease table.
 - Rates by disease (cancer types and ALS), phase, main goal, tumour-marker selection, kind of drug, who ran the trial and design are on the dashboard with 95% ranges, the undecided count per group and how far it could move each rate.
 
 **Linked to, not caused by.** None of this says whether a treatment helps anyone.
@@ -86,7 +92,7 @@ anyone can add a trial without asking us; every ruling stays in the public histo
 reopen needs a page not used before that names the trial, or a newer registry record. In v2.3, the record's contract,
 this is a weak check: today any new link that names the trial counts as new evidence, so a decided verdict could be
 asked again from new accounts. Reopen has also never been run on the live record, and it reads the stored record twice
-in one call, a known Studio risk; v2.4 fixes both and was run live on a separate demo contract (see "Contract versions" below). In the final run, 281 of 296
+in one call, a known Studio risk; v2.4 reads it once and closes the query-string trick, and was run live on a separate demo contract (see "Contract versions" below). In the final run, 281 of 296
 transactions reached agreement and 13 did not (sent again); in 119 of the agreed ones at least one validator disagreed.
 131 trial readings got no answer from the leader's AI (nothing written) and were sent again; 5 trials were sent 5 times.
 
@@ -103,10 +109,15 @@ off-chain science, published with the data.
   `0xD68512bA12d375fc67e8d6350CBCd93AF1de73dA` (https://explorer-studio.genlayer.com/address/0xD68512bA12d375fc67e8d6350CBCd93AF1de73dA).
   It reads each stored record once per call; ignores anything after `?` or `#` in a reopen link when deciding whether
   the page is new; lets a new reading replace the current verdict only when it rests on words that are on the new page
-  and nowhere else in the record (or, with no link, on registry text that changed); refuses quotes that are only a
+  and not on the registry or the papers read in that same reading (or, with no link, on registry text that changed);
+  refuses quotes that are only a
   goal's registered definition (`Q_DEFINITION`); refuses a superiority "met" when every quoted 95% range includes "no
   difference" (`Q_RANGE`); caps forecasts at 50 per account. Applied to the record, the two new checks would have left
   4 of its 649 verdicts undecided (`eval/v24-would-change.json`).
+  **What v2.4 does not stop:** it compares text, not meaning. The same paper under another address (NCBI and Europe PMC
+  serve each paper at several addresses), or a page that restates numbers the record has already read, still counts as
+  new. So v2.4 makes re-asking harder but does not end it; the agreement of independent validators is the real guard,
+  and every ruling stays in the public history.
 - **The v2.4 demo** (8 Dec 2026, Dubai time; `examples/demo-v24.json`), 3 trials on the demo contract:
   - deploy `0x2b26f210d98bba78a6683b2024d65f6855d775fdb4c011bf498d4c278bd7eb46` (22:42);
   - submit `0x9deb652f910afc2b261cc3570492d35988ef486bb0b0b1d73e183a0fa42bbab1` (22:48): VISION (NCT03511664) met,
@@ -182,11 +193,16 @@ Settlement Calendar (Brilliant Nodes) supplied the repository layout, test harne
   more often than trials that missed it, which pushes the plain met-rate down (`docs/rates.html` shows bounds and a
   corrected estimate).
 - Of 284 "met" verdicts, 72 rest on a registry p-value alone; the card shows the whole posted analysis next to it, and a registry hazard ratio above 1 with no stated direction cannot support "met" (2 such trials were left undecided).
-- A true quote can sit beside a wrong verdict; the code checks narrow this and the reference sets measure it. Four known
-  cases in the record (`eval/v24-would-change.json`): NCT02420821 (MIXED) rests on the registered outcome definition,
-  not a result; NCT02252042, NCT00002784 and NCT00960440 (superiority MET) rest on results whose 95% range includes or
-  touches "no difference" (for example HR 0.82, 0.67 to 1.01). v2.4 refuses both kinds; the record's contract (v2.3)
-  cannot be changed.
+- A true quote can sit beside a wrong verdict. **One known wrong verdict:** NCT02252042 (KEYNOTE-040) is recorded as
+  met, but its sponsor announced on 24 July 2017 that it did not meet its primary endpoint (overall survival, hazard
+  ratio 0.82, 95% range 0.67 to 1.01, one-sided p = 0.03;
+  [Merck](https://www.merck.com/news/merck-provides-update-on-phase-3-study-of-keytruda-pembrolizumab-monotherapy-in-patients-with-previously-treated-recurrent-or-metastatic-head-and-neck-squamous-cell-carcinoma-hnscc/),
+  [OncLive](https://www.onclive.com/view/pembrolizumab-falls-short-in-phase-iii-head-and-neck-cancer-trial)). The
+  validators' one-line reason says the range excludes 1, which is false; the simple p < 0.05 rule also says met. It is
+  in neither reference set, so the accuracy numbers do not include it. Three more rest on weak ground
+  (`eval/v24-would-change.json`): NCT02420821 (mixed) rests on the registered outcome definition, and NCT00002784 and
+  NCT00960440 (met) rest on ranges that touch "no difference". Version 2.4's range check leaves KEYNOTE-040 undecided
+  (shown live on the demo contract); the record's contract (v2.3) cannot be changed.
 - Reopen (asking again with new evidence) has never been run on the live record (v2.3); it ran live only on the v2.4
   demo contract.
 - AI models remember famous trials; the quote must still be on the fetched page. Forecasts are never tested on the past.

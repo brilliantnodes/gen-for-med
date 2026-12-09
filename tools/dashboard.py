@@ -14,10 +14,15 @@ import json
 import math
 import random
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from noncancer import load as noncancer_trials  # noqa: E402  (audit 3, finding 1)
+NON_CANCER = {s["nct"] for s in noncancer_trials()}
+NON_CANCER_GROUP = "Not cancer (other conditions the 'neoplasms' search picked up)"
 MET = {"MET", "STOPPED_EFFICACY"}
 DECIDED = {"MET", "NOT_MET", "MIXED", "STOPPED_EFFICACY", "STOPPED_FUTILITY", "STOPPED_SAFETY"}
 MISSED = {"NOT_MET", "MIXED", "STOPPED_FUTILITY", "STOPPED_SAFETY"}
@@ -63,7 +68,10 @@ DESIGN = {"SUPERIORITY": "Better than the comparison (superiority)", "NON_INFERI
           "SINGLE_ARM": "One group against a target", "OTHER": "Other"}
 
 DIMS = [
-    ("area", "Disease", lambda v, s: "ALS" if s["cohort"] == "ALS" else AREA.get(v["area"], "Other cancers"), ""),
+    ("area", "Disease", lambda v, s: "ALS" if s["cohort"] == "ALS" else (NON_CANCER_GROUP if v["nct"] in NON_CANCER else AREA.get(v["area"], "Other cancers")),
+     "The registry's 'neoplasms' search, used to build the cancer list, also returned trials that are not cancer trials "
+     "(psoriasis, myasthenia gravis, uterine fibroids, polycystic ovary syndrome and others). They have their own row here, picked "
+     "by a fixed word rule (data/selection/non-cancer-v1.csv). In every other table below they are counted with the rest."),
     ("phase", "Trial phase", lambda v, s: (v["phase"] or s["phase"]).replace("PHASE", "Phase ").replace("/", " / "), ""),
     ("endpoint", "Main goal measured", lambda v, s: ENDPOINT.get(v["endpoint_type"], "Other"), ""),
     ("biomarker", "Patients chosen by a tumour marker (registry words)", lambda v, s: "Marker words" if str(v["biomarker_words"]) == "1" else "No marker words", ""),
@@ -189,6 +197,10 @@ def main():
         rows.sort(key=lambda r: -r["decided"])
         out["dimensions"].append({"key": key, "title": title, "note": note, "rows": rows})
     ov = tally(ver.values())
+    # audit 3 (finding 1): the same rate without the non-cancer trials, and for cancer trials only (no ALS either)
+    ov["without_non_cancer"] = tally([v for n, v in ver.items() if n not in NON_CANCER])
+    ov["cancer_only"] = tally([v for n, v in ver.items() if n not in NON_CANCER and sel[n]["cohort"] == "ONCOLOGY"])
+    ov["non_cancer"] = dict(tally([v for n, v in ver.items() if n in NON_CANCER]), count=len([n for n in ver if n in NON_CANCER]))
     ab = abstention_rates()
     h = ab["heldout"]
     if not h["complete"]:
@@ -218,6 +230,7 @@ def main():
                                  f"ketorolac and bone drugs; {rep_missed} did not meet their goal); Del Paggio's experimental drugs were almost all "
                                  "chemotherapy, targeted, hormone or immune drugs.")
     dp["repurposed_drug_trials"] = sorted(v["nct"] for v in rep)
+    dp["non_cancer_trials_in_group"] = sum(v["nct"] in NON_CANCER for v in allv)
     # audit 2 (finding 1): the "no answer" correction is NOT applied to these groups. It assumes at least
     # a_missed (about 21%) of trials are undecided, and these groups have far fewer undecided trials.
     shares = [dp[k]["undecided_share"][0] for k in ("all", "palliative_pfs_primary", "palliative_os_primary")]
@@ -232,7 +245,11 @@ def main():
                       "adjusted_range95": ov["adjusted_for_uneven_abstention"]["range95"],
                       "del_paggio": {k: (dp[k]["met"], dp[k]["decided"], dp[k]["undecided"], dp[k]["bounds_if_undecided_counted"], dp[k]["undecided_share"][0])
                                      for k in ("all", "palliative_pfs_primary", "palliative_os_primary")},
-                      "repurposed": dp["repurposed_drug_trials"], "note": dp["no_correction_note"]}, indent=1))
+                      "repurposed": dp["repurposed_drug_trials"], "note": dp["no_correction_note"],
+                      "non_cancer_in_matched_group": sum(v["nct"] in NON_CANCER for v in allv),
+                      "without_non_cancer": [ov["without_non_cancer"][k] for k in ("met", "decided", "rate")],
+                      "cancer_only": [ov["cancer_only"][k] for k in ("met", "decided", "rate")],
+                      "non_cancer": [ov["non_cancer"][k] for k in ("count", "met", "decided")]}, indent=1))
 
 
 if __name__ == "__main__":

@@ -41,6 +41,12 @@ The ALS cohort takes up to 150 trials in that order; the cancer cohort fills the
 - Area, endpoint type, modality, biomarker and non-inferiority columns are **keyword rules over registry text**
   (listed in `DESIGN.md` section 7). They are labels for grouping, not clinical judgements, and they make mistakes.
 - The `naive` column is the plain rule under test (first primary outcome, first p-value, p < 0.05). It is not truth.
+- **Added 9 Dec 2026, after the freeze (audit 3):** not every trial in the cancer cohort is a cancer trial. The
+  registry's "neoplasms" search (step 1) reaches beyond cancer, so the frozen list also holds 86 trials of other
+  conditions (psoriasis, myasthenia gravis, Crohn's disease, uterine fibroids, polycystic ovary syndrome and others; 53
+  not tumour conditions at all, 33 benign or pre-cancerous growths). A fixed word rule labels them, without changing
+  the list: no cancer word in the registry conditions or title (`tools/noncancer.py`; each trial and the reason in
+  `non-cancer-v1.csv`). Every rate is published with and without them.
 
 ## Selection numbers (v1)
 

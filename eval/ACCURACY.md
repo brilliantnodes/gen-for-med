@@ -20,6 +20,8 @@ Reference labels: {'MET': 15, 'NOT_MET': 22, 'UNCLEAR': 5, 'MIXED': 6, 'STOPPED_
 | exact verdict (8 kinds), end to end | 36/60 = 60% (47-71) | 22/60 = 37% (26-49) |
 | exact verdict, when it answers | 32/37 = 86% (72-94) | 17/30 = 57% (39-73) |
 
+Paired, on the same 55 trials: validators right and plain rule wrong 18 times, the reverse 3 times (exact McNemar p = 0.0015).
+
 Design agreement (validators, when answering): 36/37 = 97% (86-100). Why the validators said nothing: {'M_UNCLEAR': 12, 'Q_NOT_PRIMARY': 4, 'S_SCHEMA': 2, 'Q_SECONDARY': 1, 'Q_NOT_ON_PAGE': 3}.
 
 | nct | reference | validators | reason code | plain rule (p) |
@@ -102,6 +104,8 @@ Reference labels: {'NOT_MET': 12, 'MIXED': 3, 'MET': 15, 'STOPPED_FUTILITY': 8, 
 | trials that missed their goal called met (of those it answered: validators 18, plain 15) | 0/25 = 0% (0-13) | 4/25 = 16% (6-35) |
 | exact verdict (8 kinds), end to end | 40/60 = 67% (54-77) | 18/60 = 30% (20-42) |
 | exact verdict, when it answers | 30/32 = 94% (80-98) | 11/25 = 44% (27-63) |
+
+Paired, on the same 50 trials: validators right and plain rule wrong 20 times, the reverse 7 times (exact McNemar p = 0.0192).
 
 Design agreement (validators, when answering): 32/32 = 100% (89-100). Why the validators said nothing: {'Q_NOT_PRIMARY': 3, 'M_UNCLEAR': 17, 'Q_STOP_REASON': 3, 'Q_NOT_ON_PAGE': 3, 'Q_SECONDARY': 1, 'S_SCHEMA': 1}.
 

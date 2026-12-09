@@ -256,6 +256,14 @@
     "Q_SECONDARY": 1,
     "Q_NOT_ON_PAGE": 3
    },
+   "paired": {
+    "trials": 55,
+    "validators_right_rule_wrong": 18,
+    "rule_right_validators_wrong": 3,
+    "both_right": 18,
+    "both_wrong": 16,
+    "exact_mcnemar_p": 0.0015
+   },
    "rows": [
     {
      "nct": "NCT01073865",
@@ -1173,6 +1181,14 @@
     "Q_NOT_ON_PAGE": 3,
     "Q_SECONDARY": 1,
     "S_SCHEMA": 1
+   },
+   "paired": {
+    "trials": 50,
+    "validators_right_rule_wrong": 20,
+    "rule_right_validators_wrong": 7,
+    "both_right": 11,
+    "both_wrong": 12,
+    "exact_mcnemar_p": 0.0192
    },
    "rows": [
     {

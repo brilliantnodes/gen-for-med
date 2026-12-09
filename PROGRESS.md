@@ -195,6 +195,27 @@ Demo on its own throwaway contract `0xD68512bA12d375fc67e8d6350CBCd93AF1de73dA` 
 - Before the demo, a throwaway probe contract (`examples/probe-reopen-pages.json`) showed that PubMed article pages
   answer GenVM with a robot check (HTTP 203), so they cannot serve as reopen pages; NCBI's BioC text service works.
 
+## Wednesday 9 Dec: third independent audit (4fc4c87, 15:25 Dubai)
+
+Verdict READY AFTER SMALL FIXES: every headline number, both test suites, the mutation logs and the on-chain demo
+reproduced. Fixed in text and data (the record and its contract are unchanged):
+- **Non-cancer trials.** The registry's "neoplasms" search (step 1 of the frozen rule) reaches beyond cancer: 86 of the
+  886 are not cancer trials (53 not tumour conditions, 33 benign or pre-cancerous growths), picked by a fixed word rule
+  (`tools/noncancer.py`, `data/selection/non-cancer-v1.csv`). They stay in the record and now have their own row in the
+  disease table; their cards say so; they are no longer among the home-page samples. Met-rate without them: 241/560 =
+  43% (all trials 284/611 = 46%); cancer trials alone, without ALS: 233/521 = 45%. The forecast base rates (no PFS, OS or
+  disease-free main goal among them) and the Del Paggio matched group (0 of 168) are unchanged.
+- **KEYNOTE-040 (NCT02252042)** is now named as a known wrong "met" (sponsor: did not meet its primary endpoint, HR 0.82,
+  95% CI 0.67-1.01, one-sided p = 0.03; Merck release of 24 July 2017 and OncLive, both checked). It is in neither
+  reference set, so the accuracy numbers are unchanged. v2.4's range check left it undecided live.
+- **v2.4 wording** softened: it makes re-asking harder but does not end it (the same paper at another address, or a
+  page restating the registry in other words, still counts as new).
+- **Human check** split into a blind file (55 held-out trials in a seeded random order, trial and registry link only)
+  and a reveal file opened only afterwards; return route by GitHub issue.
+- **Paired comparison** on the 55 held-out trials: validators right and rule wrong 18 times, the reverse 3 times (all
+  3 left undecided by the validators); exact McNemar p = 0.0015 (`tools/accuracy.py`). The assumption behind the 55%
+  estimate is stated.
+
 ## Estimate for the 1,000 (100 batches of 10, written before the run)
 
 - Time per batch of 10 on Studio: 32 to 326 s over 8 runs (median about 120 s). One contract runs its transactions one at a time:
@@ -205,8 +226,8 @@ Demo on its own throwaway contract `0xD68512bA12d375fc67e8d6350CBCd93AF1de73dA` 
 
 ## Next
 
-1. A person (not necessarily a clinician) checks the 36 held-out verdicts the validators answered
-   (`eval/heldout/HUMAN-CHECK-HOWTO.md`), then a clinician spot-check of 20 reference labels.
+1. A person (not necessarily a clinician) checks the held-out verdicts blind (`eval/heldout/HUMAN-CHECK-HOWTO.md`),
+   then a clinician spot-check of 20 reference labels.
 2. Put the site address in the portal.
 3. Bradbury: deploy the same contract there if a funded testnet key becomes available.
 4. Medium article, X post, video and thumbnail.

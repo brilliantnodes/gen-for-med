@@ -2,9 +2,11 @@
 // canonical contract by tools/readback.py) and data/contract.json. No trackers, no external requests.
 // Research record, not medical advice.
 const GFM = {
-  sel: null, ver: null, contract: null,
+  sel: null, ver: null, contract: null, nonCancer: new Set(),
   async load() {
-    const [s, v] = await Promise.all([fetch("data/selection.json").then((r) => r.json()), fetch("data/verdicts.json").then((r) => r.json())]);
+    const [s, v, nc] = await Promise.all([fetch("data/selection.json").then((r) => r.json()), fetch("data/verdicts.json").then((r) => r.json()),
+      fetch("data/non-cancer.json").then((r) => r.json()).catch(() => ({rows: []}))]);
+    GFM.nonCancer = new Set((nc.rows || []).map((x) => x.nct));
     GFM.sel = new Map(s.rows.map((r) => [r.nct, r]));
     GFM.ver = new Map(v.rows.map((r) => [r.nct, r]));
     GFM.meta = {selection: s, verdicts: v};
@@ -57,10 +59,11 @@ const GFM = {
     const fineDecided = v && decided ? `<div class="fine">Record entry ${GFM.esc(v.ruling)} · ${GFM.esc(v.rulings)} ruling(s) for this trial · <span class="mono">${GFM.esc(lab)} · ${GFM.esc(v.design)}</span></div>` : "";
     const ep = (v && v.endpoint_type) || s.endpoint_type, ph = ((v && v.phase) || s.phase || "").replace(/PHASE/g, "Phase ").replace("/", " / ");
     const facts = [ph, ep ? "main goal: " + (GFM.endpoint[ep] || ep.toLowerCase()) : "", (v && v.sponsor_class) || s.sponsor_class ? "run by " + (GFM.sponsor[(v && v.sponsor_class) || s.sponsor_class] || "other") : ""].filter(Boolean).join(" · ");
+    const nc = GFM.nonCancer.has(nct) ? `<div class="meta"><b>Not a cancer trial.</b> It is in the list because the registry's "neoplasms" search reaches beyond cancer (data/non-cancer.json).</div>` : "";
     const plain = s.naive ? `<div class="fine">Simple rule (first main result p &lt; 0.05): ${s.naive === "VOID" ? "no answer" : s.naive === "MET" ? "says met" : "says not met"}${s.p ? " (p " + GFM.esc(s.p) + ")" : ""}</div>` : "";
     return `<article class="card"><div class="row"><a class="nct" href="https://clinicaltrials.gov/study/${GFM.esc(nct)}">${GFM.esc(nct)}</a>
       <span class="badge v-${lab}">${GFM.esc(GFM.short[lab] || lab)}</span></div><h3>${GFM.esc((v && v.title) || s.title || "")}</h3>
-      <div class="meta">${GFM.esc(GFM.words[lab] || "")}</div>${q}${why}<div class="meta">${GFM.esc(facts)}</div>${decided ? fineDecided : fine}${plain}</article>`;
+      <div class="meta">${GFM.esc(GFM.words[lab] || "")}</div>${nc}${q}${why}<div class="meta">${GFM.esc(facts)}</div>${decided ? fineDecided : fine}${plain}</article>`;
   },
   pc: (x) => x == null ? "-" : Math.round(100 * x) + "%",
   frac: (x) => !x || !x.n ? "n/a" : `${x.k} of ${x.n} (${Math.round(100 * x.wilson[0])}%)`,
