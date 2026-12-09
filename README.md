@@ -92,7 +92,7 @@ anyone can add a trial without asking us; every ruling stays in the public histo
 reopen needs a page not used before that names the trial, or a newer registry record. In v2.3, the record's contract,
 this is a weak check: today any new link that names the trial counts as new evidence, so a decided verdict could be
 asked again from new accounts. Reopen has also never been run on the live record, and it reads the stored record twice
-in one call, a known Studio risk; v2.4 reads it once and closes the query-string trick, and was run live on a separate demo contract (see "Contract versions" below). In the final run, 281 of 296
+in one call, a known Studio risk; v2.4 reads it once and closes the query-string trick, v2.4.1 also closes the dot-segment and known-mirror tricks, and both were run live on separate demo contracts (see "Contract versions" below). In the final run, 281 of 296
 transactions reached agreement and 13 did not (sent again); in 119 of the agreed ones at least one validator disagreed.
 131 trial readings got no answer from the leader's AI (nothing written) and were sent again; 5 trials were sent 5 times.
 
@@ -114,10 +114,8 @@ off-chain science, published with the data.
   goal's registered definition (`Q_DEFINITION`); refuses a superiority "met" when every quoted 95% range includes "no
   difference" (`Q_RANGE`); caps forecasts at 50 per account. Applied to the record, the two new checks would have left
   4 of its 649 verdicts undecided (`eval/v24-would-change.json`).
-  **What v2.4 does not stop:** it compares text, not meaning. The same paper under another address (NCBI and Europe PMC
-  serve each paper at several addresses), or a page that restates numbers the record has already read, still counts as
-  new. So v2.4 makes re-asking harder but does not end it; the agreement of independent validators is the real guard,
-  and every ruling stays in the public history.
+  v2.4 compares text, not meaning: the same paper under another address, or a page that restates numbers the record
+  has already read, still counted as new (audit 3). v2.4.1 narrows the first route (below).
 - **The v2.4 demo** (8 Dec 2026, Dubai time; `examples/demo-v24.json`), 3 trials on the demo contract:
   - deploy `0x2b26f210d98bba78a6683b2024d65f6855d775fdb4c011bf498d4c278bd7eb46` (22:42);
   - submit `0x9deb652f910afc2b261cc3570492d35988ef486bb0b0b1d73e183a0fa42bbab1` (22:48): VISION (NCT03511664) met,
@@ -130,6 +128,44 @@ off-chain science, published with the data.
     another fresh account: the same page with `?v=1`, refused as "already used".
   - PubMed's own pages answer GenLayer nodes with a robot check (HTTP 203), so they cannot serve as reopen pages
     (`examples/probe-reopen-pages.json`).
+- **v2.4.1** (`contracts/gen_for_med_v241.py`), the newest code, on a fresh demo contract,
+  `0x3dEe32102D8ee41DF872D92f6fFa0C2eB7e0bAC5` (https://explorer-studio.genlayer.com/address/0x3dEe32102D8ee41DF872D92f6fFa0C2eB7e0bAC5).
+  Changes from v2.4, all from the third audit (9 Dec 2026) and its own demo:
+  - a reopen link's `.` and `..` parts are resolved, and the known addresses of one paper (PubMed, NCBI's BioC text,
+    Europe PMC, PMC copies) count as one page per PubMed or PMC number;
+  - a reopen reading whose quote repeats words already used for the trial (from an earlier reopen page) does not
+    replace the verdict;
+  - the definition check also covers the results header (`R.result.N`, which repeats the outcome's title and definition);
+  - the range check also reads intervals written without "CI" before the numbers, "95 percent", and "CI" after the
+    numbers; it applies to "stopped early for clear benefit"; and a superiority "met" is refused when the first posted
+    analysis of **any** main result has a range that includes "no difference";
+  - a "met" or "mixed" cannot rest on a posted analysis that calls itself nominal, descriptive or exploratory;
+  - at most 10 reopens per trial, so many fresh accounts cannot fill the record with one trial;
+  - when a paper quote's sentence cannot be found, the stored context is the text around the quote, not the start of
+    the page.
+  Applied to the record, its checks would leave the same 4 of 649 verdicts undecided (`eval/v241-would-change.json`;
+  the all-main-results range rule needs every posted analysis, which the record does not store, so its effect on the
+  record is not counted).
+  **What v2.4.1 still does not stop:** it compares text, not meaning. A page that restates, in other words, numbers the
+  registry already shows still counts as new; so does the same paper under its PubMed number and then its PMC number,
+  or at an address the contract does not know. A preprint indexed by Europe PMC can still be given as a reopen page.
+  So v2.4.1 makes re-asking harder but does not end it; the agreement of independent validators is the real guard, and
+  every ruling stays in the public history.
+- **The v2.4.1 demo** (9 Dec 2026, Dubai time; `examples/demo-v241.json`), 3 trials, 4 fresh accounts:
+  - deploy `0x8a457859da52bfa5dd0883018a2177d4897bc24fc7db0037e282dc9ab5245bc9` (15:46);
+  - submit `0x9216813f8d2dd83058c946f0a87e3a983120c453fea1b1fea305b613bd01e095` (15:47): VISION met; KEYNOTE-040
+    (NCT02252042) undecided: the AI quoted its second main result, which the registry marks "nominal", and code refused
+    it; NCT02420821 mixed;
+  - **genuine reopen** `0xbc31c32c0cd56f9d176da2ee7a04d964b433109f6f02fc36b47ab0c1df24057b` (15:48): VISION read again
+    with its NEJM 2021 paper; the reading rests on the paper's conclusion sentence and became current (met, as before;
+    3 validators agreed, 1 disagreed);
+  - **refused**: the same page with `?v=1`, `0xbd82df69b013e13fc19a22351b94ca27c99415aa85b74f9325d4e624b15d745d` (15:49);
+    the same page with a `x/../` dot segment, `0xf7cd277e9f6757dbdf8b787f59434b4832de1abc7a4ed0102bba2bd5bebdc290` (15:50);
+    the same paper at another NCBI address (BioC XML), `0x89bc8f951cb4b0d58de7c63dd80d866d77f04d90443427f99dd6705845fe6597` (15:50).
+    All three: "this page was already used for this trial".
+  - A first v2.4.1 deployment the same afternoon (`0x4650Cbe31E29596F52931baCc4F2292dC849B277`, 15:42-15:43) recorded
+    KEYNOTE-040 as **met** by quoting that nominal second result. That gap was closed (the nominal and all-main-results
+    rules above) and the contract deployed afresh; the first one is kept in the demo file.
 
 ## How it works (short)
 
@@ -160,15 +196,19 @@ Run the tests and the mutation check:
 
 ```
 python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
-.venv/bin/python -m pytest tests/direct -q                                            # on v2.4
-GFM_CONTRACT=contracts/gen_for_med.py .venv/bin/python -m pytest tests/direct -q      # on v2.3, the record's code
-.venv/bin/python tools/mutate.py                                                       # mutations of v2.4
+.venv/bin/python -m pytest tests/direct -q                                                 # on v2.4.1 (newest)
+GFM_CONTRACT=$PWD/contracts/gen_for_med_v24.py .venv/bin/python -m pytest tests/direct -q  # on v2.4
+GFM_CONTRACT=$PWD/contracts/gen_for_med.py .venv/bin/python -m pytest tests/direct -q      # on v2.3, the record's code
+.venv/bin/python tools/mutate.py                                                            # mutations of v2.4.1
 ```
 
-On v2.4: 356 tests pass, plus the second audit's two probes, which must now fail and do (strict expected failures);
-1 v2.3-only test is skipped. On v2.3: 316 pass (both audit probes pass there, showing the weaknesses v2.4 fixes) and
-the 43 v2.4-only tests are skipped. Mutation testing: 55 of 55 mutations of v2.4 are caught (`eval/mutation-v2.4.json`),
-and 33 of 33 of v2.3 (`eval/mutation-v2.3.json`).
+On v2.4.1: 407 tests pass, plus the second audit's two probes, which must fail and do (strict expected failures); 2
+tests of older behaviour are skipped. The third audit's probes are rewritten as tests that must not find the weakness
+(dot segments, words repeated at a second address, the results header, range wordings); one remaining limit (a page
+restating the registry in other words) is pinned by a test and stated above. On v2.4: 357 pass, 2 strict expected
+failures, 52 skipped (v2.4.1-only). On v2.3: 316 pass (both second-audit probes pass there, showing the weaknesses v2.4
+fixed), 95 skipped. Mutation testing: 75 of 75 mutations of v2.4.1 are caught (`eval/mutation-v2.4.1.json`), 55 of 55
+of v2.4 (`eval/mutation-v2.4.json`) and 33 of 33 of v2.3 (`eval/mutation-v2.3.json`).
 
 ## Prior art, with credit
 
@@ -201,10 +241,11 @@ Settlement Calendar (Brilliant Nodes) supplied the repository layout, test harne
   validators' one-line reason says the range excludes 1, which is false; the simple p < 0.05 rule also says met. It is
   in neither reference set, so the accuracy numbers do not include it. Three more rest on weak ground
   (`eval/v24-would-change.json`): NCT02420821 (mixed) rests on the registered outcome definition, and NCT00002784 and
-  NCT00960440 (met) rest on ranges that touch "no difference". Version 2.4's range check leaves KEYNOTE-040 undecided
-  (shown live on the demo contract); the record's contract (v2.3) cannot be changed.
+  NCT00960440 (met) rest on ranges that touch "no difference". Version 2.4's range check left KEYNOTE-040 undecided
+  when the reading quoted its first main result; version 2.4.1 also refuses it when the reading quotes the second,
+  "nominal" result (both shown live on the demo contracts). The record's contract (v2.3) cannot be changed.
 - Reopen (asking again with new evidence) has never been run on the live record (v2.3); it ran live only on the v2.4
-  demo contract.
+  and v2.4.1 demo contracts.
 - AI models remember famous trials; the quote must still be on the fetched page. Forecasts are never tested on the past.
 - Rates come from a sample of trials that told the registry something; that bias is reported.
 

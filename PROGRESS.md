@@ -216,6 +216,28 @@ reproduced. Fixed in text and data (the record and its contract are unchanged):
   3 left undecided by the validators); exact McNemar p = 0.0015 (`tools/accuracy.py`). The assumption behind the 55%
   estimate is stated.
 
+### Contract v2.4.1 and its live demo (9 Dec, 15:42-15:50 Dubai)
+
+The record stays on v2.3; nothing was sent to it. v2.4.1 (`contracts/gen_for_med_v241.py`): dot segments and a
+paper's known addresses in `url_key`; no replacement when a reopen quote repeats words already used for the trial;
+`Q_DEFINITION` on the results header; `Q_RANGE` on more paper wordings, on STOPPED_EFFICACY and on every primary
+result's first analysis; no MET or MIXED on an analysis that calls itself nominal; at most 10 reopens per trial; a
+context window around a paper quote.
+- 15:42 first deployment `0x4650Cbe31E29596F52931baCc4F2292dC849B277` (`0x1885046544eea080a60dfdbc586d29169900c6a026a2dd74bcd1dc50db2b1ea9`);
+  15:43 submit (`0x9d2f5ffec23f86b277b8493dfd27cd0096c9ef4d1a17037d5a2187f61560f40d`) recorded KEYNOTE-040 as **MET**
+  on its second primary result ("Updated Final OS", p-value 0.01605, marked "Nominal p-value Nominal HR" by the
+  registry; 3 agree, 2 disagree). The code was tightened (nominal-analysis and all-primaries rules) and redeployed.
+- 15:46 deploy `0x3dEe32102D8ee41DF872D92f6fFa0C2eB7e0bAC5` (`0x8a457859da52bfa5dd0883018a2177d4897bc24fc7db0037e282dc9ab5245bc9`).
+- 15:47 submit `0x9216813f8d2dd83058c946f0a87e3a983120c453fea1b1fea305b613bd01e095`: VISION MET; KEYNOTE-040 UNCLEAR
+  (`Q_SECONDARY`, the nominal analysis); NCT02420821 MIXED.
+- 15:48 genuine reopen of VISION with its NEJM 2021 paper (BioC text): MET on the paper's conclusion sentence, now
+  current (`0xbc31c32c0cd56f9d176da2ee7a04d964b433109f6f02fc36b47ab0c1df24057b`; 3 agree, 1 disagree, 1 idle).
+- Tests: v2.4.1 407 pass, 2 strict expected failures (the second audit's probes), 2 skipped; v2.4 357 pass; v2.3 316
+  pass. Mutation testing: 75 of 75 killed on v2.4.1 (`eval/mutation-v2.4.1.json`).
+- 15:49-15:50 refused, each from a fresh account: `?v=1` (`0xbd82df69b013e13fc19a22351b94ca27c99415aa85b74f9325d4e624b15d745d`),
+  `x/../` dot segment (`0xf7cd277e9f6757dbdf8b787f59434b4832de1abc7a4ed0102bba2bd5bebdc290`), the same paper as BioC XML
+  (`0x89bc8f951cb4b0d58de7c63dd80d866d77f04d90443427f99dd6705845fe6597`).
+
 ## Estimate for the 1,000 (100 batches of 10, written before the run)
 
 - Time per batch of 10 on Studio: 32 to 326 s over 8 runs (median about 120 s). One contract runs its transactions one at a time:

@@ -48,7 +48,9 @@ primary_completion_year; `forecast_board()`; `check_preview(study_json, paper_js
   not used for this trial before, or `url` is "" and the registry record changed since the last ruling. On the
   record's contract (v2.3) the "not used before" check compares the exact link text, so it is weak, and reopen has
   not been run on the live record yet; v2.4 (demo contract `0xD68512bA12d375fc67e8d6350CBCd93AF1de73dA`) ignores
-  anything after `?` or `#` and replaces the verdict only when the new reading rests on the new page. PubMed article
+  anything after `?` or `#` and replaces the verdict only when the new reading rests on the new page; v2.4.1 (demo
+  contract `0x3dEe32102D8ee41DF872D92f6fFa0C2eB7e0bAC5`, the newest code) also treats `x/../` addresses and a paper's
+  other known addresses as the same page, ignores repeated words, and allows at most 10 reopens per trial. PubMed article
   pages answer GenLayer nodes with a robot check; for a paper, give NCBI's BioC text link,
   `https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pubmed.cgi/BioC_json/<PMID>/unicode` (it must name the NCT number).
   At most 2 reopens per account per trial, once a day. An undecided result never replaces a decided verdict; every

@@ -2,9 +2,11 @@
 """Mutation testing for the contract: apply one textual change at a time to a copy of the contract and run the
 direct-mode suite against it (tests/direct/common.py reads GFM_CONTRACT). A mutation is KILLED when at least one test
 fails. M1 to M15 are the independent auditor's 15 mutations of 7 Dec 2026 (rewritten for v2.3 where the code moved);
-M16 to M31 pin the v2.3 fixes; M32 onwards pin the v2.4 fixes (second audit, 8 Dec 2026).
+M16 to M31 pin the v2.3 fixes; M32 to M53 pin the v2.4 fixes (second audit, 8 Dec 2026); M54 onwards pin the v2.4.1
+fixes (third audit, 9 Dec 2026).
 
-    python tools/mutate.py                       # all, on contracts/gen_for_med_v24.py -> eval/mutation-v2.4.json
+    python tools/mutate.py                       # all, on contracts/gen_for_med_v241.py -> eval/mutation-v2.4.1.json
+    GFM_MUT_CONTRACT=contracts/gen_for_med_v24.py python tools/mutate.py  # on v2.4 -> eval/mutation-v2.4.json
     GFM_MUT_CONTRACT=contracts/gen_for_med.py python tools/mutate.py    # on v2.3 -> eval/mutation-v2.3.json
     python tools/mutate.py M1 M13                # some (nothing written)
 
@@ -20,12 +22,13 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTRACT = Path(os.environ.get("GFM_MUT_CONTRACT", str(ROOT / "contracts" / "gen_for_med_v24.py")))
+CONTRACT = Path(os.environ.get("GFM_MUT_CONTRACT", str(ROOT / "contracts" / "gen_for_med_v241.py")))
 if not CONTRACT.is_absolute():
     CONTRACT = ROOT / CONTRACT
 SRC = CONTRACT.read_text()
-V24 = 'VERSION = "gen-for-med v2.4' in SRC
-TAG = "v2.4" if V24 else "v2.3"
+V24 = 'VERSION = "gen-for-med v2.4' in SRC      # v2.4 and v2.4.1
+V241 = 'VERSION = "gen-for-med v2.4.1' in SRC
+TAG = "v2.4.1" if V241 else ("v2.4" if V24 else "v2.3")
 PY = os.environ.get("GFM_PY", sys.executable)
 
 MUTS = [
@@ -112,8 +115,52 @@ V24_MUTS = [
     ("M52 drop the per-account forecast cap", "        if mine >= MAX_FORECASTS_PER_ACCOUNT:", "        if False:"),
     ("M53 forecasts per account never counted", "        self.forecasters[me] = u256(mine + 1)", "        self.forecasters[me] = u256(mine)"),
 ]
+# v2.4.1 moved the code of five v2.4 mutations
+V241_SAME = {
+    "M34": ("    path = (\"/\" + \"/\".join(parts)).lower()", "    path = (\"/\" + \"/\".join(parts))"),
+    "M35": ("        elif seg not in (\"\", \".\"):", "        elif seg != \".\":"),
+    "M45": ("    if (kind in (\"PRIMARY_REGISTERED\", \"TITLE\", \"STATUS\", \"DESIGN\") or re.match(r\"^R\\.result\\.\\d+$\", seg[0])) and v in (\"MET\", \"NOT_MET\", \"MIXED\"):",
+            "    if False:"),
+    "M46": ("    if v in (\"MET\", \"STOPPED_EFFICACY\") and dsg == \"SUPERIORITY\" and (range_includes_null(seg, q, segs)",
+            "    if False and (range_includes_null(seg, q, segs)"),
+    "M49": ("        if lvl < 95:", "        if lvl < 0:"),
+}
+V241_MUTS = [
+    ("M54 dot segments kept", "        if seg == \"..\":\n            if parts:\n                parts.pop()", "        if False:\n            if parts:\n                parts.pop()"),
+    ("M55 '..' kept as a segment", "            if parts:\n                parts.pop()", "            parts.append(seg)"),
+    ("M56 PMC copies not merged", "    if pmc:  # v2.4.1", "    if False:  # v2.4.1"),
+    ("M57 PubMed record addresses not merged", "        if m:  # v2.4.1", "        if False:  # v2.4.1"),
+    ("M58 BioC address not a PubMed record", "r\"^/research/bionlp/restful/pubmed\\.cgi/bioc_(?:json|xml)/(\\d+)(?:/(?:unicode|ascii))?$\"", "r\"^/never$\""),
+    ("M59 earlier reopen quotes not compared",
+     "            elif extra_url and any(same_words(t.get(\"quote\", \"\"), q) for q in rec.get(\"quotes\", []) + ([cur.get(\"quote\", \"\")] if cur.get(\"segment\") == \"X.extra\" else [])):",
+     "            elif False:"),
+    ("M60 reopen quotes never remembered", "            if decided_new and t.get(\"segment\") == \"X.extra\":  # v2.4.1", "            if False:  # v2.4.1"),
+    ("M61 same_words compares exact strings only",
+     "    return bool(ta) and bool(tb) and ((\" \" + ta + \" \") in (\" \" + tb + \" \") or (\" \" + tb + \" \") in (\" \" + ta + \" \"))",
+     "    return bool(a) and a == b"),
+    ("M62 Q_DEFINITION misses the results header", " or re.match(r\"^R\\.result\\.\\d+$\", seg[0])) and v in (\"MET\", \"NOT_MET\", \"MIXED\"):",
+     ") and v in (\"MET\", \"NOT_MET\", \"MIXED\"):"),
+    ("M63 Q_RANGE skips STOPPED_EFFICACY", "    if v in (\"MET\", \"STOPPED_EFFICACY\") and dsg == \"SUPERIORITY\" and (range_includes_null(seg, q, segs)",
+     "    if v == \"MET\" and dsg == \"SUPERIORITY\" and (range_includes_null(seg, q, segs)"),
+    ("M64 intervals without 'CI' ignored", "    for m in re.finditer(NAMED_EST_RE, t):", "    for m in re.finditer(r\"(?!x)x\", t):"),
+    ("M65 'CI' after the numbers ignored", "    for m in re.finditer(CI_AFTER_RE, t):", "    for m in re.finditer(r\"(?!x)x\", t):"),
+    ("M66 '95 percent' not read", "    t = re.sub(r\"(?i)(\\d) ?per ?cent\\b\", r\"\\1%\", t)", "    t = t"),
+    ("M67 measure must be named within 90 characters", "        add(float(m.group(1)), float(m.group(2)), float(m.group(3)), m.start(), 150)",
+     "        add(float(m.group(1)), float(m.group(2)), float(m.group(3)), m.start(), 90)"),
+    ("M68 no per-trial reopen cap", "        if rec.get(\"reopens\", 0) >= MAX_REOPENS_PER_TRIAL:", "        if False:"),
+    ("M69 context falls back to the head of the page", "        txt = txt or window_of(seg[2], quote)", "        txt = txt or seg[2]"),
+    ("M70 a MET ignores the other primary results' ranges", "or (v == \"MET\" and primary_ranges_include_null(segs))):", "or False):"),
+    ("M71 all-primaries rule also judges non-inferiority analyses",
+     "        if re.search(r\"(?i)non_?inferiority|equivalence\", meth):\n            continue", "        if False:\n            continue"),
+    ("M72 a MET may rest on an analysis that calls itself nominal",
+     "    if v in (\"MET\", \"MIXED\") and fam.startswith(\"R.result.\") and \".analysis.\" in fam and re.search(NOMINAL_RE, fold(family_text(fam, segs))):",
+     "    if False:"),
+    ("M73 'nominal significance level' counts as a nominal analysis", "NOMINAL_RE = (r\"\\bnominal (p\\b|", "NOMINAL_RE = (r\"\\bnominal|(p\\b|"),
+]
 if V24:
     MUTS = [(name, *V24_SAME[name.split()[0]]) if name.split()[0] in V24_SAME else (name, old, new) for name, old, new in MUTS] + V24_MUTS
+if V241:
+    MUTS = [(name, *V241_SAME[name.split()[0]]) if name.split()[0] in V241_SAME else (name, old, new) for name, old, new in MUTS] + V241_MUTS
 
 
 def main():

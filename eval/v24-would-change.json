@@ -1,6 +1,7 @@
 {
  "what": "Which current verdicts in the 1,000-trial record (contract v2.3) the two new v2.4 quote checks would have left undecided. The record itself cannot change; this list is published so readers can see the size of the effect.",
- "how": "Q_DEFINITION: a met / not met / mixed verdict resting on the registered outcome definition, the title, the status or the design line. Q_RANGE: a superiority MET whose quoted 95%-or-wider intervals all include \"no difference\" (for a posted registry analysis, the stored context holds that analysis's estimate). Uses the v2.4 contract's own functions.",
+ "how": "Q_DEFINITION: a met / not met / mixed verdict resting on the registered outcome definition, the title, the status or the design line (v2.4.1: also the results header R.result.N). Q_RANGE: a superiority MET (v2.4.1: or STOPPED_EFFICACY) whose quoted 95%-or-wider intervals all include \"no difference\" (for a posted registry analysis, the stored context holds that analysis's estimate). Uses the chosen contract's own functions.",
+ "checks_of": "contract v2.4",
  "record": "0xEa6ACaB6d5d60d9629e4124fD1De3363809e3F2E (contract v2.3)",
  "decided_verdicts": 649,
  "would_change": 4,

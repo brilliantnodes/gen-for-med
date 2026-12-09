@@ -3,9 +3,10 @@
 Every trial here is fictional: registry numbers NCT090000xx, the "Exampletinib" and "Placebomab" drugs, the
 "Northwind Oncology Group" sponsor and the papers. The records follow the shape of the ClinicalTrials.gov API v2
 and Europe PMC REST answers. GFM_CONTRACT points the tests at another copy of the contract (tools/mutate.py).
-By default the tests run on the newest contract, contracts/gen_for_med_v24.py; GFM_CONTRACT=contracts/gen_for_med.py
-runs them on v2.3, the code of the 1,000-trial record (tests marked v24_only are skipped there, and tests of v2.3
-behaviour that v2.4 changed are marked v23_only).
+By default the tests run on the newest contract, contracts/gen_for_med_v241.py (v2.4.1);
+GFM_CONTRACT=contracts/gen_for_med_v24.py runs them on v2.4 (the first demo contract) and
+GFM_CONTRACT=contracts/gen_for_med.py on v2.3, the code of the 1,000-trial record. Tests marked v24_only run on v2.4 and
+v2.4.1, v241_only on v2.4.1 only; tests of older behaviour that a later version changed are marked v23_only or v24_exact.
 """
 import copy
 import json
@@ -18,8 +19,11 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-CONTRACT = os.environ.get("GFM_CONTRACT", str(ROOT / "contracts" / "gen_for_med_v24.py"))
-IS_V24 = 'VERSION = "gen-for-med v2.4' in Path(CONTRACT).read_text()
+CONTRACT = os.environ.get("GFM_CONTRACT", str(ROOT / "contracts" / "gen_for_med_v241.py"))
+IS_V24 = 'VERSION = "gen-for-med v2.4' in Path(CONTRACT).read_text()       # v2.4 and v2.4.1
+IS_V241 = 'VERSION = "gen-for-med v2.4.1' in Path(CONTRACT).read_text()
+v241_only = pytest.mark.skipif(not IS_V241, reason="v2.4.1 behaviour (audit 3)")
+v24_exact = pytest.mark.skipif(not IS_V24 or IS_V241, reason="v2.4 behaviour that v2.4.1 changed (audit 3)")
 v24_only = pytest.mark.skipif(not IS_V24, reason="v2.4 behaviour (audit 2)")
 v23_only = pytest.mark.skipif(IS_V24, reason="v2.3 behaviour that v2.4 changed (audit 2)")
 BEGIN, END = "# ==== gfm_core: begin", "# ==== gfm_core: end ===="

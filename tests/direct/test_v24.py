@@ -55,6 +55,12 @@ def test_url_key_treats_variants_as_one_page(C, a, b):
 
 def test_url_key_keeps_different_pages_apart(C):
     assert C.url_key("https://pubmed.ncbi.nlm.nih.gov/31000001/") != C.url_key("https://pubmed.ncbi.nlm.nih.gov/31000002/")
+    assert C.url_key("https://www.fda.gov/media/1/download") != C.url_key("https://www.ema.europa.eu/media/1/download")
+
+
+@v24_exact
+def test_url_key_v24_keeps_mirrors_apart(C):
+    """v2.4 still treats two addresses of one paper as two pages (audit 3, finding 6); v2.4.1 maps both to the paper."""
     assert C.url_key("https://europepmc.org/article/MED/31000001") != C.url_key("https://pubmed.ncbi.nlm.nih.gov/31000001/")
 
 
@@ -81,7 +87,7 @@ def test_audit_probe_P1_query_string_trick_no_longer_flips_a_verdict(env):
             env.c.reopen(nct(1), "https://pubmed.ncbi.nlm.nih.gov/31000001/?v=1")
     rec = env.c.get_trial(nct(1))
     assert rec["verdict"] == "MET" and rec["current"] == 0 and len(rec["history"]) == 2
-    assert rec["urls"] == ["https://pubmed.ncbi.nlm.nih.gov/31000001"]
+    assert rec["urls"] == [("paper:pmid31000001" if IS_V241 else "https://pubmed.ncbi.nlm.nih.gov/31000001")]
 
 
 @pytest.mark.parametrize("second", ["https://pubmed.ncbi.nlm.nih.gov/31000001", "https://pubmed.ncbi.nlm.nih.gov/31000001/#results",
@@ -105,7 +111,7 @@ def test_the_query_string_is_still_sent_when_fetching(env):
     env.c.reopen(nct(1), "https://pubmed.ncbi.nlm.nih.gov/31000001/?format=pubmed#top")
     rec = env.c.get_trial(nct(1))
     assert rec["rulings"][1]["extra_url"] == "https://pubmed.ncbi.nlm.nih.gov/31000001/?format=pubmed"
-    assert rec["urls"] == ["https://pubmed.ncbi.nlm.nih.gov/31000001"]
+    assert rec["urls"] == [("paper:pmid31000001" if IS_V241 else "https://pubmed.ncbi.nlm.nih.gov/31000001")]
 
 
 # ---------------------------------------------------------------- new substance
@@ -321,4 +327,4 @@ def test_forecast_cap_is_per_account(env, monkeypatch):
 
 
 def test_version_string(env):
-    assert env.c.version() == "gen-for-med v2.4 (rulebook v2, 8 Dec 2026)"
+    assert env.c.version() == ("gen-for-med v2.4.1 (rulebook v2, 9 Dec 2026)" if IS_V241 else "gen-for-med v2.4 (rulebook v2, 8 Dec 2026)")

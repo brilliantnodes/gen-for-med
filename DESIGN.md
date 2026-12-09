@@ -79,6 +79,31 @@ Writes:
 - *Forecasts.* At most 50 per account (`MAX_FORECASTS_PER_ACCOUNT`); the whole board may hold 20,000.
 - Not changed: `X.extra` still counts as a paper segment (audit finding 18 suggested its own kind and a peer-review or
   regulator requirement for a MET resting on it alone).
+
+**Contract v2.4.1** (`contracts/gen_for_med_v241.py`; demo contract `0x3dEe32102D8ee41DF872D92f6fFa0C2eB7e0bAC5`, run in
+`examples/demo-v241.json`). Changes from v2.4 (third audit, 9 Dec 2026, and its own first demo):
+- *Page identity.* `url_key` resolves `.` and `..` segments (never above the host) and maps the known addresses of
+  one paper to one key: `paper:pmid<N>` for PubMed, NCBI BioC JSON/XML (unicode or ascii), `www.ncbi.nlm.nih.gov/pubmed`,
+  Europe PMC `article|abstract/MED`; `paper:pmc<N>` for any path segment `PMC<N>` (PMC, NCBI PMC, Europe PMC, REST full
+  text).
+- *Words already used.* A decided reopen ruling on `X.extra` whose quote shares its token sequence with a quote
+  already taken from a reopen page for the trial (`rec["quotes"]`, or the current ruling's `X.extra` quote) is kept in
+  history without replacing the verdict (`same_words`).
+- *Per-trial cap.* At most `MAX_REOPENS_PER_TRIAL` = 10 stored reopens per trial (the global `RULING_CAP` could
+  otherwise be filled through one trial by many accounts).
+- *Quote checks.* `Q_DEFINITION` also covers the results header `R.result.N`. `Q_RANGE` also reads a named ratio or
+  difference followed by "(lo-hi)" with no "CI" (95% assumed), "[lo to hi], 95% CI", and "95 percent"; it looks 150
+  characters back for the measure; it applies to STOPPED_EFFICACY; and a superiority MET is refused when the first
+  posted analysis of ANY primary result (not a non-inferiority or equivalence test) has a 95%-or-wider interval that
+  includes the null (`primary_ranges_include_null`). A MET or MIXED cannot rest on a posted analysis whose own text
+  says "nominal p-value", "nominal HR", "descriptive analysis" or similar (`NOMINAL_RE`, `Q_SECONDARY`). The last two
+  came from the first v2.4.1 deployment (`0x4650Cbe3...`), where KEYNOTE-040's second primary result ("Updated Final
+  OS", marked "Nominal p-value Nominal HR") carried a MET.
+- *Context.* When a paper quote's sentence cannot be found, the stored context is a window around the quote
+  (`window_of`), not the head of the segment.
+- Still open: a page restating the registry in other words; the same paper under its PubMed and PMC numbers, or at an
+  unmapped address; preprints as reopen pages (`X.extra` keeps the kind `PAPER`); redirects (untested); the global
+  forecast and ruling caps against many accounts across many trials.
 - `seal_forecast(nct, prob_bp, formula)`: deterministic. A probability (basis points) that the trial will be MET, with
   the formula in words, only before the trial is ruled; one per account per trial.
 
